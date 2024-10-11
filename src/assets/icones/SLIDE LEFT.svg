@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="43.179" height="476.794" viewBox="0 0 43.179 476.794">
+  <defs>
+    <filter id="Tracé_8" x="0" y="218.817" width="43.179" height="257.977" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.02"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="SLIDE_RIGHT" data-name="SLIDE RIGHT" transform="translate(10.992 0.187)">
+    <path id="Tracé_7" data-name="Tracé 7" d="M18-16.806-3.19,209" transform="translate(3.19 16.806)" fill="none" stroke="#707070" stroke-width="4"/>
+    <g transform="matrix(1, 0, 0, 1, -10.99, -0.19)" filter="url(#Tracé_8)">
+      <path id="Tracé_8-2" data-name="Tracé 8" d="M18,239.625-3.194,0" transform="translate(14.19 224.99)" fill="rgba(0,0,0,0)" stroke="#707070" stroke-width="4"/>
+    </g>
+  </g>
+</svg>
