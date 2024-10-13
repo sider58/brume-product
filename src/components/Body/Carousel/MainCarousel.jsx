@@ -105,7 +105,7 @@ function MainCarousel() {
 
             if(!document.querySelector('.part2_slide') || document.querySelector('.part2_slide').childElementCount !== 4) {
 
-                if(allPPImgComplete.length > 5) {
+                if(allPPImgComplete.length >= 5) {
                     SlideInitiator(allBlockImg, 4, "part2_slide", '.part2_slider');
                 }
             }
@@ -117,69 +117,11 @@ function MainCarousel() {
     }
 
     // Exécution de la fonction ci-dessus au redimensionnement de la fenêtre d'écran
-    // window.addEventListener('resize', mainCarouselSplitByBreakpoints);
+    window.addEventListener('resize', mainCarouselSplitByBreakpoints);
 
 
 
     /***** MISE EN PLACE DU CAROUSEL PRINCIPAL *****/
-
-    /*** REGULATION DE LA HAUTEUR SELON LA SLIDE QUI A LE PLUS GRAND NOMBRE D'IMAGES ***/
-
-
-    // Pour chacune des slides
-    document.querySelectorAll('.part2_slide:not(.part2_slide:first-of-type)').forEach(slide => {
-
-        
-        // Si la fenêtre d'écran est supérieur à 980px et que le slide compte moins de 4 enfants ou,
-        // si la fenêtre d'écran est supérieur à 720px, inférieur ou égale à 980px et qu'elle compte (strictement) un enfant
-        if(window.innerWidth > 980 && slide.childElementCount <= 4 || window.innerWidth > 720 && window.innerWidth <= 980 && slide.childElementCount <= 2) {
-
-            
-            
-            // On initialise la fonction initiateSliderHeight, surtout pour la réutiliser avec l'écouteur d'évènement au resize sur window
-            function initiateSliderHeight() {
-                console.log(slide.childElementCount, slide)
-
-                // On règle le minuteur par défaut:
-                setTimeout(() => {
-
-                    // On attribue via style, une hauteur variable à celle de la largeur du premier élement : 'part2_div-image'
-                    // (tout les élements 'part2_div-image img' ont la même largeur)
-                    document.querySelector('.part2_slider').style.height = `${getComputedStyle(document.querySelector('.part2_div-image img')).width}`;                 
-                })  
-            }
-
-            // Initialisation de currentSlideChilds, HTMLCollection des enfants de la slide
-            let currentSlideChilds = slide.children
-            
-            // currentSlideChilds deviendra Array et chacun de ses élements aura pour style flex 0 (qui réduit la width au néant)
-            // pour pouvoir prendre la valeur de la width de l'élement visible ci-après (via childrenOfMS) et la fonction initiateSliderHeight,
-            // juste le temps d'un instant pour que cela ne soit (presque) pas visible côté client (0,2s)
-            // Array.from(currentSlideChilds).forEach(child => child.style.flex = "0");
-                    
-            // On règle le minuteur par défaut:
-            // currentSlideChilds deviendra Array et chacun de ses élements aura pour style la propriété flex ainsi que sa valeur initial
-            // setTimeout(() => Array.from(currentSlideChilds).forEach(child => child.style.flex = "initial"));
-
-            // Execution de la  initiateSliderHeight()
-            initiateSliderHeight();
-
-            // Ecouteur d'évènement sur la fenêtre à chaque redimensionnement de celle-ci avec comme fonction initiateSliderHeight
-            window.addEventListener('resize', initiateSliderHeight); 
-
-
-            document.querySelectorAll('.part2_div-image img').forEach(img => {
-
-                // console.log(parseInt(getComputedStyle(img).naturalHeight, 10) * 0.75, parseInt(getComputedStyle(img).naturalWidth, 10))
-                // if(parseInt(getComputedStyle(e.target).naturalHeight) * 0.75 > parseInt(getComputedStyle(e.target).naturalWidth, 10)) {
-                    
-                    // img.style.padding = "0 2vw";
-                // }
-
-            })
-        }
-    })    
-
 
 
     /*** MISE AU POINT SUR LA WIDTH/HEIGHT DU SLIDER ET LE FLEX-BASIS DE(S) SLIDE(S) ***/

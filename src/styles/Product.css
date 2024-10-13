@@ -376,6 +376,10 @@ input:focus:not([type="range"]) {
     margin-right: 0.75rem;
 }
 
+.part2_div-image.slide-not-full {
+    flex: initial;
+}
+
 .part2_div-image:last-of-type {
     margin-right: 0;
 }

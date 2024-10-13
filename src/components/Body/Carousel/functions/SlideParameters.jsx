@@ -15,12 +15,25 @@ function SlideParameters(slider, slides) {
                 // On attribue au slider une width de xfois la quantité de slides
                 // Pour que chaque slide ait 100% d'espace et que le slider puisse les contenir entiérement
                 slider.style.width = parseInt("100%", 10) * slides.length + "%";
+
+
+                slides.forEach(slide => {
+                    const arrayDivImg = Array.from(slide.children);
+    
+                    // S'il y'a moins de 4 blocks d'images
+                    if(window.innerWidth > 980 && arrayDivImg.length < 4) {
+                        // On attribue à chaque block d'image une classe qui permettra de les recentrer
+                        arrayDivImg.forEach(divImg => divImg.classList.add("slide-not-full"));
+                    } 
+                })
             }
 
+            // Resizing du slider pour une image sur tout le carousel
             if(document.querySelectorAll('.part2_div-image').length === 1) {
                 slider.style.width = "25%";
             }
 
+            // Resizing du slider pour moins de 4 images sur tout le carousel
             if(document.querySelectorAll('.part2_div-image').length >= 2 && document.querySelectorAll('.part2_div-image').length < 4) {
                 slider.style.width = "66%";
             }
