@@ -5,7 +5,7 @@ function Infos() {
     return (
         <div className="part1">
             <div className="pp-div-mi">
-                <img className="pp-main-image" src={mainPicture} alt="image-1" />
+                <img className="pp-main-image pp-img-n1" src={mainPicture} alt="pp-img-n1" />
             </div>
 
             <div className="pp-dd">

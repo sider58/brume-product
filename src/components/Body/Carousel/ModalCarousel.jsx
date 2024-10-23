@@ -1,10 +1,13 @@
 import SlideInitiator from "./functions/SlideInitiator";
 import SlideParameters from './functions/SlideParameters';
-import FollowingSlide from './functions/FollowingSlide';
-import PreviousSlide from './functions/PreviousSlide';
-import SliderEndEffects from './functions/SliderEndEffects';
+import crossCarousel from '../../../assets/icones/icons8-effacer-grey.svg';
+import carouselArrowIcon from '../../../assets/icones/top-arrow.svg';
+import imgPreviousArrowIcon from '../../../assets/icones/FOREGROUND-PREVIOUS-SIDE.svg';
+import imgFollowingArrowIcon from '../../../assets/icones/FOREGROUND-FOLLOWING-SIDE.svg';
+
 
 function ModalCarousel() {
+    console.log("hhhh")
     /***** AFFICHER LE MENU (AVEC IMAGES EN PLEIN ECRAN) AU CLICK SUR UNE IMAGE DU CAROUSEL PRINCIPAL *****/
 
     /*** GERER SON FUTUR RETRAIT ***/
@@ -14,7 +17,7 @@ function ModalCarousel() {
 
     // Chaîne de caractère qui va servir d'élement sur lequel cliquer pour clore le carousel
     let htmlCrossDiapo = 
-    `<img class="cross-carousel" src="../../public/icones/icons8-effacer-grey.svg" alt="close-button-blur">`
+    `<img class="cross-carousel" src=${crossCarousel} alt="close-button-blur">`
 
     // Fonction qui va nous permettre de clore le carousel (le menu affiché après click sur image)
     function closePPClickedCarousel() {
@@ -23,7 +26,7 @@ function ModalCarousel() {
         document.body.removeAttribute("class");
         
         // On retire l'attribut style de ".navbar" qui l'incrustait en "position: fixed;"
-        navbar.removeAttribute("style")
+        document.querySelector('nav').removeAttribute("style")
 
         // Si le block contenant l'image au centre est présent dans le DOM, alors:
         if(document.querySelector('.pp-c-div-main-f-img-carousel')) {
@@ -53,19 +56,7 @@ function ModalCarousel() {
         background.forEach(element => element.classList.remove("blured"));
 
         // Reinitialisation de direction
-        direction = null;
-    }
-
-    // Fonction qui va nous permettre d'éxecuter au click la fonction closePPDiapo (ci-dessus)
-    function onClickClosePPClickedCarousel() {
-
-        // Ecouteur d'évènement au click, sur l'élément "cross-carousel" (bouton ou croix de cloture):
-        // on lui attribue la fonction closePPDiapo qui va fermer le menu
-        document.querySelector('.cross-carousel').addEventListener('click', closePPClickedCarousel);
-
-        // Ecouteur d'évènement au click, sur l'élément "pp-transparent-bg-click" (arrière plan, intercepteur de click):
-        // on lui attribue la fonction closePPDiapo qui va fermer le menu
-        document.querySelector('.pp-transparent-bg-click').addEventListener('click', closePPClickedCarousel);
+        const direction = null;
     }
 
     /*** GERER SON AFFICHAGE ***/
@@ -95,17 +86,17 @@ function ModalCarousel() {
         background.forEach(element => element.classList.add("t-blured"));
 
         // On fait disparaître la navbar vers le haut avec la classe "translateY(-6rem);"
-        navbar.style.transform = "translateY(-6rem)";
+        document.querySelector('nav').style.transform = "translateY(-6rem)";
 
         // Initialisation de la chaîne de caractère contenant le template du carousel de gauche au click sur img
         let htmlPPCarouselLeftTemplate = 
         `<div class="pp-container-carousel-left-template">
             <div class="pp-carousel-left-template">
                 <div class="pp-div-left-carousel-t-arrow">
-                    <img class="pp-left-carousel-t-arrow" src="../public/icones/top-arrow.svg">
+                    <img class="pp-left-carousel-t-arrow" src=${carouselArrowIcon}>
                 </div>
                 <div class="pp-div-left-carousel-b-arrow">
-                    <img class="pp-left-carousel-b-arrow" src="../public/icones/top-arrow.svg">
+                    <img class="pp-left-carousel-b-arrow" src=${carouselArrowIcon}>
                 </div>
                 
                 <div class="pp-slider-left-template">
@@ -125,8 +116,8 @@ function ModalCarousel() {
                 </div>
 
                 <!-- FLECHES SUR IMAGE PRINCIPALE -->
-                    <img class="pp-full-img-l-arrow" src="../public/icones/FOREGROUND LEFT SIDE.svg">
-                    <img class="pp-full-img-r-arrow" src="../public/icones/FOREGROUND LEFT SIDE.svg">
+                    <img class="pp-full-img-l-arrow" src=${imgPreviousArrowIcon}>
+                    <img class="pp-full-img-r-arrow" src=${imgFollowingArrowIcon}>
                 <!-- ********** -->
             </div>
         </div>`
@@ -141,13 +132,14 @@ function ModalCarousel() {
 
         // Grâce aux élements issue de htmlCrossFooterMenu (maintenant: ".cross-carousel") et htmlFooterTransparentBG (maintenant: ".f-transparent-bg-click")
         // s'il y'a clicks sur l'un d'eux on clot le menu grâce l'execution de la fonction onClickClosePPClickedCarousel
-        onClickClosePPClickedCarousel();
+        document.querySelector('.cross-carousel').addEventListener('click', closePPClickedCarousel);
+        document.querySelector('.pp-transparent-bg-click').addEventListener('click', closePPClickedCarousel);
 
         // Pour chacune des images
         allPPImgComplete.forEach((allImg, index) => {
 
             // Cloner chacune des images
-            allFullImg = allImg.cloneNode(false);
+            const allFullImg = allImg.cloneNode(false);
 
             // Leurs attribuer une classe propre à leurs position
             allFullImg.className = `pp-full-img-n${index + 1}`;
@@ -172,7 +164,7 @@ function ModalCarousel() {
             }
 
             // Initialisation de htmlAllPPDiapoImg
-            htmlAllPPCarouselClickedImg = '';
+            let htmlAllPPCarouselClickedImg = '';
 
             // Lui attribuer l'élement parent 'pp-img-carousel-left-template' via cet chaîne de caractère
             htmlAllPPCarouselClickedImg += 
@@ -366,17 +358,16 @@ function ModalCarousel() {
                 /* MISE EN PLACE DU CAROUSEL DEROULANT DE GAUCHE */
 
                 // Initialisation des flèches directionnelles
-                previousArrowClickedCarousel = document.querySelector('.pp-div-left-carousel-t-arrow');
-                nextArrowClickedCarousel = document.querySelector('.pp-div-left-carousel-b-arrow');
+                const previousArrowClickedCarousel = document.querySelector('.pp-div-left-carousel-t-arrow');
+                const nextArrowClickedCarousel = document.querySelector('.pp-div-left-carousel-b-arrow');
 
                 // Reinitialisation de direction
-                direction = null;
+                let direction = null;
 
                 // Fonction qui va gérer au click, selon les conditions, les instructions données via les fonctions PreviousSlide, FollowingSlide et slideTransitionEndEvent
                 function leftTemplateCarousel() {
                     // Si le template à gauche et le carousel au centre est détecté dans le DOM
                     if(document.querySelector('.pp-container-carousel-left-template') && document.querySelector('.pp-c-div-main-f-img-carousel')) {
-                        console.log("come feel it")
 
                         // Si la fenêtre de largeur d'écran est supérieur à 980px, alors:
                         if(window.innerWidth > 980) {
@@ -474,7 +465,7 @@ function ModalCarousel() {
                                 carouselImg.classList.remove("pp-full-img-hidden");
                     
                                 // De mainImgCount on récupère l'index de la valeur '/'
-                                mainImgSplitCount = mainImgCount.indexOf("/");
+                                const mainImgSplitCount = mainImgCount.indexOf("/");
 
                                 // On récupère le total grâce à mainImgSplitCount 
                                 // (on prend en compte tout ce qui vient après son index via slice(), utile s'il y'a un nombre à deux chiffres d'images)
@@ -502,7 +493,7 @@ function ModalCarousel() {
                     console.log('do it again')
                                     
                     // mainImgSplit récupère à partir de mainImgCount, l'index de la valeur '/'
-                    mainImgSplitCount = mainImgCount.indexOf("/");
+                    const mainImgSplitCount = mainImgCount.indexOf("/");
 
                     // mainImgTotalCount récupère la quantité totale d'images grâce à la propriété length utilisé sur allPPImgComplete
                     mainImgTotalCount = allPPImgComplete.length;
@@ -576,17 +567,18 @@ function ModalCarousel() {
                 nextFullImgArrow.addEventListener('click', () => {
 
                     console.log(" ihoho")
-                                    
-                    // mainImgSplit récupère à partir de mainImgCount, l'index de la valeur '/'
-                    mainImgSplitCount = mainImgCount.indexOf("/");
-
+                    
                     // mainImgTotalCount récupère la quantité totale d'images grâce à la propriété length utilisé sur allPPImgComplete
-                    mainImgTotalCount = allPPImgComplete.length;
+                    const mainImgTotalCount = allPPImgComplete.length;
 
                     // mainImgCount devient soit:
                     // Si mainImgCount est infèrieur à mainImgTotalCount alors: on additione par 1 l'actuel nombre à gauche de la barre de compte et on rajoute le reste tel quel
                     // Sinon: on ajoute manuellement avant le nombre total d'image "1/"
-                    mainImgCount = parseInt(mainImgCount.slice(0, mainImgSplitCount), 10) < mainImgTotalCount ? (parseInt(mainImgCount.slice(0, mainImgSplitCount), 10) + 1) + `${mainImgCount.slice(mainImgSplitCount)}`: "1/" + mainImgTotalCount;
+                    const mainImgCount = parseInt(mainImgCount.slice(0, mainImgSplitCount), 10) < mainImgTotalCount ? (parseInt(mainImgCount.slice(0, mainImgSplitCount), 10) + 1) + `${mainImgCount.slice(mainImgSplitCount)}`: "1/" + mainImgTotalCount;
+
+                    // mainImgSplit récupère à partir de mainImgCount, l'index de la valeur '/'
+                    const mainImgSplitCount = mainImgCount.indexOf("/");
+                    
             
                     // On ajoute mainImgCount à 'pp-main-carousel-count'
                     document.querySelector('.pp-main-carousel-count').innerHTML = mainImgCount;
@@ -597,7 +589,7 @@ function ModalCarousel() {
                     let mainImg = document.querySelector('.pp-main-full-img');
 
                     // Cette variable récupère la valeur de l'attribut classe de notre image, sépare ses classes en sous-string et on en récupère la première
-                    mainImgRef = mainImg.className.split(' ')[0];
+                    let mainImgRef = mainImg.className.split(' ')[0];
 
                     // Via la méthode indexOf(), on récupère l'index de la seule lettre "n" présente dans mainImgRef 
                     mainImgNRef = mainImgRef.indexOf("n");

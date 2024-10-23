@@ -20,6 +20,8 @@ function Carousel() {
         {id: 5, src: image5},
         {id: 6, src: image6},
     ];
+
+    const carouselElements = useRef({});
     
     const [imgNativeDimensions, setImgNativeDimensions] = useState([]);
     
@@ -28,36 +30,34 @@ function Carousel() {
 
         const img = event.target;
 
-        const width = event.target.naturalWidth;
-        const height = event.target.naturalHeight;
+        const nativeWidth = event.target.naturalWidth;
+        const nativeHeight = event.target.naturalHeight;
 
-        setImgNativeDimensions((prevHeight) => ([...prevHeight, {img, width, height}]));
+        setImgNativeDimensions((prevHeight) => ([...prevHeight, {img, nativeWidth, nativeHeight}]));
     }
 
-    // ImageResize va nous permettre de redimensionner certaines images qui pourraient etre compressé par un élement parent
-    useEffect(() => {
 
-        ImageResizing(imgNativeDimensions)
-    }, [imgNativeDimensions])
+    // ImageResize va nous permettre de redimensionner certaines images qui pourraient etre compressé par un élement parent
+    ImageResizing(imgNativeDimensions, carouselElements.current['part2_slider'])
+    MainCarousel(carouselElements);
 
     useEffect(() => {
         
-        MainCarousel();
         ModalCarousel()
     }, []); 
 
     return (
-        <div className="part2">
-            <div className="part2_carousel">
-                <div className="pp-c-arrows">
-                    <img className="pp-left-arrow" src="/src/assets/icones/SLIDE RIGHT.svg" alt="Left Arrow" />
-                    <img className="pp-right-arrow" src="/src/assets/icones/SLIDE RIGHT.svg" alt="Right Arrow" />
+        <div ref={el => carouselElements.current['part2'] = el} className="part2">
+            <div ref={el => carouselElements.current['part2_carousel'] = el} className="part2_carousel">
+                <div ref={el => carouselElements.current['pp-c-arrows'] = el} className="pp-c-arrows">
+                    <img ref={el => carouselElements.current['pp-left-arrow'] = el} className="pp-left-arrow" src="/src/assets/icones/SLIDE RIGHT.svg" alt="Left Arrow" />
+                    <img ref={el => carouselElements.current['pp-right-arrow'] = el} className="pp-right-arrow" src="/src/assets/icones/SLIDE RIGHT.svg" alt="Right Arrow" />
                 </div>
 
-                <div className="part2_slider">
+                <div ref={el => carouselElements.current['part2_slider'] = el} className="part2_slider">
                     {images.map((image) => (
                         <div className="part2_div-image" key={image.id}>
-                            <img src={image.src} onLoad={(e) => handleImageLoad(e)} />
+                            <img className={"pp-img-n" + (image.id + 1)} src={image.src} onLoad={(e) => handleImageLoad(e)} onClick={ModalCarousel()} alt={"pp-img-n" + (image.id + 1)} />
                         </div>
                     ))}
                 </div>
