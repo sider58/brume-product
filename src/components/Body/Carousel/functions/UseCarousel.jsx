@@ -1,16 +1,20 @@
 function useCarousel(elements, carouselClass, sliderClass, slidesClass) {
 
+    // Voir si utiliser un useReducer ou un useState au lieu d'une variable
+
+
     // direction va nous indiquer le sens que va prendre le carousel,
     // si c'est positif il se dirige vers l'arrière
     // si c'est négatif il se dirige vers l'avant
     let direction;
+
 
     // Cette fonction s'executera directement via écouteur d'évènements au click sur la flèche gauche (précèdente)
     function PreviousSlide(translateAxis) {
 
         if(elements !== undefined) {
 
-            // Si c'est le premier click sur la flèche, ou que direction est null et que slider est 'pp-slider-left-template', ou que direction est null et que slider est 'part2_slider' et que son carousel ait un justify-content ne contenant pas la valeur 'flex-end' alors:
+            // Si c'est le premier click sur la flèche, ou que direction est null et que slider est 'pp-slider-modal', ou que direction est null et que slider est 'part2_slider' et que son carousel ait un justify-content ne contenant pas la valeur 'flex-end' alors:
             if(!direction || direction === -1) {
     
                 // Déplacer le premier enfant du slider et le placer en tant que dernier de celui-ci

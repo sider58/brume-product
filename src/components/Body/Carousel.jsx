@@ -1,13 +1,14 @@
-import {useRef, useState, useEffect} from 'react'
-import MainCarousel from './Carousel/MainCarousel'
-import ModalCarousel from './Carousel/ModalCarousel'
-import ImageResizing from './Carousel/functions/ImageResizing'
 import image1 from '../../assets/images/eytys_titan-wool-black-f-02.jpg'
 import image2 from '../../assets/images/eytys_titan-wool-black-f-03.jpg'
 import image3 from '../../assets/images/eytys_titan-wool-black-f-04.jpg'
 import image4 from '../../assets/images/eytys_titan-wool-black-m-02.jpg'
 import image5 from '../../assets/images/eytys_titan-wool-black-m-03.jpg'
 import image6 from '../../assets/images/eytys_titan-wool-black-m-04.jpg'
+import {useRef, useState, useEffect} from 'react'
+import ImageResizing from './Carousel/functions/ImageResizing'
+import MainCarousel from './Carousel/MainCarousel'
+import ModalCarousel from './Carousel/ModalCarousel'
+import { createPortal } from 'react-dom'
 
 
 function Carousel() {
@@ -16,9 +17,9 @@ function Carousel() {
         {id: 1, src: image1},
         {id: 2, src: image2},
         {id: 3, src: image3},
-        {id: 4, src: image4},
-        {id: 5, src: image5},
-        {id: 6, src: image6},
+        // {id: 4, src: image4},
+        // {id: 5, src: image5},
+        // {id: 6, src: image6},
     ];
 
     const carouselElements = useRef({});
@@ -41,12 +42,21 @@ function Carousel() {
     ImageResizing(imgNativeDimensions, carouselElements.current['part2_slider'])
     MainCarousel(carouselElements);
 
-    useEffect(() => {
+    const [showModal, setShowModal] = useState(false);
+
+    const someMethod = (e) => {
+        setShowModal(true);
+    }
+
+    // useEffect(() => {
         
         ModalCarousel()
-    }, []); 
+    // }, []); 
 
     return (
+        // {showModal && createPortal(
+        //     <h1>Test</h1>, document.body
+        // )}
         <div ref={el => carouselElements.current['part2'] = el} className="part2">
             <div ref={el => carouselElements.current['part2_carousel'] = el} className="part2_carousel">
                 <div ref={el => carouselElements.current['pp-c-arrows'] = el} className="pp-c-arrows">
@@ -57,7 +67,7 @@ function Carousel() {
                 <div ref={el => carouselElements.current['part2_slider'] = el} className="part2_slider">
                     {images.map((image) => (
                         <div className="part2_div-image" key={image.id}>
-                            <img className={"pp-img-n" + (image.id + 1)} src={image.src} onLoad={(e) => handleImageLoad(e)} onClick={ModalCarousel()} alt={"pp-img-n" + (image.id + 1)} />
+                            <img className={"pp-img-n" + (image.id + 1)} src={image.src} onLoad={(e) => handleImageLoad(e)} onClick={someMethod} alt={"pp-img-n" + (image.id + 1)} />
                         </div>
                     ))}
                 </div>

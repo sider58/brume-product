@@ -472,9 +472,9 @@ function closePPClickedCarousel() {
     navbar.removeAttribute("style")
 
     // Si le block contenant l'image au centre est présent dans le DOM, alors:
-    if(document.querySelector('.pp-c-div-main-f-img-carousel')) {
+    if(document.querySelector('.pp-c-div_zoom-img')) {
         // On le retire du DOM
-        document.querySelector('.pp-c-div-main-f-img-carousel').remove(); 
+        document.querySelector('.pp-c-div_zoom-img').remove(); 
     } 
 
     // Si le menu du carousel est présent dans le DOM
@@ -562,10 +562,10 @@ function ppDisplayCarouselClicked(clickedImg) {
     // On l'insère juste après l'élement nav
     document.querySelector('nav').insertAdjacentHTML('afterend', htmlPPCarouselLeftTemplate);
 
-    // On initialise "pp-div-main-f-img-carousel" et "pp-c-div-main-f-img-carousel" via cet chaîne de caractère,
+    // On initialise "pp-div-main-f-img-carousel" et "pp-c-div_zoom-img" via cet chaîne de caractère,
     // qui seront les parents de chacunes des images qui pourront être affiché au centre
     let htmlFullImgContainer = 
-    `<div class="pp-c-div-main-f-img-carousel">
+    `<div class="pp-c-div_zoom-img">
         <div class="pp-div-main-f-img-carousel">
             <div class="pp-full-img">
             </div>
@@ -647,7 +647,7 @@ function ppDisplayCarouselClicked(clickedImg) {
         carouselTemplateWidth = getComputedStyle(document.querySelector('.pp-container-carousel-left-template')).width;
         
         // On attribue une nouvelle valeur à la width de notre template de gauche, pour que l'image soit bien aligné au centre
-        document.querySelector('.pp-c-div-main-f-img-carousel').style.width = `calc(100% + ${carouselTemplateWidth})`;
+        document.querySelector('.pp-c-div_zoom-img').style.width = `calc(100% + ${carouselTemplateWidth})`;
     }    
 
     // Si la fenêtre d'écran est comprise entre 720px et 980px, ou supérieur ou égale à 1995px, alors:
@@ -665,7 +665,7 @@ function ppDisplayCarouselClicked(clickedImg) {
         // direction = null;
 
         // Si le template et notre carousel au centre est détecté
-        if(document.querySelector('.pp-container-carousel-left-template') && document.querySelector('.pp-c-div-main-f-img-carousel')) {
+        if(document.querySelector('.pp-container-carousel-left-template') && document.querySelector('.pp-c-div_zoom-img')) {
 
             // On récupère la largeur de 'pp-container-carousel-left-template'
             carouselTemplateWidth = getComputedStyle(document.querySelector('.pp-container-carousel-left-template')).width;
@@ -697,7 +697,7 @@ function ppDisplayCarouselClicked(clickedImg) {
             if(window.innerWidth > 980) {
 
                 // On attribue une nouvelle valeur à la width de notre template de gauche, pour que l'image soit bien aligné au centre
-                document.querySelector('.pp-c-div-main-f-img-carousel').style.width = `calc(100% + ${carouselTemplateWidth})`;
+                document.querySelector('.pp-c-div_zoom-img').style.width = `calc(100% + ${carouselTemplateWidth})`;
 
                 // Si un des sliders n'a pas d'enfant on le retire du DOM
                 document.querySelectorAll('.pp-slide-left-template').forEach(div => div.childElementCount === 0 ? div.remove() : '')
@@ -710,7 +710,7 @@ function ppDisplayCarouselClicked(clickedImg) {
             if(window.innerWidth <= 980 && window.innerWidth > 720) {
 
                 // On rétabli la width du carousel au centre à 100%
-                document.querySelector('.pp-c-div-main-f-img-carousel').style.width = "100%";
+                document.querySelector('.pp-c-div_zoom-img').style.width = "100%";
                 
                 // Si l'on ne détecte pas la/les slide(s) dans le template ou que le reste de la division entre les enfants du slide soit inférieur à 4   
                 if(!document.querySelector('.pp-slide-left-template') || (document.querySelector('.pp-slide-left-template').childElementCount % 4 < 4)) {
@@ -819,7 +819,7 @@ allPPImgComplete.forEach((img, index) => {
             // Fonction qui va gérer au click, selon les conditions, les instructions données via les fonctions PreviousSlide, FollowingSlide et slideTransitionEndEvent
             function leftTemplateCarousel() {
                 // Si le template à gauche et le carousel au centre est détecté dans le DOM
-                if(document.querySelector('.pp-container-carousel-left-template') && document.querySelector('.pp-c-div-main-f-img-carousel')) {
+                if(document.querySelector('.pp-container-carousel-left-template') && document.querySelector('.pp-c-div_zoom-img')) {
                     console.log("come feel it")
 
                     // Si la fenêtre de largeur d'écran est supérieur à 980px, alors:
