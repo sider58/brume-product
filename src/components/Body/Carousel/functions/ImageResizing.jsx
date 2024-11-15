@@ -1,25 +1,30 @@
 import { useEffect } from "react";
+import useImages from "../../useImages";
 
-// Avec cette fonction nous pourrons redimensionné une image qui pourrait etre compressé par la width/height de son parent
-function ImageResizing(tab, slider) {
+// Fonction qui va agir dans la gestion d'images dans le carousel (images hors slides, redimensionnement d'images)
+const ImageResizing = (slider) => {
 
+    const {carouselImgRoot} = useImages();
+    
+    /***** GESTION DES IMAGES CAROUSEL HORS USAGE *****/
 
     useEffect(() => {
-        
-        // Fonction qui va venir ajouter des classes qui vont contribuer à la bonne disposition du carousel
-        function withoutSlides() {
+        // Fonction qui va s'executer s'il y'a pas assez d'images pour faire un carousel, via des classes y faire une gestion 
+        const withoutSlides = () => {
             
             if(slider) {
-                if(tab.length === 1) {
+                // S'il y'a 1 image contenu dans le carousel
+                if(carouselImgRoot.length === 1) {
                     slider.classList.add("tablet-1img")
                 }
         
-                if(tab.length === 2) {
+                // S'il y'a 2 images contenu dans le carousel
+                if(carouselImgRoot.length === 2) {
                     slider.classList.add("tablet-2img")
                 }
     
                 if(slider.querySelectorAll('.part2_slide').length === 0) {
-                    slider.classList.add("no-slide")
+                    slider.classList.add("img-low_no-slide")
 
                     if(slider.style.getPropertyValue("width") !== '') {
                         slider.style.removeProperty("width");
@@ -38,7 +43,7 @@ function ImageResizing(tab, slider) {
                 }
 
                 if(window.innerWidth < 720 || window.innerWidth < 980 && slider.querySelectorAll('.part2_slide').length > 0) {
-                    slider.classList.remove("no-slide");
+                    slider.classList.remove("img-low_no-slide");
                 }
             }
         }
@@ -47,31 +52,14 @@ function ImageResizing(tab, slider) {
         window.addEventListener('resize', withoutSlides);
 
         return () => window.removeEventListener('resize', withoutSlides);
-
-    }, [slider, tab])
-
+    }, [slider])
 
 
-    useEffect(() => {
 
-        tab.forEach(obj => {
-            
-            const img = obj.img
-    
-            // Redimensionnement selon leurs dimension originel
-            if(obj.nativeWidth > obj.nativeHeight) {
-                img.style.padding = "1.75vw 0";
-            }
-    
-            if(obj.nativeHeight > obj.nativeWidth) {
-                img.style.padding = "0 1.75vw";
-            }
-        });
-    }, [tab])
-
-
+    /***** INITIATION D'UNE HAUTEUR POUR CHACUNES DES IMAGES ISSU DU CAROUSEL  *****/
     
     useEffect(() => {
+
         // Etablit une hauteur = largeur de la première image du carousel, pour que chaque image soit assez carré 
         function initiateSliderHeight() {
     

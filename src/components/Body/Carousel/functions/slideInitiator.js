@@ -1,5 +1,5 @@
-// La fonction du carousel qui va nous permettre de créer les slides, via la segmentation des blocks images
-function SlideInitiator(allImg, interval, slideClass, slider) {
+// La fonction du carousel qui va nous permettre de créer des slides, via la segmentation des blocks images
+const slideInitiator = (allImg, interval, slideClass, slider) => {
 
     const tab = [];
 
@@ -34,4 +34,4 @@ function SlideInitiator(allImg, interval, slideClass, slider) {
     });
 }
 
-export default SlideInitiator 
+export default slideInitiator 

@@ -1,8 +1,9 @@
-import SlideInitiator from './functions/SlideInitiator';
-import SlideParameters from './functions/SlideParameters';
-import mainCarouselSplitByBreakpoints from './functions/mainCarouselSplitByBreakpoints';
-import useCarousel from './functions/UseCarousel';
+import slideInitiator from './functions/slideInitiator';
+import slideParameters from './functions/slideParameters';
+import useCarousel from './functions/useCarousel';
+import handleCarouselByBreakpoints from './functions/handleCarouselByBreakpoints';
 import { useEffect } from 'react';
+
 
 function MainCarousel(elements) {
  
@@ -14,6 +15,15 @@ function MainCarousel(elements) {
 
     useEffect(() => {
 
+        if(window.innerWidth > 720 && window.innerWidth <= 980) {
+            
+            if(elements.current['part2_slider'].querySelectorAll('.part2_div-image img').length > 2) {
+                elements.current['part2_slider'].classList.add("2-img")
+    
+                slideInitiator(elements.current['part2_slider'].querySelectorAll('.part2_div-image'), 2, "part2_slide", '.part2_slider');    
+            }
+        }
+
         if(window.innerWidth > 980) {
     
             // Si les images du carousel sont égale ou supérieur au nombre de 4
@@ -21,58 +31,93 @@ function MainCarousel(elements) {
     
                 elements.current['part2_slider'].classList.add("4-img")
     
-                // Création de(s) slide(s) via SlideInitiator
-                SlideInitiator(elements.current['part2_slider'].querySelectorAll('.part2_div-image'), 4, "part2_slide", '.part2_slider');    
-            }
-        }
-    
-        if(window.innerWidth > 720 && window.innerWidth <= 980) {
-            
-            if(elements.current['part2_slider'].querySelectorAll('.part2_div-image img').length > 2) {
-                elements.current['part2_slider'].classList.add("2-img")
-    
-                SlideInitiator(elements.current['part2_slider'].querySelectorAll('.part2_div-image'), 2, "part2_slide", '.part2_slider');    
+                // Création de(s) slide(s) via slideInitiator
+                slideInitiator(elements.current['part2_slider'].querySelectorAll('.part2_div-image'), 4, "part2_slide", '.part2_slider');    
             }
         }
     }, [])
 
+    const {moveBlocksToSlider, handleSliderMutations} = handleCarouselByBreakpoints();
 
     useEffect(() => {
 
+        const slider = elements.current['part2_slider']
+
+        const handleCarouselByBreakpoints = () => {
+
+            // Au dessous de 720px le carousel est censé etre inactif
+            if(window.innerWidth <= 720) {
+    
+                if(slider.classList.contains("2-img")) {
+                    slider.classList.remove("2-img");
+                }
+    
+                if(slider.classList.contains("4-img")) {
+                    slider.classList.remove("4-img");
+                }
+
+                slider.classList.add("no-slide");
+    
+                // Retrait de toute animation au niveau du slider
+                slider.classList.add("p2-slider-no-trans")
+                slider.removeAttribute("style");
+    
+                // Blocks d'images déplacé du slide au slider
+                moveBlocksToSlider(slider, slider.querySelectorAll('.part2_slide'))
+            }
+    
+            if(window.innerWidth > 720) {
+    
+                // La transition prévu doit avoir lieu
+                if(slider.classList.contains("p2-slider-no-trans")) {
+                    slider.classList.remove("p2-slider-no-trans");
+                }
+            }
+    
+            if(window.innerWidth > 720 && window.innerWidth <= 980) {
+    
+                // Cette fonction fait en sorte que les slides contiennent 2 block d'images en toute circonstances
+                handleSliderMutations("4-img", slider, "2-img", slider.querySelectorAll('.part2_slide'), slider.querySelectorAll('.part2_div-image'), 2)
+            }
+    
+            if(window.innerWidth > 980) {
+    
+                // Cette fonction fait en sorte que les slides contiennent 4 block d'images en toute circonstances
+                handleSliderMutations("2-img", slider, "4-img", slider.querySelectorAll('.part2_slide'), slider.querySelectorAll('.part2_div-image'), 4) 
+            }
+        }
+
+
         // Cette fonction va s'assurer de la bonne disposition du carousel au redimensionnement de la fenetre de largeur d'écran
-        window.addEventListener('resize', () => mainCarouselSplitByBreakpoints(elements.current['part2_slider']));
+        window.addEventListener('resize', () => handleCarouselByBreakpoints());
 
         // Nettoyage
-        return () => removeEventListener('resize', mainCarouselSplitByBreakpoints(elements.current['part2_slider']));
-    }, []) 
+        return () => removeEventListener('resize', () => handleCarouselByBreakpoints());
+    }, [elements]) 
 
 
 
     /***** MISE EN PLACE DU CAROUSEL PRINCIPAL *****/
 
-
     /*** MISE AU POINT SUR LA WIDTH/HEIGHT DU SLIDER ET LE FLEX-BASIS DE(S) SLIDE(S) ***/
-
 
     useEffect(() => {
 
-        // Execution de SlideParameters, qui veille à ce que le carousel soit bien aligné en tout temps, ainsi que les images
-        SlideParameters(elements.current['part2_slider'], elements.current['part2_slider'].querySelectorAll('.part2_slide'));
-        window.addEventListener('resize', () => SlideParameters(elements.current['part2_slider'], elements.current['part2_slider'].querySelectorAll('.part2_slide')));
+        // Execution de slideParameters, qui veille à ce que le carousel soit bien aligné en tout temps, ainsi que les images
+        slideParameters(elements.current['part2_slider'], elements.current['part2_slider'].querySelectorAll('.part2_slide'));
+        window.addEventListener('resize', () => slideParameters(elements.current['part2_slider'], elements.current['part2_slider'].querySelectorAll('.part2_slide')));
     
         // Nettoyage
-        return () => {
-            window.removeEventListener('resize', () => SlideParameters(elements.current['part2_slider'], elements.current['part2_slider'].querySelectorAll('.part2_slide')))
-        } 
+        return () => window.removeEventListener('resize', () => slideParameters(elements.current['part2_slider'], elements.current['part2_slider'].querySelectorAll('.part2_slide')))
     }, [])
 
 
-    /***** AFFICHER/CACHER FLECHES DIRECTIONNELLES  *****/
-    
+
+    /*** AFFICHER/CACHER LES FLECHES DIRECTIONNELLES  ***/
     
     useEffect(() => {
         
-        // Execution de ArrowsOnMouseEffects qui régie l'affichage des flèches directionnelles au survol de la souris sur le carousl
+        // Gère l'affichage des flèches directionnelles au survol de la souris sur le carousl
         function ArrowsOnMouseOver(slider, arrowsParent) {
 
             if(slider.querySelectorAll('.part2_slide').length > 0) {
@@ -81,7 +126,7 @@ function MainCarousel(elements) {
             }
         }
 
-        // Execution de ArrowsOnMouseEffects qui régie la disparition des flèches directionnelles dès le départ du survol de la souris hors du carousl
+        // Gère la disparition des flèches directionnelles dès le départ du survol de la souris hors du carousl
         function ArrowsOnMouseLeave(slider, arrowsParent) {
 
             if(slider.querySelectorAll('.part2_slide').length > 0) {
@@ -94,10 +139,10 @@ function MainCarousel(elements) {
         elements.current['part2_carousel'].addEventListener('mouseleave', () => ArrowsOnMouseLeave(elements.current['part2_slider'], elements.current['pp-c-arrows']));
 
         
-        // // Nettoyage
+        // Nettoyage
         return () => {
-            elements.current['part2_carousel'].removeEventListener('mouseover', ArrowsOnMouseOver(elements.current['part2_slider'], elements.current['pp-c-arrows']))
-            elements.current['part2_carousel'].removeEventListener('mouseleave', ArrowsOnMouseLeave(elements.current['part2_slider'], elements.current['pp-c-arrows']))
+            elements.current['part2_carousel'].removeEventListener('mouseover', () => ArrowsOnMouseOver(elements.current['part2_slider'], elements.current['pp-c-arrows']))
+            elements.current['part2_carousel'].removeEventListener('mouseleave', () => ArrowsOnMouseLeave(elements.current['part2_slider'], elements.current['pp-c-arrows']))
         } 
     }, [])
 

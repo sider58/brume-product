@@ -1,78 +1,81 @@
-import image1 from '../../assets/images/eytys_titan-wool-black-f-02.jpg'
-import image2 from '../../assets/images/eytys_titan-wool-black-f-03.jpg'
-import image3 from '../../assets/images/eytys_titan-wool-black-f-04.jpg'
-import image4 from '../../assets/images/eytys_titan-wool-black-m-02.jpg'
-import image5 from '../../assets/images/eytys_titan-wool-black-m-03.jpg'
-import image6 from '../../assets/images/eytys_titan-wool-black-m-04.jpg'
-import {useRef, useState, useEffect} from 'react'
+import "../../styles/MainCarousel.css"
+import useImages from './useImages'
+import {useRef, useState, useEffect, useCallback} from 'react'
 import ImageResizing from './Carousel/functions/ImageResizing'
 import MainCarousel from './Carousel/MainCarousel'
 import ModalCarousel from './Carousel/ModalCarousel'
 import { createPortal } from 'react-dom'
+import useRedimensionningImages from "./Carousel/functions/useRedimensionningImages"
 
 
 function Carousel() {
 
-    const images = [
-        {id: 1, src: image1},
-        {id: 2, src: image2},
-        {id: 3, src: image3},
-        // {id: 4, src: image4},
-        // {id: 5, src: image5},
-        // {id: 6, src: image6},
-    ];
+    const {carouselImgRoot} = useImages();
 
     const carouselElements = useRef({});
     
-    const [imgNativeDimensions, setImgNativeDimensions] = useState([]);
-    
-    // Une fois les images chargés, on va pouvoir inscrire ces données dans un état qui vont nous servir dans ImageResize
-    const handleImageLoad = (event) => {
-
-        const img = event.target;
-
-        const nativeWidth = event.target.naturalWidth;
-        const nativeHeight = event.target.naturalHeight;
-
-        setImgNativeDimensions((prevHeight) => ([...prevHeight, {img, nativeWidth, nativeHeight}]));
+    // Récupèration d'élements du carousel
+    const setRef = (key) => (el) => {
+        if(el) carouselElements.current[key] = el
     }
+    
+    // ImageResizing va initier des changements essentiels aux images issues du carousel
+    ImageResizing(carouselElements.current['part2_slider'])
+    
+    // Redimensionnement d'images selon leurs hauteurs ou largeur dès leurs chargements
+    const handleImageLoad = useRedimensionningImages();
 
-
-    // ImageResize va nous permettre de redimensionner certaines images qui pourraient etre compressé par un élement parent
-    ImageResizing(imgNativeDimensions, carouselElements.current['part2_slider'])
+    // Initialisation du carousel principal
     MainCarousel(carouselElements);
 
+    // Futur dentifiant de l'état du carousel
     const [showModal, setShowModal] = useState(false);
+    
+    // Futur classe de l'une des image cliqué
+    const [clickedImgId, setClickedImgId] = useState(null)
 
-    const someMethod = (e) => {
-        setShowModal(true);
+    const getClickedImgId = (e) => {
+        window.innerWidth > 720 && setShowModal(true)
+        setClickedImgId(e.target.className) 
     }
 
-    // useEffect(() => {
-        
-        ModalCarousel()
-    // }, []); 
+    useEffect(() => {
+        // Rétablissement du scroll
+        if(!showModal && document.body.classList.contains("oY")) {
+            document.body.classList.remove("oY");
+        }
+    }, [showModal])
 
     return (
-        // {showModal && createPortal(
-        //     <h1>Test</h1>, document.body
-        // )}
-        <div ref={el => carouselElements.current['part2'] = el} className="part2">
-            <div ref={el => carouselElements.current['part2_carousel'] = el} className="part2_carousel">
-                <div ref={el => carouselElements.current['pp-c-arrows'] = el} className="pp-c-arrows">
-                    <img ref={el => carouselElements.current['pp-left-arrow'] = el} className="pp-left-arrow" src="/src/assets/icones/SLIDE RIGHT.svg" alt="Left Arrow" />
-                    <img ref={el => carouselElements.current['pp-right-arrow'] = el} className="pp-right-arrow" src="/src/assets/icones/SLIDE RIGHT.svg" alt="Right Arrow" />
+        <>
+        {/*** SEGMENT CAROUSEL ***/}
+        <div ref={setRef('part2')} className="part2">
+
+            {/*** CAROUSEL ***/}
+            <div ref={setRef('part2_carousel')} className="part2_carousel">
+
+                {/*** FLECHES CAROUSEL ***/}
+                <div ref={setRef('pp-c-arrows')} className="pp-c-arrows">
+                    <img ref={setRef('pp-left-arrow')} className="pp-left-arrow" src="/src/assets/icones/SLIDE RIGHT.svg" alt="Left Arrow" />
+                    <img ref={setRef('pp-right-arrow')} className="pp-right-arrow" src="/src/assets/icones/SLIDE RIGHT.svg" alt="Right Arrow" />
                 </div>
 
-                <div ref={el => carouselElements.current['part2_slider'] = el} className="part2_slider">
-                    {images.map((image) => (
+                {/*** SLIDER ET SES IMAGES ***/}
+                <div ref={setRef('part2_slider')} className="part2_slider">
+                    {carouselImgRoot.map((image) => (
                         <div className="part2_div-image" key={image.id}>
-                            <img className={"pp-img-n" + (image.id + 1)} src={image.src} onLoad={(e) => handleImageLoad(e)} onClick={someMethod} alt={"pp-img-n" + (image.id + 1)} />
+                            <img className={"pp-img-n" + (image.id + 1)} src={image.src} onLoad={(e) => handleImageLoad(e)} onClick={(e) => getClickedImgId(e)} alt={"pp-img-n" + (image.id + 1)} />
                         </div>
                     ))}
                 </div>
             </div>
         </div>
+
+        {showModal &&
+            /***** Création du modal : Carousel + Image centrée (conditionné par showModal) *****/
+            createPortal(<ModalCarousel clickedImgId={clickedImgId} closeModal={() => setShowModal(false)} />, document.querySelector('.container-modal'))
+        }
+        </>
     );
 }
 

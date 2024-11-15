@@ -472,9 +472,9 @@ function closePPClickedCarousel() {
     navbar.removeAttribute("style")
 
     // Si le block contenant l'image au centre est présent dans le DOM, alors:
-    if(document.querySelector('.pp-c-div_zoom-img')) {
+    if(document.querySelector('.pp-c-div_center-img')) {
         // On le retire du DOM
-        document.querySelector('.pp-c-div_zoom-img').remove(); 
+        document.querySelector('.pp-c-div_center-img').remove(); 
     } 
 
     // Si le menu du carousel est présent dans le DOM
@@ -562,10 +562,10 @@ function ppDisplayCarouselClicked(clickedImg) {
     // On l'insère juste après l'élement nav
     document.querySelector('nav').insertAdjacentHTML('afterend', htmlPPCarouselLeftTemplate);
 
-    // On initialise "pp-div-main-f-img-carousel" et "pp-c-div_zoom-img" via cet chaîne de caractère,
+    // On initialise "pp-div-main-f-img-carousel" et "pp-c-div_center-img" via cet chaîne de caractère,
     // qui seront les parents de chacunes des images qui pourront être affiché au centre
     let htmlFullImgContainer = 
-    `<div class="pp-c-div_zoom-img">
+    `<div class="pp-c-div_center-img">
         <div class="pp-div-main-f-img-carousel">
             <div class="pp-full-img">
             </div>
@@ -647,7 +647,7 @@ function ppDisplayCarouselClicked(clickedImg) {
         carouselTemplateWidth = getComputedStyle(document.querySelector('.pp-container-carousel-left-template')).width;
         
         // On attribue une nouvelle valeur à la width de notre template de gauche, pour que l'image soit bien aligné au centre
-        document.querySelector('.pp-c-div_zoom-img').style.width = `calc(100% + ${carouselTemplateWidth})`;
+        document.querySelector('.pp-c-div_center-img').style.width = `calc(100% + ${carouselTemplateWidth})`;
     }    
 
     // Si la fenêtre d'écran est comprise entre 720px et 980px, ou supérieur ou égale à 1995px, alors:
@@ -665,7 +665,7 @@ function ppDisplayCarouselClicked(clickedImg) {
         // direction = null;
 
         // Si le template et notre carousel au centre est détecté
-        if(document.querySelector('.pp-container-carousel-left-template') && document.querySelector('.pp-c-div_zoom-img')) {
+        if(document.querySelector('.pp-container-carousel-left-template') && document.querySelector('.pp-c-div_center-img')) {
 
             // On récupère la largeur de 'pp-container-carousel-left-template'
             carouselTemplateWidth = getComputedStyle(document.querySelector('.pp-container-carousel-left-template')).width;
@@ -697,7 +697,7 @@ function ppDisplayCarouselClicked(clickedImg) {
             if(window.innerWidth > 980) {
 
                 // On attribue une nouvelle valeur à la width de notre template de gauche, pour que l'image soit bien aligné au centre
-                document.querySelector('.pp-c-div_zoom-img').style.width = `calc(100% + ${carouselTemplateWidth})`;
+                document.querySelector('.pp-c-div_center-img').style.width = `calc(100% + ${carouselTemplateWidth})`;
 
                 // Si un des sliders n'a pas d'enfant on le retire du DOM
                 document.querySelectorAll('.pp-slide-left-template').forEach(div => div.childElementCount === 0 ? div.remove() : '')
@@ -710,7 +710,7 @@ function ppDisplayCarouselClicked(clickedImg) {
             if(window.innerWidth <= 980 && window.innerWidth > 720) {
 
                 // On rétabli la width du carousel au centre à 100%
-                document.querySelector('.pp-c-div_zoom-img').style.width = "100%";
+                document.querySelector('.pp-c-div_center-img').style.width = "100%";
                 
                 // Si l'on ne détecte pas la/les slide(s) dans le template ou que le reste de la division entre les enfants du slide soit inférieur à 4   
                 if(!document.querySelector('.pp-slide-left-template') || (document.querySelector('.pp-slide-left-template').childElementCount % 4 < 4)) {
@@ -819,7 +819,7 @@ allPPImgComplete.forEach((img, index) => {
             // Fonction qui va gérer au click, selon les conditions, les instructions données via les fonctions PreviousSlide, FollowingSlide et slideTransitionEndEvent
             function leftTemplateCarousel() {
                 // Si le template à gauche et le carousel au centre est détecté dans le DOM
-                if(document.querySelector('.pp-container-carousel-left-template') && document.querySelector('.pp-c-div_zoom-img')) {
+                if(document.querySelector('.pp-container-carousel-left-template') && document.querySelector('.pp-c-div_center-img')) {
                     console.log("come feel it")
 
                     // Si la fenêtre de largeur d'écran est supérieur à 980px, alors:
@@ -861,8 +861,8 @@ allPPImgComplete.forEach((img, index) => {
             let fullImg = document.querySelectorAll('.pp-full-img img');
 
             // On déclare sur chaque image (full) qui n'a pas l'élement 'pp-main-full-img', la classe 'pp-cliked-carousel-img-hidden'
-            document.querySelectorAll('.pp-full-img img:not(.pp-main-full-img)').forEach(carouselImg => {
-                carouselImg.classList.add("pp-full-img-hidden");
+            document.querySelectorAll('.pp-full-img img:not(.pp-main-full-img)').forEach(carouselImgRoot => {
+                carouselImgRoot.classList.add("pp-full-img-hidden");
             })
 
             /*** MISE EN PLACE DU COMPTEUR (EN HAUT A DROITE DE L'IMAGE EN VISU)  ***/
@@ -898,12 +898,12 @@ allPPImgComplete.forEach((img, index) => {
                     templateImgRef = templateImgBasicRef.slice(templateImgNRef + 1);
 
                     // Pour chacune des images du carousel (image présente au centre):
-                    fullImg.forEach(carouselImg => {
+                    fullImg.forEach(carouselImgRoot => {
 
                         // Si l'image qui a été clické via le template (carousel à gauche) à la même classe que l'une des images au centre (visible ou non)
-                        if(templateImg.classList.contains(templateImgBasicRef) && carouselImg.classList.contains(templateImgBasicRef)) {
+                        if(templateImg.classList.contains(templateImgBasicRef) && carouselImgRoot.classList.contains(templateImgBasicRef)) {
 
-                            // Pour chacune des images (templateImg ou carouselImg) qui ont actuellement la classe 'pp-main-full-img' leurs retirer cette classe 
+                            // Pour chacune des images (templateImg ou carouselImgRoot) qui ont actuellement la classe 'pp-main-full-img' leurs retirer cette classe 
                             document.querySelectorAll('.pp-main-full-img').forEach(img => {
                                 img.classList.remove("pp-main-full-img");
                             })
@@ -912,10 +912,10 @@ allPPImgComplete.forEach((img, index) => {
                             templateImg.classList.add("pp-main-full-img");
 
                             // Ajouter à l'image correspondante la classe 'pp-main-full-img'
-                            carouselImg.classList.add("pp-main-full-img");
+                            carouselImgRoot.classList.add("pp-main-full-img");
 
                             // Lui retirer la classe 'pp-full-img-hidden' 
-                            carouselImg.classList.remove("pp-full-img-hidden");
+                            carouselImgRoot.classList.remove("pp-full-img-hidden");
                 
                             // De mainImgCount on récupère l'index de la valeur '/'
                             mainImgSplitCount = mainImgCount.indexOf("/");
@@ -977,7 +977,7 @@ allPPImgComplete.forEach((img, index) => {
                 mainImgRef = parseInt(mainImgRef, 10);
                 
                 // Pour chacune des images au centre qui n'est pas 'pp-main-full-img' (qui n'est pas visible au centre):
-                document.querySelectorAll('.pp-full-img img:not(.pp-main-full-img)').forEach(carouselImg => {
+                document.querySelectorAll('.pp-full-img img:not(.pp-main-full-img)').forEach(carouselImgRoot => {
                     
                     // Si mainImg contient 'pp-full-img-n1', alors:
                     if(mainImg.classList.contains("pp-full-img-n1")) {
@@ -997,7 +997,7 @@ allPPImgComplete.forEach((img, index) => {
                     }
 
                     // Si elle contient la classe avec la réfèrence (n°) inférieur de 1 à l'élement 'pp-main-full-img', alors:
-                    if(carouselImg.classList.contains(`pp-full-img-n${mainImgRef - 1}`)) {
+                    if(carouselImgRoot.classList.contains(`pp-full-img-n${mainImgRef - 1}`)) {
                         
                         // Sélectionner les images ayant la réference de 'pp-main-full-img' et leurs retirer cette classe
                         document.querySelectorAll(`.pp-full-img-n${mainImgRef}`).forEach(img => {
@@ -1053,10 +1053,10 @@ allPPImgComplete.forEach((img, index) => {
                 mainImgRef = parseInt(mainImgRef, 10);
 
                 // Pour chacune des images au centre qui n'est pas 'pp-main-full-img' (qui n'est pas visible au centre):
-                document.querySelectorAll('.pp-full-img img:not(.pp-main-full-img)').forEach(carouselImg => {
+                document.querySelectorAll('.pp-full-img img:not(.pp-main-full-img)').forEach(carouselImgRoot => {
 
                     // Si elle contient la classe avec la réfèrence (n°) supérieur de 1 à l'élement 'pp-main-full-img', alors:
-                    if(carouselImg.classList.contains(`pp-full-img-n${mainImgRef + 1}`)) {
+                    if(carouselImgRoot.classList.contains(`pp-full-img-n${mainImgRef + 1}`)) {
 
                         // Sélectionner les images ayant la réference de 'pp-main-full-img' et leurs retirer cette classe
                         document.querySelectorAll(`.pp-full-img-n${mainImgRef}`).forEach(img => {

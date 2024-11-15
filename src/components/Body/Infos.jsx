@@ -1,14 +1,42 @@
-import mainPicture from '../../assets/images/eytys_titan-wool-black-pack-desktop-p.jpg';
+import "../../styles/Infos.css"
 import caret from '../../assets/icones/details-pyratri.svg'
+import useImages from './useImages';
+import { useState } from 'react';
+import { createPortal } from 'react-dom';
+import ModalCarousel from './Carousel/ModalCarousel';
 
 function Infos() {
+
+    // Récupèration de l'image de présentation
+    const {mainImageRoot} = useImages()
+
+    // Futur dentifiant de l'état du carousel
+    const [setShowModal, showModal] = useState(false)
+
+    // Futur classe de l'une des image cliqué
+    const [clickedImgId, setClickedImgId] = useState(null)
+
+    const getClickedImgId = (e) => {
+        showModal(true)
+        setClickedImgId(e.target.className)
+    }
+
     return (
+        <>
+        
+        {/*** SEGMENT IMAGE PRINCIPALE ***/}
         <div className="part1">
             <div className="pp-div-mi">
-                <img className="pp-main-image pp-img-n1" src={mainPicture} alt="pp-img-n1" />
+
+                {/*** IMAGE PRINCIPALE ***/}
+                <img className="pp-main-image pp-img-n1" src={mainImageRoot} onClick={e => getClickedImgId(e)} alt="pp-img-n1" />
             </div>
 
+            {/*** SEGMENT DETAILS ET DESCRIPTION ***/}
             <div className="pp-dd">
+
+
+                {/*** DESCRIPTION ***/}
                 <p className="pp-description">
                     With amplified proportions, the baggy 5-pocket jeans ’Titan’
                     comes in a wool version with a knitted bouclé look.
@@ -24,6 +52,7 @@ function Infos() {
                     <br />
                 </p>
 
+                {/*** DETAILS ***/}
                 <div className="pp-details">
                     <div className="pp-d1-product">
                         <div className="pp-d-ii">
@@ -44,6 +73,7 @@ function Infos() {
                         </div>
                     </div>
 
+                    {/*** CREDITS ***/}
                     <div className="pp-d2-credits">
                         <div className="pp-d-ii">
                             <h3>* Crédits</h3>
@@ -59,6 +89,7 @@ function Infos() {
                         </div>
                     </div>
 
+                    {/*** RETOURS ET LIVRAISONS ***/}
                     <div className="pp-d3-rl">
                         <div className="pp-d-ii">
                             <h3>* Retours et livraisons</h3>
@@ -101,12 +132,16 @@ function Infos() {
                 </div>
             </div>
 
+            {/*** SEGMENT INFOS ***/}
             <div className="pp-p_infos">
+
+                {/*** ROOT ***/}
                 <div className="pp-racine">
                     <a href="#"><span>ACCESSOIRES</span></a>
                     <a href="#"><span>COUVRE-CHEFS</span></a>
                 </div>
 
+                {/*** MARQUES, TITRE ET PRIX ***/}
                 <div className="pp-mip">
                     <a href="#">EYTYS</a>
                     <p>TITAN TROUSERS</p>
@@ -114,11 +149,14 @@ function Infos() {
                 </div>
 
                 <div className="pp-c_s">
+                    
+                    {/*** COULEUR ***/}
                     <div className="pp-color">
                         <div className="pp-c"></div>
                         <p>NOIR</p>
                     </div>
 
+                    {/*** SELECTEUR ***/}
                     <div className="pp-i-selector">
                         <select name="product" id="select-product">
                             <option>1</option>
@@ -130,6 +168,7 @@ function Infos() {
                     </div>
                 </div>
 
+                {/*** TAILLES ***/}
                 <div className="pp-tailles">
                     <div><p>XS</p></div>
                     <div><p>S</p></div>
@@ -139,16 +178,24 @@ function Infos() {
                 </div>
 
                 <div className="pp-i-buttons">
+                    {/*** BOUTON WISHLIST ***/}
                     <div className="pp-wishlist">
                         <button></button>
                     </div>
 
+                    {/*** BOUTON PANIER ***/}
                     <div className="pp-panier">
                         <button>AJOUTER AU PANIER</button>
                     </div>
                 </div>
             </div>
         </div>
+
+        {setShowModal &&
+            /***** Création du modal : Carousel + Image centrée (conditionné par showModal) *****/
+            createPortal(<ModalCarousel clickedImgId={clickedImgId} closeModal={() => showModal(false)} />, document.querySelector('.container-modal'))
+        }
+        </>
     );
 }
 
