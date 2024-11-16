@@ -1,5 +1,5 @@
 // Fonction qui gère au click sur une des flèches la direction du carousel sur l'axe X en fonction de la window
-const handleModalCarousel = (previousArrow, followingArrow, PreviousSlide, FollowingSlide, closeModal) => {
+const handleModalCarousel = (previousArrow, followingArrow, PreviousSlide, FollowingSlide) => {
 
     if(window.innerWidth > 980) {
         

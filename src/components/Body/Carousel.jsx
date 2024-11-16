@@ -30,7 +30,7 @@ function Carousel() {
 
     // Futur dentifiant de l'état du carousel
     const [showModal, setShowModal] = useState(false);
-    
+
     // Futur classe de l'une des image cliqué
     const [clickedImgId, setClickedImgId] = useState(null)
 

@@ -1,7 +1,6 @@
 import Navbar from "./components/Navbar"
 import Body from "./components/Body"
 import Footer from "./components/Footer"
-import "./styles/global.css";
 
 function App() {
 

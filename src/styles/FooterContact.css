@@ -1,0 +1,171 @@
+/*** FOOTER BLOCK : CONTACT ***/
+
+.footer-contact {
+    top: 12.5%;
+}
+
+.fc-slice1 {
+    height: 16rem;
+    width: 100%;
+    background: linear-gradient(#E4E4E4 56.5%, #979292);
+    border: 0.15rem solid #707070;
+    border-bottom: none;
+}
+
+.fc-slice1, .fc-slice2 {
+    padding: 0 1.75rem;
+}
+
+.footer-contact p, .footer-contact label {
+    font-family: 'MS UI Gothic';
+    color: #707070;
+}
+
+.fc-slice1_contact {
+    font-size: 2.2rem;
+    margin-top: 1.5rem;
+}
+
+.fc-slice1_h3, .fc-slice1_h2 {
+    font-size: 1.8rem;
+}
+
+.fc-slice1_h2 {
+    margin-top: 2rem;
+}
+
+.fc-slice1_h3 {
+    margin-top: 1.75rem;
+}
+
+.fc-slice2 {
+    display: flex;
+    flex-direction: column;
+    background-color: #000000;
+}
+
+.form-footer-contact {
+    padding-top: 3rem;
+    margin-bottom: 4rem;
+}
+
+.div-footer-contact {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-column-gap: 3.5rem;
+}
+
+.fc_left-inputs div {
+    margin-bottom: 1.5rem;
+}
+
+.fc_left-inputs div:last-of-type {
+    margin-bottom: 0;
+}
+
+.form-footer-contact label {
+    display: block;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.form-footer-contact input,
+.form-footer-contact textarea,
+.btn-footer {
+    font-family: 'MS UI Gothic';
+}
+
+.form-footer-contact input {
+    width: 100%;
+    font-size: 1.6rem;
+    background-color: #fff;
+    border: 0.1rem solid #000000;
+    padding: 0 0.8rem;
+}
+
+.fc_left-inputs, .fc_message {
+    width: 100%;
+}
+
+.fc_left-inputs input {
+    height: 4rem;
+}
+
+.fc_message {
+    display: flex;
+    flex-direction: column;
+}
+
+.fc_message textarea {
+    height: 100%;
+    width: 100%;
+    font-size: 1.6rem;
+    background-color: #fff;
+    border: 0.1rem solid #000000;
+    padding: 0.8rem;
+    resize: none;
+}
+
+.btn-footer {
+    height: 3.25rem;
+    width: 100%;
+    font-size: 1.85rem;
+    margin-top: 2.75rem;
+    cursor: pointer;
+    color: #fff;
+    background-color: #000000;
+    border: 0.1rem solid #fff;
+}
+
+/* RESPONSIVE <690px */
+@media screen and (max-width: 690px) {
+
+    .fc-slice1 {
+        height: auto;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .fc-slice1 p {
+        margin: 0;
+        font-size: 2rem;
+        color: #000000;
+        padding: 1.5rem 0;
+    }
+
+    .fc-slice1_h2, .fc-slice1_h3 {
+        display: none;
+    }
+
+    .form-footer-contact {
+        display: flex;
+        flex-direction: column;
+        padding-top: 2.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .div-footer-contact {
+        grid-template-columns: none;
+        grid-template-rows: repeat(2, auto);
+    }
+
+    .form-footer-contact label {
+        margin-bottom: 1.25rem;
+    }
+
+    .fc_left-inputs div {
+        margin-bottom: 1.75rem;
+    }
+
+    .fc_message {
+        margin-top: 2rem;
+    }
+
+    .fc_message textarea {
+        height: 20rem;
+    }
+
+    .btn-footer {
+        font-size: 1.8rem;
+    }
+}

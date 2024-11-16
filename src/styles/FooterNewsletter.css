@@ -1,0 +1,146 @@
+/*** FOOTER BLOCK : NEWSLETTER ***/
+
+.footer-newsletter {
+    top: 17.5%;
+}
+
+.footer-block-cn {
+    width: 75%;
+    max-width: 89.5rem;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+.fn-cut1 {
+    height: 13.5rem;
+    background: linear-gradient(#FB5211 45% , #d4440b);
+    border: 0.15rem solid #707070;
+    border-bottom: none;
+}
+
+.fn-cut1, .fn-cut2 {
+    padding: 0 2rem;
+}
+
+.footer-newsletter label, 
+.footer-newsletter input,
+.footer-newsletter p, 
+.btn-footer1 {
+    font-family: 'MS UI Gothic';
+}
+
+.fn-cut1_h1ah2 {
+    font-size: 1.8rem;
+    padding-top: 2rem;
+    margin-bottom: 1.4rem;
+}
+
+.fn-cut1_h1ah2 span {
+    margin-left: 1rem;
+}
+
+.fn-cut1_h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.fn-cut2 {
+    background-color: #000000;
+    border: 0.15rem solid #707070;
+}
+
+.fn_firstname {
+    margin-top: 3rem;
+    margin-bottom: 1.75rem;
+}
+
+.fn_email {
+    margin-bottom: 3rem;
+}
+
+.form-footer-newsletter label {
+    display: block;
+    font-size: 1.8rem;
+    color: #707070;
+    margin-bottom: 1rem;
+}
+
+.form-footer-newsletter input {
+    height: 4rem;
+    width: 55%;
+    max-width: 27.5rem;
+    font-size: 1.6rem;
+    padding: 0 0.8rem;
+    background-color: #fff;
+    border: 0.1rem solid #000000;
+}
+
+.btn-footer1 {
+    height: 3.5rem;
+    width: 18rem;
+    cursor: pointer;
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: #fff;
+    background-color: #000000;
+    border: 0.1rem solid #fff;
+}
+
+.fc_asterix {
+    font-size: 1.4rem;
+    color: #707070;
+    text-align: right;
+    margin-bottom: 1rem;
+}
+
+/* RESPONSIVE <690px */
+@media screen and (max-width: 690px) {
+    
+    .footer-newsletter {
+        top: 17.5%;
+    }
+
+    .footer-block-cn {
+        width: 85%;
+    }
+
+    .fn-cut1 {
+        height: 10rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .fn-cut1_h1ah2 {
+        padding-top: 0;
+        margin-bottom: 0;
+    }
+
+    .fn-cut1_h1ah2 span {
+        display: block;
+        margin-left: 0;
+        margin-top: 1.5rem;
+    }
+
+    .fn-cut1_h3 {
+        display: none;
+    }
+
+    .form-footer-newsletter input {
+        width: 100%; 
+        max-width: unset;
+    }
+
+    .fn_firstname {
+        margin-top: 2.5rem;
+    }
+
+    .btn-footer1 {
+        width: 100%;
+        font-size: 1.8rem;
+    }
+
+    .fn-cut2 p {
+        font-size: 1.3rem;
+    }
+}

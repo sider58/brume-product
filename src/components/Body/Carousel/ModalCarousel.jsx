@@ -39,8 +39,8 @@ function ModalCarousel({clickedImgId, closeModal}) {
         const followingArrow = elements.current['pp-div-modal-carousel_b-arrow'];
 
         // Gestion de l'axe du carousel et du click sur une de ses flèches
-        handleModalCarousel(previousArrow, followingArrow, PreviousSlide, FollowingSlide, closeModal);
-        window.addEventListener('resize', () => handleModalCarousel(previousArrow, followingArrow, PreviousSlide, FollowingSlide, closeModal));
+        handleModalCarousel(previousArrow, followingArrow, PreviousSlide, FollowingSlide);
+        window.addEventListener('resize', () => handleModalCarousel(previousArrow, followingArrow, PreviousSlide, FollowingSlide));
 
         // Ecouteur d'évènement sur le slider à la fin de transition
         sliderModalCarousel.addEventListener('transitionend', () => SliderEndEffects());
@@ -48,7 +48,7 @@ function ModalCarousel({clickedImgId, closeModal}) {
         // Nettoyage
         return () => {
 
-            window.removeEventListener('resize', () => handleModalCarousel(previousArrow, followingArrow, PreviousSlide, FollowingSlide, closeModal));
+            window.removeEventListener('resize', () => handleModalCarousel(previousArrow, followingArrow, PreviousSlide, FollowingSlide));
             sliderModalCarousel.removeEventListener('transitionend', () => SliderEndEffects());
         }
     }, [])

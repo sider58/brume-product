@@ -163,3 +163,17 @@ footer.f-remove {
     }
 
 }
+
+/* MODAL AU CLICK SUR INTITULES */
+
+.footer-block {
+    z-index: 10;
+    position: fixed;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-block > div {
+    position: absolute;
+}
