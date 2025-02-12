@@ -46,7 +46,7 @@ function handleCarouselByBreakpoints() {
 
             // On créer des slides seulement si un certain seuil d'images l'impose
             if(divImg.length > nbBlocks) {
-                slideInitiator(divImg, nbBlocks, slideClass, `.${sliderClass}`);
+                slideInitiator(divImg, nbBlocks, slideClass, slider);
             }
 
             // Mutation terminé, slider est taggé avec un nouvel identifiant

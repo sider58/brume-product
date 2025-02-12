@@ -21,8 +21,8 @@ const slideInitiator = (allImg, interval, slideClass, slider) => {
             slide.appendChild(img);
         })    
 
-        // On sélectionne l'élement slider (élement parent du slide) et on lui enfante chacunes des slide
-        document.querySelector(slider).appendChild(slide);
+        // Le slider obtient des slides
+        slider.appendChild(slide);
     })
 
     let incr = 1;

@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 
 // Hook personnalisé pour redimensionner les images
-function useRedimensionningImages() {
+function useRedimensionningImages(setter) {
 
     const [imgNativeDimensions, setImgNativeDimensions] = useState([]);
     const dimensionsRef = useRef([]);
@@ -28,7 +28,15 @@ function useRedimensionningImages() {
                 img.style.padding = "0 1.75vw";
             }
         });
-    }, [imgNativeDimensions]);
+
+    }, [imgNativeDimensions, setter]);
+
+    // Maintenant dans un useEffect, nous garantissons que setter est bien une fonction
+    useEffect(() => {
+        if (typeof setter === "function") {
+            setter((prev) => ({ ...prev, redimensionningImg: true }));
+        }
+    }, [setter]);  // Ajout de `setter` dans les dépendances pour éviter toute incohérence
 
     return handleImageLoad;
 }

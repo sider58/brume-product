@@ -10,25 +10,8 @@ function ShowModal(elements, clickedImgId, closeModal) {
 
     /***** EFFET AU CLICK *****/
 
-    useEffect(() => {
-
-
-        // Designe l'arrière plan du modal
-        // const background = document.querySelectorAll('body > main, footer');
-        
-        // On ajoute la classe ".oY" au body pour cacher la barre de scroll
-        document.body.classList.add("oY");
-    
-        // Effet flou au background
-        // background.forEach(element => element.classList.add("blured"));
-        // background.forEach(element => element.classList.remove("t-bg-b"));
-        // background.forEach(element => element.classList.add("t-blured"));
-    
-        // On fait disparaître la navbar vers le haut avec la classe "translateY(-6rem);"
-        // document.querySelector('nav').style.transform = "translateY(-6rem)";
-
-    }, [])    
-
+    // On ajoute la classe ".oY" au body pour cacher la barre de scroll
+    useEffect(() => document.body.classList.add("oY"), [])    
 
 
     /***** INSERTION DES IMAGES ZOOMEE ET DU CAROUSEL A GAUCHE *****/
@@ -117,7 +100,7 @@ function ShowModal(elements, clickedImgId, closeModal) {
                 sliderModalCarousel.classList.add("modal_4-img")
     
                 // Création de slides qui contiennent 4 images
-                slideInitiator(document.querySelectorAll('.pp-modal-carousel-div-img'), 4, "pp-slide-modal", '.pp-slider-modal')        
+                slideInitiator(sliderModalCarousel.querySelectorAll('.pp-modal-carousel-div-img'), 4, "pp-slide-modal", sliderModalCarousel)        
             }
         }
     
@@ -131,13 +114,13 @@ function ShowModal(elements, clickedImgId, closeModal) {
     
         if(window.innerWidth > 980 && window.innerWidth < 1995) {
             
-            if(document.querySelectorAll('.pp-modal-carousel-div-img').length > 3) {
+            if(sliderModalCarousel.querySelectorAll('.pp-modal-carousel-div-img').length > 3) {
                 
                 // Identification du nombre d'images contrainte à la segmentation
                 sliderModalCarousel.classList.add("modal_3-img")
     
                 // Création de slides qui contiennent 3 images
-                slideInitiator(document.querySelectorAll('.pp-modal-carousel-div-img'), 3,  "pp-slide-modal", '.pp-slider-modal')        
+                slideInitiator(sliderModalCarousel.querySelectorAll('.pp-modal-carousel-div-img'), 3,  "pp-slide-modal", sliderModalCarousel)        
             }
         }
         
@@ -159,7 +142,7 @@ function ShowModal(elements, clickedImgId, closeModal) {
 
                 if(window.innerWidth <= 980 && window.innerWidth > 720 || window.innerWidth >= 1995) {
                     // Mutation appliquée entre chaque viewport
-                    handleSliderMutations("modal_3-img", sliderModalCarousel, "modal_4-img", document.querySelectorAll('.pp-slide-modal'), document.querySelectorAll('.pp-modal-carousel-div-img'), 4)
+                    handleSliderMutations("modal_3-img", sliderModalCarousel, "modal_4-img", sliderModalCarousel.querySelectorAll('.pp-slide-modal'), sliderModalCarousel.querySelectorAll('.pp-modal-carousel-div-img'), 4)
                 }
     
     
@@ -174,7 +157,7 @@ function ShowModal(elements, clickedImgId, closeModal) {
     
                 if(window.innerWidth > 980 && window.innerWidth < 1995) {
                     // Mutation appliquée entre chaque viewport
-                    handleSliderMutations("modal_4-img", sliderModalCarousel, "modal_3-img", document.querySelectorAll('.pp-slide-modal'), document.querySelectorAll('.pp-modal-carousel-div-img'), 3);
+                    handleSliderMutations("modal_4-img", sliderModalCarousel, "modal_3-img", sliderModalCarousel.querySelectorAll('.pp-slide-modal'), sliderModalCarousel.querySelectorAll('.pp-modal-carousel-div-img'), 3);
                 }
                 
                 // slideParameters s'adapte aux changements appliqué

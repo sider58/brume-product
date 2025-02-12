@@ -17,7 +17,7 @@ function Newsletter({closeModal}) {
                 </div>
 
                 <div className="fn-cut2">
-                    <form method="#" className="form-footer-newsletter">
+                    <form method="get" className="form-footer-newsletter">
                         <div className="fn_firstname">
                             <label htmlFor="label-fn_firstname">Prenom/Surnom:</label>
                             <input type="text" name="input-fn_firstname" id="input-fn_firstname"/>

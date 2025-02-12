@@ -22,25 +22,25 @@ function Suggestions() {
                     <article>
                         <img src={suggestionsImgRoot[0].src} onLoad={(e) => handleImageLoad(e)} alt="suggestion-1" />
                         <div className="pp-price">
-                            <p>€-</p>
+                            <p>€50</p>
                         </div>
                     </article>
                     <article>
                         <img src={suggestionsImgRoot[1].src} onLoad={(e) => handleImageLoad(e)} alt="suggestion-2" />
                         <div className="pp-price">
-                            <p>€-</p>
+                            <p>€70</p>
                         </div>
                     </article>
                     <article>
                         <img src={suggestionsImgRoot[2].src} onLoad={(e) => handleImageLoad(e)} alt="suggestion-3" />
                         <div className="pp-price">
-                            <p>€-</p>
+                            <p>€135</p>
                         </div>
                     </article>
                     <article>
                         <img src={suggestionsImgRoot[3].src} onLoad={(e) => handleImageLoad(e)} alt="suggestion-4" />
                         <div className="pp-price">
-                            <p>€-</p>
+                            <p>€80</p>
                         </div>
                     </article>
                 </div>

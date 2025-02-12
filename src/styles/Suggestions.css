@@ -116,7 +116,7 @@
     }
 
     .part3 h2 {
-        font-size: 2rem;
+        font-size: 2.3rem;
         margin-bottom: 5.5rem;
     }
 
@@ -134,12 +134,7 @@
     }
 
     .pp-price {
-        height: 1.5rem;
-        width: 20%;
-    }
-
-    .pp-price p {
-        font-size: 1.1rem;   
+        width: 25%;
     }
 }
 

@@ -83,10 +83,6 @@
     padding: 0 0.8rem;
 }
 
-.fc_left-inputs, .fc_message {
-    width: 100%;
-}
-
 .fc_left-inputs input {
     height: 4rem;
 }
@@ -138,15 +134,13 @@
     }
 
     .form-footer-contact {
-        display: flex;
-        flex-direction: column;
         padding-top: 2.5rem;
         margin-bottom: 3rem;
     }
 
     .div-footer-contact {
         grid-template-columns: none;
-        grid-template-rows: repeat(2, auto);
+        grid-column-gap: none;
     }
 
     .form-footer-contact label {

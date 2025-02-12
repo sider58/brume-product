@@ -20,19 +20,17 @@ function MainCarousel(elements) {
             if(elements.current['part2_slider'].querySelectorAll('.part2_div-image img').length > 2) {
                 elements.current['part2_slider'].classList.add("2-img")
     
-                slideInitiator(elements.current['part2_slider'].querySelectorAll('.part2_div-image'), 2, "part2_slide", '.part2_slider');    
+                slideInitiator(elements.current['part2_slider'].querySelectorAll('.part2_div-image'), 2, "part2_slide", elements.current['part2_slider']);    
             }
         }
 
         if(window.innerWidth > 980) {
-    
             // Si les images du carousel sont égale ou supérieur au nombre de 4
             if(elements.current['part2_slider'].querySelectorAll('.part2_div-image img').length > 4) {
-    
                 elements.current['part2_slider'].classList.add("4-img")
     
                 // Création de(s) slide(s) via slideInitiator
-                slideInitiator(elements.current['part2_slider'].querySelectorAll('.part2_div-image'), 4, "part2_slide", '.part2_slider');    
+                slideInitiator(elements.current['part2_slider'].querySelectorAll('.part2_div-image'), 4, "part2_slide", elements.current['part2_slider']);    
             }
         }
     }, [])
@@ -90,7 +88,6 @@ function MainCarousel(elements) {
 
         // Cette fonction va s'assurer de la bonne disposition du carousel au redimensionnement de la fenetre de largeur d'écran
         window.addEventListener('resize', () => handleCarouselByBreakpoints());
-
         // Nettoyage
         return () => removeEventListener('resize', () => handleCarouselByBreakpoints());
     }, [elements]) 
@@ -106,7 +103,6 @@ function MainCarousel(elements) {
         // Execution de slideParameters, qui veille à ce que le carousel soit bien aligné en tout temps, ainsi que les images
         slideParameters(elements.current['part2_slider'], elements.current['part2_slider'].querySelectorAll('.part2_slide'));
         window.addEventListener('resize', () => slideParameters(elements.current['part2_slider'], elements.current['part2_slider'].querySelectorAll('.part2_slide')));
-    
         // Nettoyage
         return () => window.removeEventListener('resize', () => slideParameters(elements.current['part2_slider'], elements.current['part2_slider'].querySelectorAll('.part2_slide')))
     }, [])
@@ -121,7 +117,6 @@ function MainCarousel(elements) {
         function ArrowsOnMouseOver(slider, arrowsParent) {
 
             if(slider.querySelectorAll('.part2_slide').length > 0) {
-    
                 arrowsParent.classList.add("show-arrows");
             }
         }
@@ -130,15 +125,12 @@ function MainCarousel(elements) {
         function ArrowsOnMouseLeave(slider, arrowsParent) {
 
             if(slider.querySelectorAll('.part2_slide').length > 0) {
-            
                 arrowsParent.classList.remove("show-arrows");
             }
         }
 
         elements.current['part2_carousel'].addEventListener('mouseover', () => ArrowsOnMouseOver(elements.current['part2_slider'], elements.current['pp-c-arrows']));
         elements.current['part2_carousel'].addEventListener('mouseleave', () => ArrowsOnMouseLeave(elements.current['part2_slider'], elements.current['pp-c-arrows']));
-
-        
         // Nettoyage
         return () => {
             elements.current['part2_carousel'].removeEventListener('mouseover', () => ArrowsOnMouseOver(elements.current['part2_slider'], elements.current['pp-c-arrows']))
@@ -167,7 +159,6 @@ function MainCarousel(elements) {
     
         // Execution à la fin de transition de SliderEndEffects, qui gère la logistique de déplacement des élements
         elements.current['part2_slider'].addEventListener('transitionend', () => SliderEndEffects());
-
         // Nettoyage
         return () => {
             previousArrow.removeEventListener('click', () => PreviousSlide("X"));

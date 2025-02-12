@@ -1,7 +1,40 @@
 .part2 {
+    position: relative;
     display: flex;
+    justify-content: center;
     margin-top: 8.5rem;
 }  
+
+.carousel-loading {
+    z-index: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 30vh;
+    transition: opacity ease-out 0.5s;
+}
+
+.carousel-loading.loading-off {
+    display: none;
+}
+
+.part2_carousel {
+    position: relative;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: flex-start;
+    max-width: 196rem;
+    margin: 0 auto;
+    overflow: hidden;
+    transition: opacity ease-in 0.5s;
+}
+
+.part2_carousel.show-carousel {
+    opacity: 100%;
+}
 
 .pp-c-arrows.show-arrows {
     visibility: visible;
@@ -37,17 +70,6 @@
 
 .pp-right-arrow {
     right: 1px;
-}
-
-.part2_carousel {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: flex-start;
-    max-width: 196rem;
-    margin: 0 auto;
-    overflow: hidden;
 }
 
 .part2_slider {
@@ -130,7 +152,18 @@
 
     .part2 {
         margin: initial;
-        margin-top: 2rem;
+    }
+        
+    .carousel-loading {
+        display: none;
+        z-index: unset;
+        position: initial;
+        transform: initial;
+        height: unset;
+    }
+    
+    .part2_carousel {
+        opacity: 100%;
     }
 
     .part2_carousel {

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import useImages from "../../useImages";
 
 // Fonction qui va agir dans la gestion d'images dans le carousel (images hors slides, redimensionnement d'images)
-const ImageResizing = (slider) => {
+const ImageResizing = (slider, setter) => {
 
     const {carouselImgRoot} = useImages();
     
@@ -55,7 +55,6 @@ const ImageResizing = (slider) => {
     }, [slider])
 
 
-
     /***** INITIATION D'UNE HAUTEUR POUR CHACUNES DES IMAGES ISSU DU CAROUSEL  *****/
     
     useEffect(() => {
@@ -64,7 +63,6 @@ const ImageResizing = (slider) => {
         function initiateSliderHeight() {
     
             if(slider && window.innerWidth > 720) {
-                
                 setTimeout(() => {
                     slider.style.height = `${getComputedStyle(document.querySelector('.part2_div-image img')).width}`;                 
                 })  
@@ -76,6 +74,8 @@ const ImageResizing = (slider) => {
 
         return () => window.removeEventListener('resize', initiateSliderHeight)
     }, [slider])
+
+    useEffect(() => typeof setter === "function" && setter((prev) => ({...prev, imgResizing: true})), [setter])
 }
 
 export default ImageResizing

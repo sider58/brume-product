@@ -58,7 +58,7 @@ function Footer() {
 
                 <div>
                     <a className="footer-img-insta2" href="#">
-                        <img className="footer-img-insta" src="/icones/instagram64px.png" alt="footer-instagram-link" />
+                        <img className="footer-img-insta" src={iconInsta} alt="footer-instagram-link" />
                     </a>
                     <p className="footer-copyright">© 2021, Brume Organization, all rights reserved</p>
                 </div>

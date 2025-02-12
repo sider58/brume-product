@@ -17,7 +17,7 @@ function Contact({closeModal}) {
                 </div>
 
                 <div className="fc-slice2">
-                    <form method="#" className="form-footer-contact">
+                    <form method="get" className="form-footer-contact">
                         <div className="div-footer-contact">
                             <div className="fc_left-inputs">
                                 <div className="fc_firstname">
