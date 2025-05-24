@@ -3,6 +3,9 @@ import Infos from './Body/Infos'
 import Carousel from './Body/Carousel'
 import Suggestions from './Body/Suggestions'
 import PopupUserArticles from "./Body/PopupUserArticles"
+import PopupArticlesProvider from "../context/PopupArticlesContext"
+import AddArticleToCard from "./Body/AddArticleToCard"
+// import AddArticleToWishlist from "./Body/AddArticleToWishlist"
 
 function Body() {
     return (

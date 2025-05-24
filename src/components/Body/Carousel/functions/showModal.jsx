@@ -29,7 +29,8 @@ function ShowModal(elements, clickedImgId, closeModal) {
             // Identification de l'image clické
             if(ppImg.className == clickedImgId) {
 
-                // Si une image a plus d'une classe
+                /* Correction: Pas la meilleure façon d'opérer cette condition */
+                // Si une image a plus d'une classe 
                 if(ppImg.classList.length > 1) {
                     // L'image correspondante dans le carousel portera la meme classe pour l'identifier
                     sliderModalCarousel.querySelector(`.${ppImg.classList[1]}`).className = `${ppImg.classList[1]}`

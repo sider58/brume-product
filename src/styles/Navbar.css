@@ -1,91 +1,94 @@
 /********** NAVBAR **********/
 
 .navbar {
-    position: relative;
-    zoom: 105%;
-    width: 100%;
-    height: 6rem;
-    background-color: #E4E4E4;
-    border-bottom: 0.3rem solid #9E9A9A;
+  position: relative;
+  zoom: 105%;
+  width: 100%;
+  height: 6rem;
+  background-color: #e4e4e4;
+  border-bottom: 0.3rem solid #9e9a9a;
 }
 
 .navbar_logo {
-    display: flex;
-    width: 100%;
-    justify-content: center;
+  display: flex;
+  width: 100%;
+  justify-content: center;
 }
 
 .div-logo {
-    align-self: center;
+  align-self: center;
 }
 
 .div-logo svg {
-    width: 9.5rem;
-    height: 6rem;
+  width: 9.5rem;
+  height: 6rem;
 }
 
 .div-logo a:first-of-type svg {
-    display: block;
+  display: block;
 }
 
 .navbar_right-block {
-    position: absolute;
-    top: 50%;
-    bottom: 50%;
-    right: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 5px;
+  position: absolute;
+  top: 50%;
+  bottom: 50%;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
-.navbar_wishlist-icon, .navbar_basket-icon {
-    position: relative;
-    cursor: pointer;
+.navbar_wishlist-icon,
+.navbar_card-icon {
+  position: relative;
+  cursor: pointer;
 }
 
-.navbar_wishlist-icon img, .navbar_basket-icon img {
-    height: 3rem;
-    z-index: 2;
+.navbar_wishlist-icon img,
+.navbar_card-icon img {
+  height: 3rem;
+  z-index: 2;
 }
 
-.navbar_wishlist-icon div, .navbar_basket-icon div {
-    display: none;
+.navbar_wishlist-icon div,
+.navbar_card-icon div {
+  display: none;
 }
 
-.wishlist-sum.added-to-wishlist, .card-sum.added-to-card {
-    display: block;
-    position: absolute;
-    width: 1.9rem;
-    height: 1.9rem;
-    right: -3px;
-    bottom: -1px;
-    font-family: 'MS UI Gothic';
-    font-size: 16px;
-    letter-spacing: -1px;
-    text-align: center;
-    background-color: #d5102d;
-    border-radius: 50%;
+.wishlist-sum.added-to-wishlist,
+.card-sum.added-to-card {
+  display: block;
+  position: absolute;
+  width: 1.9rem;
+  height: 1.9rem;
+  right: -3px;
+  bottom: -1px;
+  font-family: "MS UI Gothic";
+  font-size: 16px;
+  letter-spacing: -1px;
+  text-align: center;
+  background-color: #d5102d;
+  border-radius: 50%;
 }
 
 /* RESPONSIVE <520px */
 @media screen and (max-width: 720px) {
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+  }
 
-    .navbar {
-        display: flex;
-        justify-content: space-between;
-    }
+  .div-logo svg {
+    margin-left: 1.2rem;
+  }
 
-    .div-logo svg {
-        margin-left: 1.2rem;
-    }
+  .navbar_logo {
+    width: auto;
+    justify-content: unset;
+  }
 
-    .navbar_logo {
-        width: auto;
-        justify-content: unset;
-    }
-    
-    .navbar_right-block {
-        position: unset;
-        margin-right: 1rem;
-    }
+  .navbar_right-block {
+    position: unset;
+    margin-right: 1rem;
+  }
 }
