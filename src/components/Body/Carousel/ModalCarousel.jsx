@@ -20,6 +20,7 @@ function ModalCarousel({clickedImgId, closeModal}) {
         if (el) elements.current[key] = el;
     };
 
+    
     const {mainImageRoot, carouselImgRoot} = useImages();
     const allImagesRoot = carouselImgRoot
     allImagesRoot.unshift(mainImageRoot)
@@ -55,7 +56,7 @@ function ModalCarousel({clickedImgId, closeModal}) {
     
 
 
-    /***** GESTION DU CLICK SUR UNE DES IMAGES (NON AFFICHE) DU CAROUSEL *****/
+    /***** GESTION DU CLICK SUR UNE DES IMAGES DU CAROUSEL (SUR LA GAUCHE) *****/
 
     useEffect(() => {
 

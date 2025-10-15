@@ -6,7 +6,7 @@ const slideInitiator = (allImg, interval, slideClass, slider) => {
     // allImg passe du statut d'une nodelist à celui d'un Array
     // Via l'instruction "reste" on va venir découper l'Array tout les X objets à partir d'interval 
     // ce qui nous donne un Array de plusieurs tableaux composé de X objets, qu'on enregistre dans le tableau vide tab
-    Array.from(allImg).forEach((div, index, array) =>  !(index % interval) ? tab.push(array.slice(index, index + interval)) : '');
+    Array.from(allImg).forEach((div, index, array) =>  !(index % interval) && tab.push(array.slice(index, index + interval)));
 
 
     // Pour chacuns des array d'images:

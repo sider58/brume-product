@@ -14,19 +14,20 @@ import suggestion4 from '../../assets/images/PLSRS_FA21_0124_370x.png'
 function useImages() {
 
     const carouselImgRoot = [
-        {id: 1, src: image2},
-        {id: 2, src: image3},
-        {id: 3, src: image4},
-        {id: 4, src: image5},
-        {id: 5, src: image6},
-        {id: 6, src: image7}
+        image2,
+        image3,
+        image4,
+        image5,
+        image6,
+        image6,
+        image6
     ]   
 
     const suggestionsImgRoot = [
-        {id: 1, src: suggestion1},
-        {id: 2, src: suggestion2},
-        {id: 3, src: suggestion3},
-        {id: 4, src: suggestion4}
+        suggestion1,
+        suggestion2,
+        suggestion3,
+        suggestion4
     ]
 
     return {

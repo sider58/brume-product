@@ -81,40 +81,40 @@ const handleCenterImgArrowClick = (divCenterImg, arrow, count, modalCarouselDivI
     for(let index = 0; index < modalCarouselDivImg.length; index++) {
 
         // Index de l'image courante (flouté) dans le carousel, relié à celle affiché au centre
-        const mainCarouselImgIndex = modalCarouselDivImg[index].classList.contains("pp-main-modal-carousel-div-img") && index;
+        const MainCarouselImgIndex = modalCarouselDivImg[index].classList.contains("pp-main-modal-carousel-div-img") && index;
         const carouselImgLength = modalCarouselDivImg.length - 1;
 
         // Mise à jour de l'image actuellement affiché (flouté) dans le carousel + affichage de la slide avec l'image courante
 
         if(arrow === "previous") {
             
-            if(mainCarouselImgIndex === 0) {
+            if(MainCarouselImgIndex === 0) {
                 modalCarouselDivImg[index].classList.remove("pp-main-modal-carousel-div-img");
                 modalCarouselDivImg[modalCarouselDivImg.length - 1].classList.add("pp-main-modal-carousel-div-img")
                 
                 showModalCurrentSlide(slider, slider.querySelectorAll('.pp-slide-modal'), slider.querySelector('.pp-main-modal-carousel-div-img'))
                 break;
             }
-            if(mainCarouselImgIndex > 0) {
+            if(MainCarouselImgIndex > 0) {
                 modalCarouselDivImg[index].classList.remove("pp-main-modal-carousel-div-img");
-                modalCarouselDivImg[mainCarouselImgIndex - 1].classList.add("pp-main-modal-carousel-div-img")
+                modalCarouselDivImg[MainCarouselImgIndex - 1].classList.add("pp-main-modal-carousel-div-img")
     
                 showModalCurrentSlide(slider, slider.querySelectorAll('.pp-slide-modal'), slider.querySelector('.pp-main-modal-carousel-div-img'))
                 break;
             }
         }
-        if(arrow === "following" && mainCarouselImgIndex !== false) {
+        if(arrow === "following" && MainCarouselImgIndex !== false) {
             
-            if(mainCarouselImgIndex === carouselImgLength) {
+            if(MainCarouselImgIndex === carouselImgLength) {
                 modalCarouselDivImg[index].classList.remove("pp-main-modal-carousel-div-img");
                 modalCarouselDivImg[0].classList.add("pp-main-modal-carousel-div-img")
                 
                 showModalCurrentSlide(slider, slider.querySelectorAll('.pp-slide-modal'), slider.querySelector('.pp-main-modal-carousel-div-img'))
                 break;
             }
-            if(mainCarouselImgIndex < carouselImgLength) {
+            if(MainCarouselImgIndex < carouselImgLength) {
                 modalCarouselDivImg[index].classList.remove("pp-main-modal-carousel-div-img");
-                modalCarouselDivImg[mainCarouselImgIndex + 1].classList.add("pp-main-modal-carousel-div-img")
+                modalCarouselDivImg[MainCarouselImgIndex + 1].classList.add("pp-main-modal-carousel-div-img")
     
                 showModalCurrentSlide(slider, slider.querySelectorAll('.pp-slide-modal'), slider.querySelector('.pp-main-modal-carousel-div-img'))
                 break;

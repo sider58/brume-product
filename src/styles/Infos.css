@@ -258,7 +258,6 @@
 
 .pp-size p {
   font-size: 1.8rem;
-  color: #000000;
   padding: 0 7px;
 }
 
@@ -441,6 +440,10 @@
 @media screen and (min-width: 2025px) {
   .pp-dd {
     margin: 0 7rem;
+  }
+
+  .pp-size p {
+    color: #000000
   }
 }
 

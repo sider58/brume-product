@@ -1,7 +1,7 @@
 import slideInitiator from './slideInitiator';
 import slideParameters from './slideParameters';
 import { useEffect } from 'react';
-import handleCarouselByBreakpoints from './handleCarouselByBreakpoints';
+// import handleCarouselByBreakpoints from './handleCarouselByBreakpoints';
 import showModalCurrentSlide from './showModalCurrentSlide';
 
 
@@ -35,7 +35,7 @@ function ShowModal(elements, clickedImgId, closeModal) {
                     // L'image correspondante dans le carousel portera la meme classe pour l'identifier
                     sliderModalCarousel.querySelector(`.${ppImg.classList[1]}`).className = `${ppImg.classList[1]}`
 
-                    // La div juste au dessus aura une classe qui nous permettra de l'identifier comme block courant dont l'image est affiché
+                    // La div parente aura une classe qui nous permettra de l'identifier comme block courant dont l'image est affiché
                     sliderModalCarousel.querySelector(`.${ppImg.classList[1]}`).closest("div").classList.add("pp-main-modal-carousel-div-img")
                 
                     // L'image centré aura une classe qui nous permettra de l'identifier comme image courante
@@ -84,7 +84,7 @@ function ShowModal(elements, clickedImgId, closeModal) {
 
 
     // Cette fonction va executer les déplacements nécessaire au redimensionnement de la fenetre depuis le slider
-    const {handleSliderMutations} = handleCarouselByBreakpoints();
+    // const {handleSliderMutations} = handleCarouselByBreakpoints();
 
 
     /***** INITIALISATION DES SLIDES + REGLAGES LARGEUR MODAL *****/
@@ -143,7 +143,7 @@ function ShowModal(elements, clickedImgId, closeModal) {
 
                 if(window.innerWidth <= 980 && window.innerWidth > 720 || window.innerWidth >= 1995) {
                     // Mutation appliquée entre chaque viewport
-                    handleSliderMutations("modal_3-img", sliderModalCarousel, "modal_4-img", sliderModalCarousel.querySelectorAll('.pp-slide-modal'), sliderModalCarousel.querySelectorAll('.pp-modal-carousel-div-img'), 4)
+                    // handleSliderMutations("modal_3-img", sliderModalCarousel, "modal_4-img", sliderModalCarousel.querySelectorAll('.pp-slide-modal'), sliderModalCarousel.querySelectorAll('.pp-modal-carousel-div-img'), 4)
                 }
     
     
@@ -158,7 +158,7 @@ function ShowModal(elements, clickedImgId, closeModal) {
     
                 if(window.innerWidth > 980 && window.innerWidth < 1995) {
                     // Mutation appliquée entre chaque viewport
-                    handleSliderMutations("modal_4-img", sliderModalCarousel, "modal_3-img", sliderModalCarousel.querySelectorAll('.pp-slide-modal'), sliderModalCarousel.querySelectorAll('.pp-modal-carousel-div-img'), 3);
+                    // handleSliderMutations("modal_4-img", sliderModalCarousel, "modal_3-img", sliderModalCarousel.querySelectorAll('.pp-slide-modal'), sliderModalCarousel.querySelectorAll('.pp-modal-carousel-div-img'), 3);
                 }
                 
                 // slideParameters s'adapte aux changements appliqué

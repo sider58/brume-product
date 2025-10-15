@@ -1,14 +1,11 @@
 import "../../styles/Suggestions.css"
-import useRedimensionningImages from "./Carousel/functions/useRedimensionningImages";
+import { handleImageLoad } from "@components/shared/tools";
 import useImagesRoot from "./useImages"
 
 function Suggestions() {
 
     // Récuperation des images à la source
     const {suggestionsImgRoot} = useImagesRoot();
-
-    // Redimensionnement d'images selon leurs hauteurs ou largeur dès leurs chargements
-    const handleImageLoad = useRedimensionningImages();
 
     return (
         <>
@@ -20,25 +17,25 @@ function Suggestions() {
             <div>
                 <div className="pp-suggestion-carousel">
                     <article>
-                        <img src={suggestionsImgRoot[0].src} onLoad={(e) => handleImageLoad(e)} alt="suggestion-1" />
+                        <img src={suggestionsImgRoot[0]} onLoad={(e) => handleImageLoad(e)} alt="suggestion-1" />
                         <div className="pp-price">
                             <p>€50</p>
                         </div>
                     </article>
                     <article>
-                        <img src={suggestionsImgRoot[1].src} onLoad={(e) => handleImageLoad(e)} alt="suggestion-2" />
+                        <img src={suggestionsImgRoot[1]} onLoad={(e) => handleImageLoad(e)} alt="suggestion-2" />
                         <div className="pp-price">
                             <p>€70</p>
                         </div>
                     </article>
                     <article>
-                        <img src={suggestionsImgRoot[2].src} onLoad={(e) => handleImageLoad(e)} alt="suggestion-3" />
+                        <img src={suggestionsImgRoot[2]} onLoad={(e) => handleImageLoad(e)} alt="suggestion-3" />
                         <div className="pp-price">
                             <p>€135</p>
                         </div>
                     </article>
                     <article>
-                        <img src={suggestionsImgRoot[3].src} onLoad={(e) => handleImageLoad(e)} alt="suggestion-4" />
+                        <img src={suggestionsImgRoot[3]} onLoad={(e) => handleImageLoad(e)} alt="suggestion-4" />
                         <div className="pp-price">
                             <p>€80</p>
                         </div>

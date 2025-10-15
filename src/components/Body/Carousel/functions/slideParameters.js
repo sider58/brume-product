@@ -27,30 +27,30 @@ function slideParameters(slider, slides) {
                 const arrayDivImg = Array.from(slide.children);
 
                 // S'il y'a moins de 2 blocks d'images
-                if(window.innerWidth > 720 && window.innerWidth <= 980 && arrayDivImg.length < 2 || window.innerWidth > 980 && arrayDivImg.length < 4) {
-                    arrayDivImg.forEach(divImg => {
-                        if(!(divImg.classList.contains("slide-not-full"))) {
-                            divImg.classList.add("slide-not-full");
-                        }   
-                    });
-                }
+                // if(window.innerWidth > 720 && window.innerWidth <= 980 && arrayDivImg.length < 2 || window.innerWidth > 980 && arrayDivImg.length < 4) {
+                //     arrayDivImg.forEach(divImg => {
+                //         if(!(divImg.classList.contains("slide-not-full"))) {
+                //             divImg.classList.add("slide-not-full");
+                //         }   
+                //     });
+                // }
             })
 
             if(window.innerWidth > 980) {
     
                 // Resizing du slider pour une image sur tout le carousel
-                if(document.querySelectorAll('.part2_div-image').length === 1) {
-                    if(getComputedStyle(slider).width !== "33%") {
-                        slider.style.width = "33%";
-                    }
-                }
+                // if(document.querySelectorAll('.part2_div-image').length === 1) {
+                //     if(getComputedStyle(slider).width !== "33%") {
+                //         slider.style.width = "33%";
+                //     }
+                // }
 
-                // Resizing du slider s'il y'a entre 2 et 3 images sur tout le carousel
-                if(document.querySelectorAll('.part2_div-image').length >= 2 && document.querySelectorAll('.part2_div-image').length < 4) {
-                    if(getComputedStyle(slider).width !== "69%") {
-                        slider.style.width = "69%";
-                    }
-                }
+                // // Resizing du slider s'il y'a entre 2 et 3 images sur tout le carousel
+                // if(document.querySelectorAll('.part2_div-image').length >= 2 && document.querySelectorAll('.part2_div-image').length < 4) {
+                //     if(getComputedStyle(slider).width !== "69%") {
+                //         slider.style.width = "69%";
+                //     }
+                // }
             }
         }
         
