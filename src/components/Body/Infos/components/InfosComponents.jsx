@@ -6,7 +6,7 @@ import { colorRef } from "@components/shared/tools";
 
 
 // Composant affichant l'image principale du produit et gérant l'ouverture du modal.
-export const MainImage = ({setId, setIsModalOpen}) =>  {
+export const MainImage = ({setImgClicked, setShowModal}) =>  {
 
     const { mainImageRoot } = useImages(); 
    
@@ -14,10 +14,13 @@ export const MainImage = ({setId, setIsModalOpen}) =>  {
       <>
         <div className="pp-div-mi">
           <img
-            className="pp-main-image pp-img-n1"
+            className="pp-main-image"
             src={mainImageRoot}
-            onClick={(e) => getClickedImg(e, setId, setIsModalOpen)}
-            alt="pp-img-n1"
+            onClick={(e) => {
+                setImgClicked(e.target)
+                setShowModal(true)
+            }}
+            alt="pp-main-image"
           />
         </div>
       </>

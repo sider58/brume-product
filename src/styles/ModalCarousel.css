@@ -1,3 +1,11 @@
+.suspense-carousel-loading {
+    z-index: 9999;
+    position: fixed;
+    inset: 0;       /* top/right/bottom/left: 0 */
+    margin: auto;   /* si tu veux le centrer */
+    pointer-events: none;
+}
+
 .pp-big_center-img {
     z-index: 5;
     position: fixed;
@@ -64,29 +72,12 @@
     height: 100vh;
 }
 
-.pp-slider-modal {
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-    width: 100%;
-    transition: transform 1.75s ease;
-}
-
-.pp-slider-modal.pp-slt-trans-none {
-    transition: none;
-}
-
-.pp-slide-modal {
-    display: flex;
-    flex: 1 0;
-    flex-direction: column;
-    justify-content: center;
-    grid-row-gap: 2rem;
-    padding: 4.5rem 0;
+.pp-modal-carousel.d1 {
+    justify-content: flex-end;
 }
 
 .pp-div-modal-carousel_t-arrow, .pp-div-modal-carousel_b-arrow {
-    z-index: 1;
+    z-index: 10;
     position: absolute;
     left: 0;
     height: 4.5rem;
@@ -119,6 +110,26 @@
     transform: rotate(-90deg);
 }
 
+.pp-slider-modal {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.pp-slider-modal.slider-trans {
+    transition: transform 1.75s ease;
+}
+
+.pp-slide-modal {
+    display: flex;
+    flex: 1 0;
+    flex-direction: column;
+    justify-content: center;
+    grid-row-gap: 2rem;
+    padding: 4.5rem 0;
+}
+
 .pp-modal-carousel-div-img {
     display: flex;
     justify-content: center;
@@ -138,6 +149,14 @@
 /* RESPONSIVE >1995px */
 @media screen and (min-width: 1995px) {
 
+    .pp-container_modal-carousel {
+        max-width: 45rem;
+    } 
+    
+    .pp-center-img_l-arrow, .pp-center-img_r-arrow {
+        width: 3.5rem;
+    }
+
     .pp-div_center-img img {
         min-width: 100rem;
         max-height: 100rem;
@@ -146,36 +165,10 @@
     .pp-center-img-count {
         font-size: 4rem;
     }
-
-    .pp-center-img_l-arrow, .pp-center-img_r-arrow {
-        width: 3.5rem;
-    }
-
-    .pp-container_modal-carousel {
-        max-width: 45rem;
-    }    
 }
 
 /* RESPONSIVE <980px */
 @media screen and (max-width: 980px) {
-
-    .pp-big_center-img {
-        bottom: 12.5%;
-        width: 100%;
-    }
-
-    .pp-div_center-img img {
-        max-width: 50rem;
-        max-height: 50rem;
-    }
-
-    .pp-center-img-count {
-        font-size: 2rem;
-    }
-
-    .pp-center-img_l-arrow, .pp-center-img_r-arrow {
-        width: 1.7rem;
-    }
 
     .pp-container_modal-carousel {
         top: unset;
@@ -202,12 +195,16 @@
         border-right: 1px solid #707070;
     }
 
+    .pp-modal-carousel_t-arrow {
+        transform: rotate(0deg)
+    }
+
     .pp-div-modal-carousel_b-arrow {
         right: 0;
     }
 
-    .pp-modal-carousel_t-arrow {
-        transform: rotate(0deg)
+    .pp-modal-carousel_b-arrow {
+        transform: rotate(180deg);
     }
 
     .pp-slider-modal {
@@ -232,8 +229,22 @@
         max-height: 12.5rem;
     }
 
-    .pp-modal-carousel_b-arrow {
-        transform: rotate(180deg);
+    .pp-big_center-img {
+        bottom: 12.5%;
+        width: 100%;
+    }
+
+    .pp-div_center-img img {
+        max-width: 50rem;
+        max-height: 50rem;
+    }
+
+    .pp-center-img-count {
+        font-size: 2rem;
+    }
+
+    .pp-center-img_l-arrow, .pp-center-img_r-arrow {
+        width: 1.7rem;
     }
 }
 

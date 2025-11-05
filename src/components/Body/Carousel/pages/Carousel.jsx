@@ -3,7 +3,7 @@ import useImages from '../../useImages'
 import loadingImg from '@assets/bforbrume.gif'
 import {useRef, forwardRef, useState, useEffect, Suspense, lazy} from 'react'
 // import SlideInitiator from '../functions/SlideInitiatorr'
-import { actionOnArrowClick, createSlideStructure, CreateSlide, actionOnTransitionEnd } from '../functions/SlideInitiatorr'
+import { createSlideStructure, CreateSlide, actionOnTransitionEnd, actionOnPrevClick, actionOnNextClick } from '../functions/SlideInitiatorr'
 import { createPortal } from 'react-dom'
 import useHandleCarouselImages from "../functions/useHandleCarouselImages"
 import { getClickedImg } from "../../../shared/tools"
@@ -11,19 +11,19 @@ import { handleImageLoad } from "../../../shared/tools"
 import {clsx} from "clsx"
 
 // Composant pour afficher une image du carousel avec ref
-export const CarouselImage = forwardRef(({divClassName, imgClassName, src, loadImages, setImgClicked}, ref) => (
-    <div ref={ref} className={
-        divClassName ? `part2_div-image` + divClassName : "part2_div-image"}>
+export const CarouselImage = forwardRef(
+    ({divClassName, src, loadImages = () => {}, clickFunctions = () => {}}, ref) => (
+    <div ref={ref} className={divClassName}>
         <img
-            className={imgClassName}
             src={src}
             onLoad={(e) => {
                 loadImages();
-                handleImageLoad(e)
+                divClassName == "part2_div-image" 
+                ? handleImageLoad(e)
+                : ""
             }}
-            onClick={setImgClicked}
-            // onClick={(e) => getClickedImg(e, setClickedImgId, setShowModal)}
-            alt={imgClassName}
+            onClick={clickFunctions}
+            alt="img-carousel"
         />
     </div>
 ))    
@@ -61,7 +61,6 @@ function Carousel() {
             return () => clearTimeout(timer);
         }
     }, [imagesLoaded]);
-
     
     // Récupère les conditions pour l'affichage du carousel selon l'appareil et sa hauteur, avec un hook maison
     const {
@@ -72,93 +71,95 @@ function Carousel() {
         windowWidth
     } = useHandleCarouselImages(carouselImgRoot, carouselElements, imagesLoaded);
 
+    useEffect(() => console.log(conditionSlidesTablet), [conditionSlidesTablet])
 
     // Contrôle l'affichage des flèches lors du survol
     const [showArrows, setShowArrows] = useState(false);
 
     // Gère le découpage du tableau principal en slides (tablette, ordi, etc)
-    const [slideContainer, setSlideContainer] = useState([]);
+    const [slidesContainer, setSlidesContainer] = useState([]);
     const [direction, setDirection] = useState(null);
 
     // Initialisation des slides selon la résolution (tablette ou ordinateur)
     useEffect(() => {
         if (conditionSlidesTablet) {
-            setSlideContainer(createSlideStructure(carouselImgRoot, 2));
-        } else if (conditionSlidesComputer) {
-            setSlideContainer(createSlideStructure(carouselImgRoot, 4));
-        } else {
-            setSlideContainer([]);
+            setSlidesContainer(createSlideStructure(carouselImgRoot, 2));
+        } else if(conditionSlidesComputer) {
+            setSlidesContainer(createSlideStructure(carouselImgRoot, 4));
         }
     }, [conditionSlidesTablet, conditionSlidesComputer]);
 
 
     // États pour piloter le déplacement et l’animation des slides
     const [targetPrevClick, setTargetPrevClick] = useState(0)
-    const [targetFollowClick, setTargetFollowClick] = useState(0)
+    const [targetNextClick, setTargetNextClick] = useState(0)
     const [targetTransitionEnd, setTargetTransitionEnd] = useState(0);
 
     const [transformValue, setTransformValue] = useState(null)
-    const [transitionValue, setTransitionValue] = useState(null)
+    const [isTransition, setIsTransition] = useState(true)
 
     useEffect(() => {
+        // Au click sur la flèche précèdente
         if(targetPrevClick) {
-            setTransitionValue("")
-            setTransformValue(`translateX(calc(100% / ${slideContainer.length}))`)
+            // Les mouvements sur le DOM s'applique
+            actionOnPrevClick(setSlidesContainer, direction, setDirection)
+            setIsTransition(true)
+            setTransformValue(`translateX(calc(100% / ${slidesContainer.length}))`)
         } 
     }, [targetPrevClick])
 
     useEffect(() => {
-        if(targetFollowClick) {
-            setTransitionValue("")
-            setTransformValue(`translateX(calc(-100% / ${slideContainer.length}))`)
+        // Au click sur la flèche suivante
+        if(targetNextClick) {
+            // Les mouvements sur le DOM s'applique
+            actionOnNextClick(setSlidesContainer, direction, setDirection)
+            setIsTransition(true)
+            setTransformValue(`translateX(calc(-100% / ${slidesContainer.length}))`)
         } 
-    }, [targetFollowClick])
+    }, [targetNextClick])
 
     useEffect(() => {
+        // A la fin de la transition, la slide courante est déplacé à l'emplacement à l'opposé de la direction du carousel
+        // Pour que prenne place la slide suivante (voulu)
         if(targetTransitionEnd) {
-            setTransitionValue("none")
-            setTransformValue("")
+            actionOnTransitionEnd(setSlidesContainer, direction)
+            setIsTransition(false)
+            setTransformValue(true)
         }
     }, [targetTransitionEnd])
 
-    // Dynamise les classes CSS du slider en fonction du nombre d'images (pour le responsive)
+    // CLSX des classes CSS essentielles au slider (transition et redimensionnement)
     const sliderStyles = clsx("part2_slider", {
-        "noslides_set-max-width": carouselImgRoot.length <= 4,
+        "slider-trans": isTransition,
+        "noslides_set-max-width": 
+        windowWidth > 980 && carouselImgRoot.length <= 4 
+        || windowWidth <= 980 && windowWidth > 720 && carouselImgRoot.length == 1,
         "tablet-1img": carouselImgRoot.length === 1,
         "tablet-2img": carouselImgRoot.length === 2
     });
 
-
-    // États pour le modal de visualisation d'image en grand
-    const [clickedImgId, setClickedImgId] = useState(null);
-    const [showModal, setShowModal] = useState(null);
-
     // Import dynamique du composant ModalCarousel pour le lazy loading
     const ModalCarousel = lazy(() => import('../ModalCarousel'))
 
+    // États pour le modal de visualisation d'image en grand
+    const [showModal, setShowModal] = useState(null);
+    const [imgClicked, setImgClicked] = useState(null);
+
+    // Si image clické, modal montré
+    useEffect(() => {
+        if(imgClicked) setShowModal(true)
+    }, [imgClicked])
+
     // A l'affichage du modal, empêche le scroll sur la page
     useEffect(() => {
-        if (!showModal && document.body.classList.contains("oY")) {
+        if (showModal) {
+            document.body.classList.add("oY");
+        } else if (document.body.classList.contains("oY")) {
             document.body.classList.remove("oY");
         }
     }, [showModal]);
 
-    useEffect(() => console.log(carouselElements), [carouselElements.current])
 
-    const [imgClicked, setImgClicked] = useState(null);
-
-    useEffect(() => {
-        if(imagesLoaded) {
-            const allImg = []
-            Object.keys(carouselElements.current).filter(key => key.includes("image")).forEach(k => allImg.push(carouselElements.current[k]))
-            console.log(imgClicked, allImg)
-        }
-    }, [imagesLoaded, imgClicked])
-    
-    
-
-    // useEffect(() => console.log(imgClicked), [imgClicked])
-        
     // Rendu du carousel : structure du slider, affichage des flèches, mapping images, slides découpées, etc.
     return (
         <>
@@ -172,27 +173,30 @@ function Carousel() {
                     alt="loading-img" 
                 />
 
-                <div ref={setRef('part2_carousel')} className={`part2_carousel ${showDelayedClasses ? 'show-carousel' : ''} ${direction === '1' ? 'd1' : ''}`} onMouseOver={() => setShowArrows(true)} onMouseOut={() => setShowArrows(false)}>
+                <div 
+                    ref={setRef('part2_carousel')} 
+                    className={`part2_carousel ${showDelayedClasses ? 'show-carousel' : ''}${direction === 1 ? ' d1' : ''}`} 
+                    onMouseOver={() => !imgClicked && setShowArrows(true)} 
+                    onMouseOut={() => !imgClicked && setShowArrows(false)}
+                >
                     {/* Flèches de navigation */}
                     <div ref={setRef('pp-c-arrows')} className={"pp-c-arrows" + (showArrows ? " show-arrows" : "")}>x
                         <img 
                             ref={setRef('pp-prev-arrow')} 
-                            className="pp-prev-arrow" 
+                            className="pp-prev-arrow prev-arrow" 
                             src="/src/assets/icones/SLIDE RIGHT.svg"
                             alt="Previous Arrow"
                             onClick={(e) => {
-                                actionOnArrowClick(e.currentTarget, slideContainer, setSlideContainer, direction, setDirection)
                                 setTargetPrevClick(c => c + 1)
                             }}
                          />
                         <img 
-                            ref={setRef('pp-follow-arrow')} 
-                            className="pp-follow-arrow" 
+                            ref={setRef('pp-next-arrow')} 
+                            className="pp-next-arrow next-arrow" 
                             src="/src/assets/icones/SLIDE RIGHT.svg" 
-                            alt="Following Arrow" 
+                            alt="Next Arrow" 
                             onClick={(e) => {
-                                actionOnArrowClick(e.currentTarget, slideContainer, setSlideContainer, direction, setDirection)
-                                setTargetFollowClick(c => c + 1)
+                                setTargetNextClick(c => c + 1)
                             }}
                         />
                     </div>
@@ -203,24 +207,24 @@ function Carousel() {
                         className={sliderStyles} 
                         style={
                             {   height: windowWidth > 720 ? carouselHeight : "",
-                                width: windowWidth > 720 ? `${slideContainer.length * 100}%` : "",
+                                width: windowWidth > 720 && slidesContainer.length > 0 ? `${slidesContainer.length * 100}%` : "",
                                 transform: transformValue,
-                                transition: transitionValue
                             }
                         }
                         onTransitionEnd={() => {
                             setTargetTransitionEnd(c => c + 1)
-                            actionOnTransitionEnd(slideContainer, setSlideContainer, direction)
                         }}
                     >
                         {/* Affiche toutes les images à la suite si peu d’images */}
                         {conditionWithoutSlides && carouselImgRoot.map((image, id) => (
                             <CarouselImage 
-                                key={"pp-img-n" + id} 
-                                ref={el => carouselElements.current[`part2_div-image${image.id}`] = el} 
-                                imgClassName={"pp-img-n" + id} 
+                                key={"pp-img-n" + (id + 1)} 
+                                ref={el => carouselElements.current[`part2_div-image${id + 1}`] = el} 
+                                divClassName={"part2_div-image"}
                                 src={image} 
-                                setImgClicked={(e) => setImgClicked(e.target)}
+                                clickFunctions={(e) => {
+                                    setImgClicked(e.target);
+                                }}
                                 loadImages={() => {
                                     if(imgLoadedCount < carouselImgRoot.length) {
                                         setImgLoadedCount(count => count + 1)
@@ -229,11 +233,12 @@ function Carousel() {
                             />
                         ))}
                         {/* Affiche les slides tablette (2 images par slide) */}
-                        {conditionSlidesTablet && slideContainer.length > 0 &&
+                        {conditionSlidesTablet && slidesContainer.length > 0 &&
                             <CreateSlide 
-                                slideContainer={slideContainer} 
+                                slidesContainer={slidesContainer} 
                                 number={2} 
                                 className={"part2_slide"} 
+                                divImgClassName={"part2_div-image"} 
                                 reference={carouselElements.current} 
                                 setImgClicked={setImgClicked}
                                 loadImages={() => {
@@ -244,11 +249,12 @@ function Carousel() {
                             />
                         }
                         {/* Affiche les slides ordinateur (4 images par slide) */}
-                        {conditionSlidesComputer && slideContainer.length > 0 &&
+                        {conditionSlidesComputer && slidesContainer.length > 0 &&
                             <CreateSlide 
-                                slideContainer={slideContainer}
+                                slidesContainer={slidesContainer}
                                 number={4} 
                                 className={"part2_slide"}
+                                divImgClassName={"part2_div-image"} 
                                 reference={carouselElements.current} 
                                 setImgClicked={setImgClicked}
                                 loadImages={() => {
@@ -264,9 +270,10 @@ function Carousel() {
 
             {/* Modal d'affichage d'image en grand */}
             {showModal &&
-                <Suspense fallback={<img ref={setRef('suspense-carousel-loading')} className="suspense-carousel-loading" src={loadingImg} alt="suspense-loading-img" />}> 
+                // <Suspense fallback={<img ref={setRef('suspense-carousel-loading')} className="suspense-carousel-loading" src={loadingImg} alt="suspense-loading-img" />}> 
+                <Suspense fallback={null}>
                     {createPortal(
-                        <ModalCarousel clickedImgId={clickedImgId} closeModal={() => setShowModal(false)} />, document.querySelector('.container-modal'))
+                        <ModalCarousel imgClicked={imgClicked} setImgClicked={setImgClicked} closeModal={() => setShowModal(false)} />, document.querySelector('.container-modal'))
                     }
                 </Suspense>
             }

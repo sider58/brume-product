@@ -16,30 +16,13 @@ import BlockArticle from "../components/BlockArticle";
 function Infos() {
 
   // Objet pour stocker les références DOM des éléments dynamiques.
-  const elements = useRef({});
+  const infosElements = useRef({});
 
   // Fonction pour associer une clé à une référence DOM.
   const setRef = (key) => (el) => {
-    if (el) elements.current[key] = el;
+    if (el) infosElements.current[key] = el;
   };
 
-  /*** GESTION MODAL ***/
-
-  // Futur identifiant de l'état du carousel
-  const [showModal, setShowModal] = useState(false);
-
-  // Etat gestionnaire de l'image principale si cliquée
-  const [clickedImgId, setClickedImgId] = useState(null);
-
-  // Lazy loading du composant ModalCarousel.
-  const ModalCarousel = lazy(() => import("../../Carousel/ModalCarousel"));
-
-  // Effet pour gérer le scroll du body selon l'état du modal.
-  useEffect(() => {
-    if (!showModal && document.body.classList.contains("oY")) {
-      document.body.classList.remove("oY");
-    }
-  }, [showModal]);
 
   /*** ETAT : PARTIE DESCRIPTION ***/
 
@@ -83,7 +66,7 @@ function Infos() {
   // useEffect(() => {
   //   /// ?????????????
   //   function adjustTextSizeToFit() {
-  //     const sizeText = elements.current["pp-size"].querySelectorAll("p");
+  //     const sizeText = infosElements.current["pp-size"].querySelectorAll("p");
 
   //     sizeText.forEach((text) => {
   //       const parent = text.parentElement;
@@ -112,11 +95,33 @@ function Infos() {
   //   window.addEventListener("resize", adjustTextSizeToFit);
   // }, []);
 
+  /*** GESTION MODAL ***/
+
+  // Futur identifiant de l'état du carousel
+  const [showModal, setShowModal] = useState(false);
+
+  // Etat gestionnaire de l'image principale si cliquée
+  // const [clickedImgId, setClickedImgId] = useState(null);
+
+  // Lazy loading du composant ModalCarousel.
+  const ModalCarousel = lazy(() => import("../../Carousel/ModalCarousel"));
+
+  // Effet pour gérer le scroll du body selon l'état du modal.
+  useEffect(() => {
+    if (showModal) {
+        document.body.classList.add("oY");
+    } else if (document.body.classList.contains("oY")) {
+        document.body.classList.remove("oY");
+    }
+  }, [showModal]);
+
+  const [imgClicked, setImgClicked] = useState(null)
+
   return (
     <>
       <div className="part1">
         {/*** SEGMENT IMAGE PRINCIPALE ***/}
-        <MainImage setId={setClickedImgId} setIsModalOpen={setShowModal}/>
+        <MainImage setImgClicked={setImgClicked} setShowModal={setShowModal}/>
 
         {/*** SEGMENT DETAILS ET DESCRIPTION ***/}
         <div className="pp-dd">
@@ -245,18 +250,12 @@ function Infos() {
       {showModal && (
         /***** Création du modal : Carousel + Image centrée (conditionné par showModal) *****/
         <Suspense
-          fallback={
-            <img
-              ref={setRef("suspense-carousel-loading")}
-              className="suspense-carousel-loading"
-              src={loadingImg}
-              alt="suspense-loading-img"
-            />
-          }
+          fallback={null}
         >
           {createPortal(
             <ModalCarousel
-              clickedImgId={clickedImgId}
+              imgClicked={imgClicked}
+              setImgClicked={setImgClicked}
               closeModal={() => setShowModal(false)}
             />,
             document.querySelector(".container-modal")
