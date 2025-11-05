@@ -3,7 +3,7 @@ import useImages from '../../useImages'
 import loadingImg from '@assets/bforbrume.gif'
 import {useRef, forwardRef, useState, useEffect, Suspense, lazy} from 'react'
 // import SlideInitiator from '../functions/SlideInitiatorr'
-import { createSlideStructure, CreateSlide, actionOnTransitionEnd, actionOnPrevClick, actionOnNextClick } from '../functions/SlideInitiatorr'
+import { createSlideStructure, CreateSlide, actionOnTransitionEnd, actionOnPrevClick, actionOnNextClick } from '../functions/carouselTools'
 import { createPortal } from 'react-dom'
 import useHandleCarouselImages from "../functions/useHandleCarouselImages"
 import { getClickedImg } from "../../../shared/tools"

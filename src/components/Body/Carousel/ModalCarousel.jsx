@@ -3,10 +3,10 @@ import imgPreviousArrowIcon from '../../../assets/icones/FOREGROUND-PREVIOUS-SID
 import imgNextArrowIcon from '../../../assets/icones/FOREGROUND-FOLLOWING-SIDE.svg';
 import carouselArrowIcon from '../../../assets/icones/top-arrow.svg';
 import "../../../styles/ModalCarousel.css"
-import { useEffect, useState, useRef, useMemo, useCallback } from "react";
+import { useEffect, useState, useRef } from "react";
 import useImages from "../useImages";
 import useHandleCarouselImages from './functions/useHandleCarouselImages';
-import { actionOnNextClick, actionOnPrevClick, actionOnTransitionEnd, CreateSlide, createSlideStructure } from './functions/SlideInitiatorr';
+import { actionOnNextClick, actionOnPrevClick, actionOnTransitionEnd, CreateSlide, createSlideStructure } from './functions/carouselTools';
 import { CarouselImage } from './pages/Carousel';
 import { forwardRef } from 'react';
 
