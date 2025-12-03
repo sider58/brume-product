@@ -1,80 +1,83 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    text-decoration: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
 }
 
 html {
-    font-size: 62.5%;
+  font-size: 62.5%;
 }
 
 body.oY {
-    overflow-y: hidden;
+  overflow-y: hidden;
 }
 
-input:focus, select:focus, textarea:focus {
-    outline: none;
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
 }
 
 input:focus:not([type="range"]) {
-    border: 0.1rem solid #fff;
+  border: 0.1rem solid #fff;
 }
 
 .cross-modal {
-    z-index: 10;
-    position: fixed;
-    top: 0.75rem;
-    right: 0.25rem;
-    width: 4.25rem;
-    height: auto;
-    cursor: pointer;
+  z-index: 10;
+  position: fixed;
+  top: 0.75rem;
+  right: 0.25rem;
+  width: 4.25rem;
+  height: auto;
+  cursor: pointer;
 }
 
-.pp-overlay {
-    z-index: 5;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    height: 100vh;
-    background-color: #313131cc;
-}
-
-@font-face {
-    font-family: 'MS UI Gothic';
-    src: url('./fonts/MS-UIGothic.woff2') format('woff2'),
-         url('./fonts/MS-UIGothic.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;   
+.art-overlay {
+  z-index: 5;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #313131cc;
 }
 
 @font-face {
-    font-family: 'MS Gothic';
-    src: url('./fonts/msgothic-webfont.woff2') format('woff2'),
-         url('./fonts/msgothic-webfont.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
+  font-family: "MS UI Gothic";
+  src:
+    url("./fonts/MS-UIGothic.woff2") format("woff2"),
+    url("./fonts/MS-UIGothic.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Segoe UI Bold';
-    src: url('./fonts/Segoe-UI-Bold.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
+  font-family: "MS Gothic";
+  src:
+    url("./fonts/msgothic-webfont.woff2") format("woff2"),
+    url("./fonts/msgothic-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI Bold";
+  src: url("./fonts/Segoe-UI-Bold.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
 }
 
 /* RESPONSIVE >1995px */
 @media screen and (min-width: 1995px) {
-    .cross-modal {
-        width: 6.5rem;
-    }
+  .cross-modal {
+    width: 6.5rem;
+  }
 }
-
 
 /* RESPONSIVE <690px */
 @media screen and (max-width: 690px) {
-    .cross-modal {
-        width: 4rem;
-    }
+  .cross-modal {
+    width: 4rem;
+  }
 }

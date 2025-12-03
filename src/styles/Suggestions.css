@@ -1,151 +1,146 @@
 .part3 {
-    margin-top: 12.5rem;
+  margin-top: 12.5rem;
 }
 
 .part3 h2::before {
-    content: 'AUTRES ';
+  content: "AUTRES ";
 }
 
 .part3 h2 {
-    font-family: 'MS Gothic';
-    font-size: 2.45rem;
-    text-align: center;
-    color: #707070;
-    margin-bottom: 8.5rem;
+  font-family: "MS Gothic";
+  font-size: 2.45rem;
+  text-align: center;
+  color: #707070;
+  margin-bottom: 8.5rem;
 }
 
-.pp-suggestion-carousel:not(.pp-suggestion-carousel > div) {
-    position: relative;
-    display: flex;
-    width: 100%;
-    max-width: 196rem;
-    justify-content: center;
-    margin: 0 auto;
+.art-suggestion-carousel:not(.art-suggestion-carousel > div) {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 196rem;
+  justify-content: center;
+  margin: 0 auto;
 }
 
-.pp-suggestion-carousel article {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    background-color: #FFFFFF;
-    margin-right: 2rem;
+.art-suggestion-carousel article {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background-color: #ffffff;
+  margin-right: 2rem;
 }
 
-.pp-suggestion-carousel article:last-of-type {
-    margin-right: 0;
+.art-suggestion-carousel article:last-of-type {
+  margin-right: 0;
 }
 
-.pp-suggestion-carousel article img {
-    height: 100%;
-    max-height: 50rem;
-    width: 100%;
-    max-width: 50rem;
-    cursor: pointer;
+.art-suggestion-carousel article img {
+  height: 100%;
+  max-height: 50rem;
+  width: 100%;
+  max-width: 50rem;
+  cursor: pointer;
 }
 
-.pp-price {
-    position: absolute;
-    right: 4.25%;
-    bottom: 5%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 2rem;
-    width: 22.5%;
-    min-width: 3.75rem;
-    max-width: 6.25rem;
-    border: 0.2rem solid #000000;
-    background-color: #F4F0E3;
+.art-price {
+  position: absolute;
+  right: 4.25%;
+  bottom: 5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 2rem;
+  width: 22.5%;
+  min-width: 3.75rem;
+  max-width: 6.25rem;
+  border: 0.2rem solid #000000;
+  background-color: #f4f0e3;
 }
 
-.pp-price p {
-    font-family: 'MS UI Gothic';
-    font-size: 1.6rem;
-    color: #000000;
+.art-price p {
+  font-family: "MS UI Gothic";
+  font-size: 1.6rem;
+  color: #000000;
 }
 
 /* RESPONSIVE >2025px */
 @media screen and (min-width: 2025px) {
-
-    .pp-price {
-        height: 2.5rem;
-        width: 25%;
-        min-width: 6.25rem;
-        max-width: 7.5rem;
-    }
+  .art-price {
+    height: 2.5rem;
+    width: 25%;
+    min-width: 6.25rem;
+    max-width: 7.5rem;
+  }
 }
 
 /* RESPONSIVE >1280px */
 @media screen and (min-width: 1280px) {
-
-    .part3 h2 {
-        font-size: min(2.2vw, 4.5rem); 
-    }
+  .part3 h2 {
+    font-size: min(2.2vw, 4.5rem);
+  }
 }
 
 /* RESPONSIVE >980px */
 @media screen and (max-width: 980px) {
+  .part3 {
+    order: 3;
+    margin-top: 7.5rem;
+  }
 
-    .part3 {
-        order: 3;
-        margin-top: 7.5rem;
-    }
+  .art-suggestion-carousel:not(.art-suggestion-carousel > div) {
+    grid-template-columns: repeat(3, minmax(12rem, 30rem));
+    grid-column-gap: 1.75rem;
+    max-width: 96rem;
+  }
 
-    .pp-suggestion-carousel:not(.pp-suggestion-carousel > div) {
-        grid-template-columns: repeat(3, minmax(12rem, 30rem));
-        grid-column-gap: 1.75rem;
-        max-width: 96rem;
-    }
+  .art-suggestion-carousel img {
+    max-height: 30rem;
+  }
 
-    .pp-suggestion-carousel img {
-        max-height: 30rem;
-    }
-
-    .pp-suggestion-carousel article:nth-child(4) {
-        display: none;
-    }
+  .art-suggestion-carousel article:nth-child(4) {
+    display: none;
+  }
 }
 
 /* RESPONSIVE <720px */
 @media screen and (max-width: 720px) {
+  .part3 h2::before {
+    content: none;
+  }
 
-    .part3 h2::before {
-        content: none;
-    }
+  .part3 h2 {
+    font-size: 2.3rem;
+    margin-bottom: 5.5rem;
+  }
 
-    .part3 h2 {
-        font-size: 2.3rem;
-        margin-bottom: 5.5rem;
-    }
+  .art-suggestion-carousel:not(.art-suggestion-carousel > div) {
+    grid-template-columns: repeat(2, minmax(12rem, 35rem));
+    grid-gap: 1.5rem;
+  }
 
-    .pp-suggestion-carousel:not(.pp-suggestion-carousel > div) {
-        grid-template-columns: repeat(2, minmax(12rem, 35rem));
-        grid-gap: 1.5rem;
-    }
+  .art-suggestion-carousel img {
+    max-height: 35rem;
+  }
 
-    .pp-suggestion-carousel img {
-        max-height: 35rem;
-    }
+  .art-suggestion-carousel article:nth-child(3) {
+    display: none;
+  }
 
-    .pp-suggestion-carousel article:nth-child(3) {
-        display: none;
-    }
-
-    .pp-price {
-        width: 25%;
-    }
+  .art-price {
+    width: 25%;
+  }
 }
 
 /* RESPONSIVE <420px */
 @media screen and (max-width: 420px) {
+  .part3 {
+    margin-top: 5.5rem;
+  }
 
-    .part3 {
-        margin-top: 5.5rem;
-    }
-    
-    .pp-suggestion-carousel:not(.pp-suggestion-carousel > div) {
-        grid-gap: 1rem;
-    }
+  .art-suggestion-carousel:not(.art-suggestion-carousel > div) {
+    grid-gap: 1rem;
+  }
 }

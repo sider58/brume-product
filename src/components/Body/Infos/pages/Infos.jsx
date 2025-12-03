@@ -1,26 +1,25 @@
 import "../../../../styles/Infos.css";
 import "../../../../styles/popupUserArticles.css";
-import { getClickedImg, colorRef } from "../../../shared/tools"
+import { allSizes } from "../../../../shared/tools";
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createPortal } from "react-dom";
-import loadingImg from "../../../../assets/bforbrume.gif";
 import useTogglePopupStore from "../../../../store/useTogglePopupStore";
 import useAddArticleStore from "../../../../store/useAddArticleStore";
 import { MainImage, ArticleDescription, ArticleDetail, ArticleDetailSegment } from "../components/InfosComponents";
+import { Root, ColorBlock, SelectArticle, SizeButton, ButtonAddArticle } from "../components/InfosComponents";
 import { handleSelectClick, handleSizeClick } from "../handlers/handler";
-import BlockArticle from "../components/BlockArticle";
 
 
-// Composant principal de la page produit.
-// Gère l'affichage des images, des détails, des infos produit, et le modal carousel.
+// Composant principal de la page article.
+// Gère l'affichage des images, des détails, des infos article, et le modal carousel.
 function Infos() {
 
   // Objet pour stocker les références DOM des éléments dynamiques.
   const infosElements = useRef({});
 
   // Fonction pour associer une clé à une référence DOM.
-  const setRef = (key) => (el) => {
-    if (el) infosElements.current[key] = el;
+  const setRef = (key) => (e) => {
+    if (e) infosElements.current[key] = e;
   };
 
 
@@ -28,9 +27,9 @@ function Infos() {
 
   // Etat pour le toggle des différents segments de détails.
   const [detailToggle, setDetailToggle] = useState({
-      infosToggle: false,
-      creditsToggle: false,
-      shippingReturnToggle: false,
+    infosToggle: false,
+    creditsToggle: false,
+    shippingReturnToggle: false,
   });
 
   /*** ETATS : PARTIE (BLOCK) INFOS ***/
@@ -38,93 +37,121 @@ function Infos() {
   // Etats gestionnaire du selecteur de quantité
   const [articleQuantity, setArticleQuantity] = useState(1);
   const [selectToggle, setSelectToggle] = useState(false);
-  
 
   // Etat gestionnaire des boutons size
   const [sizeClicked, setSizeClicked] = useState({
     className: null,
     isActive: false,
+    isWarning: false 
   });
 
+  // Si sizeClické, warning: off
+  useEffect(() => {
+    if(sizeClicked.className && sizeClicked.isWarning) {
+      setSizeClicked({...sizeClicked, isWarning: false})
+    }
+  }, [sizeClicked])
 
   // Etats gestionnaire de l'affichage du popup
-  // const { isPopupOpen, popupType, openPopup, closePopup } =
-  //   useTogglePopupStore();
-  // const { wishlistArticles, setWishlistArticles, updateWishlistArticles } = useAddArticleStore();
-  // const [articleId, setArticleId] = useState(crypto.randomUUID())
-  
-  // useEffect(() => console.log(articleId), [articleId])
-  // useEffect(() => console.log(wishlistArticles), [wishlistArticles])
+  const { isPopupOpen, popupType, openPopup } =
+    useTogglePopupStore();
+  const { wishlistArticles, addWishlistArticle, updateWishlistArticle, cardArticles, addCardArticle, updateCardArticle } = useAddArticleStore();
 
-  
+  // Identifiant d'un article propre
+  const [articleId, setArticleId] = useState(crypto.randomUUID())
 
+  // Fonction qui va gérer l'ajout d'un article,
+  // Du click sur l'un des boutons d'ajout, au transfert de données jusqu'à l'onglet voulu
+  const handleAddArticleBtn = (e, artObj, addArt, type) => {
+    // Au click sur le btn card, si aucune size n'a été clické
+    if(type === "card" && !sizeClicked.isActive) {
+      setSizeClicked({...sizeClicked, isWarning: true})
+      return e.preventDefault()
+    }
 
-  // Block d'infos principal de l'article
-  
-  
+    // On récupère la valeur de la size clické
+    const allSizesBtn = Array.from(infosElements.current["art-size"].children);
+    const sizeCurrentElement = allSizesBtn.find(
+      (element) => element.classList[0] === sizeClicked.className
+    );
+    const sizeCurrentText = sizeCurrentElement?.textContent
 
-  // useEffect(() => {
-  //   /// ?????????????
-  //   function adjustTextSizeToFit() {
-  //     const sizeText = infosElements.current["pp-size"].querySelectorAll("p");
+    // Toutes les données de l'article nécessaire à son onglet de transfert
+    const articleDatas = {
+      id: sizeCurrentElement ? `${articleId}.${Math.floor(Math.random() * 999999)}` : articleId,
+      img: infosElements.current["art-main-image"].getAttribute("src"),
+      brand: infosElements.current["article-brand"].textContent,
+      title: infosElements.current["article-title"].textContent,
+      price: parseInt(infosElements.current["article-price"].textContent, 10),
+      color: infosElements.current["article-color"].textContent,
+      quantity: parseInt(articleQuantity, 10),
+      size: sizeCurrentElement ? sizeCurrentText : null
+    };
 
-  //     sizeText.forEach((text) => {
-  //       const parent = text.parentElement;
-  //       const parentWidth = parent.offsetWidth;
-  //       const parentHeight = parent.offsetHeight;
+    // On vérifie si un article est déjà enregistré dans la destination, puis sa taille
+    let artInTab = artObj.find(art => art.id.startsWith(articleId));
+    const isArtSizeSame = artObj.some(art => art.id.startsWith(articleId) && art.size === articleDatas.size)
 
-  //       let fontSize = parseFloat(window.getComputedStyle(text).fontSize);
+    // Aucun match dans le tableau? Ou match dans panier mais la size elle ne match pas ? 
+    if(!artInTab || (type === "card" && artInTab && !isArtSizeSame)) {
+      addArt(articleDatas)
+    }
+    else {
+      if(type === "wishlist" && !isArtSizeSame) {
+        // Ajout d'une extension à l'id si size est true
+        const idExtended = articleId + "." + Math.floor(Math.random() * 999999);
 
-  //       //   console.log(text.scrollWidth, parentWidth, text.scrollHeight, parentHeight)
+        // MAJ de l'id et size pour l'article wishlist
+        updateWishlistArticle(articleId, {
+          id: articleDatas.size ? idExtended : articleId,
+          size: articleDatas.size
+        })
+      } 
+      if(type === "card" && isArtSizeSame) {
+        artInTab = artObj.find(art => art.id.startsWith(articleId) && art.size === articleDatas.size);
+        // Incrémentation de la quantité de l'article card ayant la même size
+        updateCardArticle(artInTab.id, artInTab.quantity + articleDatas.quantity)
+      }
+    }
+     
+    // Affichage de l'onglet du popup
+    if(!isPopupOpen || isPopupOpen && popupType !== type) {
+      openPopup(type);
+    }
 
-  //       while (
-  //         text.scrollWidth > parentWidth ||
-  //         text.scrollHeight > parentHeight
-  //       ) {
-  //         fontSize -= 1; // Diminue la taille de la police
-  //         text.style.fontSize = `${fontSize}px`;
-
-  //         // Évite une boucle infinie si le texte devient trop petit
-  //         if (fontSize <= 10) break; // Définit une limite minimale de font-size
-  //       }
-  //     });
-  //   }
-
-  //   // Appelle la fonction sur le chargement et au redimensionnement de la fenêtre
-  //   window.addEventListener("load", adjustTextSizeToFit);
-  //   window.addEventListener("resize", adjustTextSizeToFit);
-  // }, []);
+    // Reset des sizes et de leurs états
+    setTimeout(() => setSizeClicked({className: null, isActive: false, isWarning: false}))
+  }
 
   /*** GESTION MODAL ***/
 
   // Futur identifiant de l'état du carousel
-  const [showModal, setShowModal] = useState(false);
-
-  // Etat gestionnaire de l'image principale si cliquée
-  // const [clickedImgId, setClickedImgId] = useState(null);
+  const [displayModal, setDisplayModal] = useState(false);
 
   // Lazy loading du composant ModalCarousel.
-  const ModalCarousel = lazy(() => import("../../Carousel/ModalCarousel"));
+  const ModalCarousel = lazy(() => import("../../Carousel/pages/ModalCarousel"));
+
+  // Cet état va être necessaire pour gérer le click sur l'image principale,
+  // son identification et son affichage dans le modal 
+  const [imgClicked, setImgClicked] = useState(null)
 
   // Effet pour gérer le scroll du body selon l'état du modal.
   useEffect(() => {
-    if (showModal) {
+    if (displayModal) {
         document.body.classList.add("oY");
     } else if (document.body.classList.contains("oY")) {
         document.body.classList.remove("oY");
     }
-  }, [showModal]);
-
-  const [imgClicked, setImgClicked] = useState(null)
+  }, [displayModal]);
 
   return (
     <>
       <div className="part1">
         {/*** SEGMENT IMAGE PRINCIPALE ***/}
-        <MainImage setImgClicked={setImgClicked} setShowModal={setShowModal}/>
+        <MainImage ref={infosElements.current} setImgClicked={setImgClicked} setDisplayModal={setDisplayModal}/>
 
         {/*** SEGMENT DETAILS ET DESCRIPTION ***/}
-        <div className="pp-dd">
+        <div className="art-dd">
           {/*** DESCRIPTION ***/}
           <ArticleDescription>
             Avec des proportions amplifiées, le jean baggy à 5 poches 'Titan' se
@@ -141,13 +168,13 @@ function Infos() {
           </ArticleDescription>
 
           {/*** DETAILS ***/}
-          <div className="pp-details">
+          <div className="art-details">
             <ArticleDetail
-              className="pp-d1-product"
+              className="art-d1-article"
               detailToggle={detailToggle}
               setDetailToggle={setDetailToggle}
               typeToggle="infosToggle"
-              title="* Informations produit"
+              title="* Informations article"
             >
               <p>
                 - Matière: 100% cupro
@@ -162,7 +189,7 @@ function Infos() {
 
             {/*** CREDITS ***/}
             <ArticleDetail
-              className="pp-d2-credits"
+              className="art-d2-credits"
               setDetailToggle={setDetailToggle}
               detailToggle={detailToggle}
               typeToggle="creditsToggle"
@@ -177,7 +204,7 @@ function Infos() {
 
             {/*** RETOURS ET LIVRAISONS ***/}
             <ArticleDetail
-              className="pp-d3-rl"
+              className="art-d3-rl"
               setDetailToggle={setDetailToggle}
               detailToggle={detailToggle}
               typeToggle="shippingReturnToggle"
@@ -208,12 +235,12 @@ function Infos() {
               <ArticleDetailSegment title="Echanges et Remboursements">
                 <p>
                   Vous aimeriez retourner un article qui ne vous plaît plus ? Nous
-                  comprenons que, parfois, il arrive qu'un produit ne fonctionne
+                  comprenons que, parfois, il arrive qu'un article ne fonctionne
                   tout simplement pas pour vous et que vous souhaitiez récupérer
                   votre argent.
                   <span>
                     Si vous revenez dans les 365 jours suivant leur réception,
-                    nous vous rembourserons le montant total de vos produits selon
+                    nous vous rembourserons le montant total de vos articles selon
                     le mode de paiement initial. Nous nous efforçons de vous
                     rembourser dans les 14 jours suivant la réception du retour.
                     Après cela? Nous ne pouvons pas accepter les retours de biens
@@ -229,26 +256,61 @@ function Infos() {
         </div>
 
         {/*** SEGMENT INFOS (BLOCK ARTICLE) ***/}
-        {/* La prop color doit respecter les propriétés de l'objet colorRef!! */}
-        <BlockArticle
-          root={["VETEMENTS", "JEANS"]}
-          brand="EYTYS"
-          title="TITAN TROUSERS"
-          price="320"
-          color="black"
-          selectToggle={selectToggle}
-          setSelectToggle={setSelectToggle}
-          articleQuantity={articleQuantity}
-          setArticleQuantity={setArticleQuantity}
-          handleSelectClick={handleSelectClick}
-          sizeClicked={sizeClicked}
-          setSizeClicked={setSizeClicked}
-          handleSizeClick={handleSizeClick}
-        />
+        <div className="art-p_infos">
+          {/* Liens de catégorie */}
+          <Root link={["VETEMENTS", "JEANS"]} />
+
+          {/* Marque, titre et prix */}
+          <div className="art-mip">
+            <a ref={setRef("article-brand")} href="#">EYTYS</a>
+            <p ref={setRef("article-title")}>TITAN TROUSERS</p>
+            <p ref={setRef("article-price")}>320</p>
+          </div>
+
+          {/* Couleur et sélecteur de quantité */}
+          {/* La prop color doit respecter les propriétés de l'objet colorRef!! */}
+          <div className="art-c_s">
+            <ColorBlock ref={infosElements.current} color={"black"} />
+            <SelectArticle
+              selectToggle={selectToggle}
+              setSelectToggle={setSelectToggle}
+              articleQuantity={articleQuantity}
+              handler={handleSelectClick}
+              setArticleQuantity={setArticleQuantity}
+            />
+          </div>
+
+          {/* Sélecteur de tailles */}
+          <div ref={setRef("art-size")} className="art-size">
+            {allSizes.map(size => (
+              <SizeButton
+                key={size.className}
+                className={size.className}
+                sizeClicked={sizeClicked}
+                setSizeClicked={setSizeClicked}
+                handler={handleSizeClick}
+              >
+                {size.children}
+              </SizeButton>
+            ))}
+          </div>
+
+          {/* Boutons d'action (wishlist, panier) */}
+          <div className="art-i-buttons">
+            <ButtonAddArticle
+              className="btn-wishlist trigger-popup" 
+              handler={(e) => handleAddArticleBtn(e, wishlistArticles, addWishlistArticle, "wishlist")}
+            />
+            <ButtonAddArticle 
+              className="btn-card trigger-popup"
+              handler={(e) => handleAddArticleBtn(e, cardArticles, addCardArticle, "card")}
+            />
+          </div>
+        </div>
       </div>
 
-      {showModal && (
-        /***** Création du modal : Carousel + Image centrée (conditionné par showModal) *****/
+      {displayModal && (
+        /***** Création du modal : Carousel + Image centrée (conditionné par displayModal) *****/
         <Suspense
           fallback={null}
         >
@@ -256,7 +318,7 @@ function Infos() {
             <ModalCarousel
               imgClicked={imgClicked}
               setImgClicked={setImgClicked}
-              closeModal={() => setShowModal(false)}
+              closeModal={() => setDisplayModal(false)}
             />,
             document.querySelector(".container-modal")
           )}

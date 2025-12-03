@@ -1,5 +1,3 @@
-import clsx from "clsx";
-import { CarouselImage } from "../pages/Carousel";
 
 /**
  * Découpe un tableau d'images en sous-tableaux (slides) selon le nombre d'images par slide
@@ -10,7 +8,7 @@ import { CarouselImage } from "../pages/Carousel";
  * @returns {string[][]} Tableau de slides (chaque slide est un tableau d'URLs)
  */
 export const createSlideStructure = (images, number, imgClicked = null, modalDirection = null) => {
-    const tab = [];
+    let tab = [];
     let slideIndex = null;
 
     // Regroupe les images dans des sous-tableaux selon number
@@ -25,79 +23,27 @@ export const createSlideStructure = (images, number, imgClicked = null, modalDir
         } 
     })
 
-    // Si une image a été cliquée, déplace sa slide en première position
+    // Si une image a été cliquée, déplace sa slide en première position (selon direction)
     if(imgClicked && slideIndex !== null) {
+        // Si carousel se dirige vers l'arrière
         if(modalDirection === 1) {
-            tab.push(tab[slideIndex]);
-            tab.splice(slideIndex, 1)
+            const firstSlides = tab.slice(0, slideIndex + 1) 
+            const lastSlides = tab.filter(slide => !firstSlides.includes(slide))
+
+            // On place les slides qui précèdaient celle clické au bout de tab
+            tab = [...lastSlides, ...firstSlides]
         } 
+        // Si !carousel ou si carousel se dirige vers l'avant
         if(!modalDirection || modalDirection === -1) {
-            tab.unshift(tab[slideIndex]);
-            tab.splice(slideIndex + 1, 1);
+            const lastSlides = tab.slice(slideIndex, tab.length) 
+            const firstSlides = tab.filter(slide => !lastSlides.includes(slide))
+
+            // On place les slides qui suivent celle clické à l'avant de tab
+            tab = [...lastSlides, ...firstSlides]
         }
     }
     return tab;
 }
-
-/**
- * Composant qui crée les slides du carousel, chaque slide contenant plusieurs images
- * @param {string[][]} slidesContainer - Tableau de slides (chaque slide est un tableau d'URLs)
- * @param {number} number - Nombre d'images par slide attendu (3 ou 4)
- * @param {string} className - Classe CSS pour le conteneur de slide
- * @param {string} divImgClassName - Classe CSS de base pour les images
- * @param {Object} reference - Objet pour stocker les références DOM des images
- * @param {Function|null} setImgClicked - Fonction appelée lors du clic sur une image
- * @param {Function} loadImages - Fonction appelée lors du chargement des images
- * @param {string|null} currentImgSrc - URL de l'image actuellement affichée au centre
- */
-export const CreateSlide = (
-    {
-        slidesContainer,
-        number,
-        className,
-        divImgClassName,
-        reference,
-        setImgClicked = null, 
-        loadImages = () => {},
-        currentImgSrc = null
-    }) => (
-    <>
-        {/* Pour chaque sous-tableau (slide), crée un conteneur de slide */}
-        {slidesContainer.length > 0 &&
-
-            slidesContainer.map((slide, slideIndex) => (
-
-            <div key={"carousel-slide-" + slideIndex}
-                className={className + ` ${className}-n` + (slideIndex + 1)}
-            >
-                {/* Place chaque image à l'intérieur de la slide */}
-                {slide.map((img, imgId) => {
-                    // Calcul de l'indice global de l'image dans le tableau complet (pour la clé unique)
-                    const globalIndex = (slideIndex * number + imgId);
-
-                    // Classes CSS conditionnelles : image actuelle ou slide incomplète
-                    const divCarouselImgStyles = clsx(divImgClassName, {
-                        "pp-main-modal-carousel-div-img": img === currentImgSrc,
-                        "slide-not-full": number === slide.length,
-                    })
-
-                    return (
-                        <CarouselImage
-                            key={"carousel-img-" + (globalIndex + 1)}
-                            ref={el => reference[divImgClassName + (globalIndex + 1)] = el}
-                            divClassName={divCarouselImgStyles}
-                            clickFunctions={(e) => {
-                                setImgClicked(e.target);
-                            }}
-                            src={img}
-                            loadImages={loadImages}
-                        />
-                    );
-                })}
-            </div>
-        ))}
-    </>
-);
 
 /**
  * Déplace la première slide à la fin du slider

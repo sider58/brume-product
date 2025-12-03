@@ -1,11 +1,17 @@
-import "../../styles/FooterConditions.css"
-import crossModal from '../../assets/icones/icons8-effacer-grey.svg';
+import "../../../styles/FooterConditions.css";
+import crossModal from "@assets/icones/icons8-effacer-grey.svg";
 
-function LivraisonsEtRetours({closeModal}) {
-    return (
-        <>
-        {/***** CROIX - CLOTURE MODAL *****/}
-        <img className="cross-modal" src={crossModal} onClick={closeModal}/>
+// Composant LivraisonsEtRetours : affiche les informations sur les livraisons et retours
+function LivraisonsEtRetours({ closeModal }) {
+  return (
+    <>
+      {/* Bouton de fermeture */}
+      <img
+        className="cross-modal"
+        src={crossModal}
+        onClick={closeModal}
+        alt="close-modal"
+      />
 
         {/***** TEMPLATE *****/}
         <div className="footer-block footer-paragraphs">
@@ -33,26 +39,26 @@ function LivraisonsEtRetours({closeModal}) {
 
                 <h3>Echanges et Remboursements</h3>
                 <p>Vous aimeriez retourner un article qui ne vous plaît plus ? Nous comprenons que, parfois, il 
-                    arrive qu'un produit ne fonctionne tout simplement pas pour vous et que vous souhaitiez 
-                    récupérer votre argent. Ne vous inquiétez pas, tant que les produits sont dans leur état 
+                    arrive qu'un article ne fonctionne tout simplement pas pour vous et que vous souhaitiez 
+                    récupérer votre argent. Ne vous inquiétez pas, tant que les articles sont dans leur état 
                     d'origine, nous pouvons accepter les retours sous réserve des règles ci-dessous. Si vous 
                     revenez dans les 365 jours suivant leur réception, nous vous rembourserons le montant 
-                    total de vos produits selon le mode de paiement initial. Nous nous efforçons de vous 
+                    total de vos articles selon le mode de paiement initial. Nous nous efforçons de vous 
                     rembourser dans les 14 jours suivant la réception du retour. Après cela? nous ne pouvons 
                     pas accepter les retours de biens non désirés après l'expiration du délai imparti pour les 
                     retours. Si vous essayez de faire un retour plus tard, nous pouvons vous retournez les colis 
                     et vous demander de couvrir les frais de livraison. Condition d'origine Bien sûr, il est bon 
-                    d'essayer les produits que vous feriez dans un magasin, mais veuillez ne pas les utiliser. 
+                    d'essayer les articles que vous feriez dans un magasin, mais veuillez ne pas les utiliser. 
                     S'ils nous sont retournés et qu'ils sont endommagés, utilisés ou dans un état incorrect, 
                     vous ne pourrez pas obtenir un remboursement intégral et nous devrons peut-être vous les 
-                    retourner (et vous demander de couvrir les frais d'expédition). Toutes les produits sont 
-                    inspectées au retour. Toutes les produits doivent être renvoyées dans leur état d'origine 
+                    retourner (et vous demander de couvrir les frais d'expédition). Toutes les articles sont 
+                    inspectées au retour. Toutes les articles doivent être renvoyées dans leur état d'origine 
                     et dans leur emballage d'origine (si possible).
 
                     <span>
                         Utilisation raisonnable si nous remarquons un modèle inhabituel de retours qui ne 
                         semblent pas corrects, par exemple. Si nous soupçonnons que quelqu'un utilise réellement ses 
-                        achats et les retourne ou commande et restitue de grandes quantités de produits 
+                        achats et les retourne ou commande et restitue de grandes quantités de articles 
                         (beaucoup plus que même le client le plus fidèle de ****** commanderait), il se peut 
                         que nous devions fermer le compte et les autres comptes y sont associés. Si cela vous arrive et 
                         que vous pensez que nous avons commis une erreur, veuillez nous contacter afin que nous puissions 
@@ -63,18 +69,18 @@ function LivraisonsEtRetours({closeModal}) {
                         Droit de rétractation La loi vous accorde un droit de rétractation de 14 jours. 
                         Vous n'avez pas besoin de donner une raison, mais si vous regrettez un achat en vertu du droit 
                         de rétractation, nous vous demandons de nous contacter. Nous vous rembourserons dans les 14 jours suivant 
-                        la réception des produits. Si vous retournez les produits après 14 jours, vous n'avez pas besoin de nous en informer. 
-                        Vous recevrez de l'argent pour les produits jusqu'à 365 jours après l'achat. Rappelez-vous que les produits doivent être dans 
+                        la réception des articles. Si vous retournez les articles après 14 jours, vous n'avez pas besoin de nous en informer. 
+                        Vous recevrez de l'argent pour les articles jusqu'à 365 jours après l'achat. Rappelez-vous que les articles doivent être dans 
                         leur état d'origine et dans leur emballage d'origine (si possible).
                     </span>
                 </p>
             </div>
         </div>
 
-        {/***** OVERLAY *****/}
-        <div className="pp-overlay" onClick={closeModal}></div>
-    </>
-    )
-}
+        {/* Overlay semi-transparent pour la fermeture */}
+        <div className="art-overlay" onClick={closeModal}></div>
+      </>
+    );
+  }
 
-export default LivraisonsEtRetours
+export default LivraisonsEtRetours;

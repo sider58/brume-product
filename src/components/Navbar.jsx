@@ -2,37 +2,29 @@ import "../styles/Navbar.css";
 import "../styles/popupUserArticles.css";
 import heartIcon from "../../src/assets/icones/809459_heart_love_miscellaneous_romantic_icon.svg";
 import cardIcon from "../../src/assets/icones/shopping-bag.png";
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import PopupUserArticles from "./Body/PopupUserArticles/pages/PopupUserArticles";
 import useTogglePopupStore from "../store/useTogglePopupStore";
+import useAddArticleStore from "../store/useAddArticleStore";
+
 
 // Composant Navbar principal de l'application.
 // Affiche le logo, les icônes wishlist/panier et gère l'ouverture du popup utilisateur.
 function Navbar() {
-
-  // Objet pour stocker les références DOM des éléments de la navbar.
-  const elements = useRef({});
-
-  // Fonction pour associer une clé à une référence DOM.
-  const setRef = (key) => (e) => {
-    elements.current[key] = e;
-  };
-
-  // Récupère l'état et les actions du popup utilisateur via le store.
-  const { isPopupOpen, popupType, openPopup, closePopup } =
-    useTogglePopupStore();
+  // Récupère l'état et les actions du popup utilisateur via le store Zustand.
+  const { isPopupOpen, popupType, openPopup, closePopup } = useTogglePopupStore();
 
   // Gère le clic sur une icône de la navbar (wishlist ou panier).
   // Ouvre ou ferme le popup selon l'état et le type d'icône cliquée.
-  const handleNavbarIconClick = (type, iconElement) => {
-    if (isPopupOpen && popupType == type) {
+  const handleNavbarIconClick = (type) => {
+    if (isPopupOpen && popupType === type) {
       closePopup();
     } else {
-      openPopup(type, iconElement.currentTarget);
+      openPopup(type);
     }
   };
 
-  // Composant pour afficher le logo SVG de la navbar.
+  // Composant affichant le logo SVG de la navbar.
   const NavbarLogo = () => (
     <a href="#">
       {/* SVG du logo "brume" */}
@@ -78,29 +70,40 @@ function Navbar() {
         </g>
       </svg>
     </a>
-  )
+  );
 
-  // Composant pour afficher une icône de la navbar (wishlist ou panier).
-  // Gère le ref et le clic pour ouvrir/fermer le popup utilisateur.
-  const NavbarIcons = ({type, img}) => (
-    <div
-      ref={setRef(`${type}-icon`)}
-      className={`navbar_${type}-icon trigger-popup`}
-      onClick={(e) => handleNavbarIconClick(type, e)}
-    >
-      <img
-        className="trigger-popup"
-        src={img}
-        alt= {`${type}-icon`}
-      />
+  // Composant affichant une icône de la navbar (wishlist ou panier).
+  // Gère le clic pour ouvrir/fermer le popup utilisateur.
+  const NavbarIcons = ({ type, img }) => {
+    // Récupère les articles de la wishlist et la longueur du panier via le store.
+    const { wishlistArticles, getCardLength } = useAddArticleStore();
+
+    return (
       <div
-        ref={setRef(`${type}-icon-count`)}
-        className={`${type}-sum trigger-popup`}
+        className={`navbar_${type}-icon trigger-popup`}
+        onClick={() => handleNavbarIconClick(type)}
       >
-        0
+        <img
+          className="trigger-popup"
+          src={img}
+          alt={`${type}-icon`}
+        />
+        {type === "wishlist" ? (
+          <div
+            className={`wishlist-sum trigger-popup ${wishlistArticles.length > 0 ? "added-to-wishlist" : ""}`}
+          >
+            {wishlistArticles.length}
+          </div>
+        ) : (
+          <div
+            className={`card-sum trigger-popup ${getCardLength() > 0 ? "added-to-card" : ""}`}
+          >
+            {getCardLength()}
+          </div>
+        )}
       </div>
-    </div>
-  )
+    );
+  };
 
   return (
     <>

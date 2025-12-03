@@ -1,179 +1,173 @@
 footer {
-    position: relative;
-    text-align: center;
-    padding-top: 6.5rem;
-    padding-bottom: 2.5rem;
-    margin: 0 auto;
-    background-color: #E4E4E4;
+  position: relative;
+  text-align: center;
+  padding-top: 6.5rem;
+  padding-bottom: 2.5rem;
+  margin: 0 auto;
+  background-color: #e4e4e4;
 }
 
 footer p {
-    font-family: 'MS UI Gothic';
-    color: #707070;
+  font-family: "MS UI Gothic";
+  color: #707070;
 }
 
 footer.f-remove {
-    display: none;
+  display: none;
 }
 
 .footer-img-insta {
-    width: 3.2rem; 
-    height: 3rem;
+  width: 3.2rem;
+  height: 3rem;
 }
 
 .footer-img-insta2 {
-    display: none;
+  display: none;
 }
 
 .footer-texte {
-    margin-top: 0.5rem;
+  margin-top: 0.5rem;
 }
 
 .footer-texte p {
-    font-size: 1.5rem;
-    cursor: pointer;
+  font-size: 1.5rem;
+  cursor: pointer;
 }
 
 .footer-texte p:hover {
-    text-decoration: underline;
-    text-decoration-color: #707070;
+  text-decoration: underline;
+  text-decoration-color: #707070;
 }
 
 .footer-split {
-    display: inline-flex;
-    position: absolute;
+  display: inline-flex;
+  position: absolute;
 }
 
 .footer-split div {
-    margin-right: 2.5rem;
-} 
+  margin-right: 2.5rem;
+}
 
 .footer-split div:last-child {
-    margin-right: 0;
+  margin-right: 0;
 }
 
 .footer-split1 {
-    left: 1.5rem;
+  left: 1.5rem;
 }
 
 .footer-split2 {
-    right: 1.5rem;
+  right: 1.5rem;
 }
 
 .footer-copyright {
-    font-size: 1.6rem;
+  font-size: 1.6rem;
 }
 
 /* RESPONSIVE <1350px */
 @media screen and (max-width: 1350px) {
+  .footer-img-insta1 {
+    display: none;
+  }
 
-    .footer-img-insta1 {
-        display: none;
-    }
+  .footer-img-insta2 {
+    display: initial;
+  }
 
-    .footer-img-insta2 {
-        display: initial;
-    }
+  .footer-texte {
+    margin-top: initial;
+    margin-bottom: 1.2rem;
+  }
 
-    .footer-texte {
-        margin-top: initial;
-        margin-bottom: 1.2rem;
-    }
-    
-    .footer-split {
-        position: initial; 
-    }
-    
-    .footer-split1 div:last-child {
-        margin-right: 2.5rem;
-    }
+  .footer-split {
+    position: initial;
+  }
 
-    .footer-copyright {
-        margin-top: 0.6rem;
-    }
+  .footer-split1 div:last-child {
+    margin-right: 2.5rem;
+  }
 
+  .footer-copyright {
+    margin-top: 0.6rem;
+  }
 }
 
 /* RESPONSIVE <600px */
 @media screen and (max-width: 600px) {
+  .footer-all {
+    padding: 0 1.5rem;
+  }
 
-    .footer-all {
-        padding: 0 1.5rem;
-    }
+  .footer-img-insta {
+    width: 2.9rem;
+    height: 2.8rem;
+  }
 
-    .footer-img-insta {
-        width: 2.9rem; 
-        height: 2.8rem;
-    }
+  .footer-texte {
+    margin-bottom: 1.25rem;
+  }
 
-    .footer-texte {
-        margin-bottom: 1.25rem;
-    }
+  .footer-texte p {
+    font-size: 1.3rem;
+  }
 
-    .footer-texte p {
-        font-size: 1.3rem;
-    }
+  .footer-split div {
+    margin-right: 1.5rem;
+  }
 
-    .footer-split div {
-        margin-right: 1.5rem;
-    }
+  .footer-split1 div:last-child {
+    margin-right: 1.5rem;
+  }
 
-    .footer-split1 div:last-child {
-        margin-right: 1.5rem;
-    }
-
-    .footer-copyright {
-        margin-top: 0.4rem;
-        font-size: 1.5rem;
-    }
-
+  .footer-copyright {
+    margin-top: 0.4rem;
+    font-size: 1.5rem;
+  }
 }
 
 /* RESPONSIVE <420px */
 @media screen and (max-width: 420px) {
+  .footer-all {
+    padding: 0 1rem;
+  }
 
-    .footer-all {
-        padding: 0 1rem;
-    }
+  .footer-img-insta {
+    width: 2.5rem;
+    height: 2.4rem;
+  }
 
-    .footer-img-insta {
-        width: 2.5rem;
-        height: 2.4rem;
-    }
+  .footer-texte {
+    margin-bottom: 1.25rem;
+  }
 
-    .footer-texte {
-        margin-bottom: 1.25rem;
-    }
+  .footer-texte p {
+    font-size: 1.3rem;
+  }
 
-    .footer-texte p {
-        font-size: 1.3rem;
-    }
+  .footer-split div {
+    margin-right: 0.8rem;
+  }
 
-    .footer-split div {
-        margin-right: 0.8rem;
-    }
+  .footer-split1 div:last-child {
+    margin-right: 0.8rem;
+  }
 
-    .footer-split1 div:last-child {
-        margin-right: 0.8rem;
-    }
-
-    .footer-copyright {
-        margin-top: 0.3rem;
-        font-size: 1.3rem;
-    }
-
+  .footer-copyright {
+    margin-top: 0.3rem;
+    font-size: 1.3rem;
+  }
 }
 
 /* MODAL AU CLICK SUR INTITULES */
 
 .footer-block {
-    z-index: 10;
-    position: fixed;
-    width: 100%;
-    display: flex;
-    justify-content: center;
+  z-index: 10;
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .footer-block > div {
-    position: absolute;
+  position: absolute;
 }

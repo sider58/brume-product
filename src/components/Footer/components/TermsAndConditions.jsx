@@ -1,11 +1,17 @@
-import "../../styles/FooterConditions.css"
-import crossModal from '../../assets/icones/icons8-effacer-grey.svg';
+import "../../../styles/FooterConditions.css";
+import crossModal from "@assets/icones/icons8-effacer-grey.svg";
 
-function TermsAndConditions({closeModal}) {
-    return (
-        <>
-        {/***** CROIX - CLOTURE MODAL *****/}
-        <img className="cross-modal" src={crossModal} onClick={closeModal}/>
+// Composant TermsAndConditions : affiche les termes et conditions générales
+function TermsAndConditions({ closeModal }) {
+  return (
+    <>
+      {/* Bouton de fermeture */}
+      <img
+        className="cross-modal"
+        src={crossModal}
+        onClick={closeModal}
+        alt="close-modal"
+      />
 
         {/***** TEMPLATE *****/}
         <div className="footer-block footer-paragraphs">
@@ -35,11 +41,11 @@ function TermsAndConditions({closeModal}) {
                 <p>Nos options de paiement peuvent varier en fonction de votre pays d'achat. Lors du paiement 
                     par carte de débit ou de crédit, le prix d'achat sera réservé sur votre carte au moment de la 
                     commande ("autorisation"). Le tirage effectif sur votre carte aura lieu lorsque nous vous
-                    enverrons les produits. 
+                    enverrons les articles. 
                     <span>
                     Au Danemark, en Finlande, en Norvège et en Suède, vous pouvez payer avec *****. Lorsque 
                     vous payez via *****, vous faites vos achats en toute sécurité, facilement et sans payer avant d'avoir reçu votre
-                    commande. Le délai de paiement est de 14 jours à compter de l'envoi de vos produits et vous pouvez payer en partie
+                    commande. Le délai de paiement est de 14 jours à compter de l'envoi de vos articles et vous pouvez payer en partie
                     si vous créez un compte ******. Lors de la commande avec facture, aucun frais de facture n'est ajouté. Si vous 
                     oubliez de payer, il y aura des frais de rappel légaux et des intérêts de retard, conformément aux conditions de chaque mode de paiement. 
                     Au moment de l’achat, une vérification de crédit est effectuée, ce qui signifie dans certains cas qu’un rapport de crédit est établi. 
@@ -65,9 +71,9 @@ function TermsAndConditions({closeModal}) {
                     </span>
                 </p>
 
-                <h4>Prix et descriptions de produits</h4>
+                <h4>Prix et descriptions de articles</h4>
                 <p>Il se passe beaucoup de choses ici, au siège social de *******, et il arrive parfois que nous affichions un prix incorrect ou que nous 
-                    décrivions un produit de manière incorrecte. Si nous découvrons une erreur concernant l'un des produits que vous avez commandés, nous vous 
+                    décrivions un article de manière incorrecte. Si nous découvrons une erreur concernant l'un des articles que vous avez commandés, nous vous 
                     en informerons dès que nous le pourrons et vous donnerons la possibilité de confirmer votre commande à nouveau (au juste prix) ou de l'annuler. 
                     En fonction du mode de livraison et de l'adresse de livraison choisis, des frais peuvent être facturés pour la livraison. Tous les frais seront 
                     clairement indiqués lorsque vous vous rendrez à la caisse et sont inclus dans le montant total. Les prix incluent la TVA.
@@ -75,10 +81,10 @@ function TermsAndConditions({closeModal}) {
             </div>
         </div>
 
-        {/***** OVERLAY *****/}
-        <div className="pp-overlay" onClick={closeModal}></div>
-        </>
-    )
-}
+        {/* Overlay semi-transparent pour la fermeture */}
+        <div className="art-overlay" onClick={closeModal}></div>
+      </>
+    );
+  }
 
-export default TermsAndConditions
+export default TermsAndConditions;

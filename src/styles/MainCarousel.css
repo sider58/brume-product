@@ -1,221 +1,213 @@
 .part2 {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    margin-top: 8.5rem;
-}  
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 8.5rem;
+}
 
 .carousel-loading {
-    z-index: 1;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    height: 30vh;
-    transition: opacity ease-out 0.5s;
+  z-index: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 30vh;
+  transition: opacity ease-out 0.5s;
 }
 
 .carousel-loading.loading-off {
-    display: none;
+  display: none;
 }
 
-.part2_carousel {
-    position: relative;
-    opacity: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: flex-start;
-    max-width: 196rem;
-    margin: 0 auto;
-    overflow: hidden;
-    transition: opacity ease-in 0.5s;
+.main-carousel {
+  position: relative;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-start;
+  max-width: 196rem;
+  margin: 0 auto;
+  overflow: hidden;
+  transition: opacity ease-in 0.5s;
 }
 
-.part2_carousel.show-carousel {
-    opacity: 100%;
+.main-carousel.show-carousel {
+  opacity: 100%;
 }
 
-.part2_carousel.d1 {
-    justify-content: flex-end;
+.main-carousel.d1 {
+  justify-content: flex-end;
 }
 
-.pp-c-arrows.show-arrows {
-    visibility: visible;
+.art-c-arrows.show-arrows {
+  visibility: visible;
 }
 
-.pp-c-arrows.none-arrows {
-    display: none;
+.art-c-arrows {
+  z-index: 1;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
 }
 
-.pp-c-arrows {
-    z-index: 1;
-    visibility: hidden;
-    display: flex;
-    align-items: center;
+.art-prev-arrow,
+.art-next-arrow {
+  position: absolute;
+  height: 100%;
+  padding-right: 0.5rem;
+  padding-left: 5%;
+  cursor: pointer;
 }
 
-.pp-prev-arrow, .pp-next-arrow {
-    position: absolute;
-    height: 100%;
-    padding-right: 0.5rem;
-    padding-left: 5%;
-    cursor: pointer;
+.art-prev-arrow:hover,
+.art-next-arrow:hover {
+  background: linear-gradient(90deg, transparent, #a3a3a3);
 }
 
-.pp-prev-arrow:hover, .pp-next-arrow:hover {
-    background: linear-gradient(90deg, transparent, #a3a3a3);
+.art-prev-arrow {
+  transform: scaleX(-1);
+  left: 1px;
 }
 
-.pp-prev-arrow {
-    transform: scaleX(-1);
-    left: 1px;
+.art-next-arrow {
+  right: 1px;
 }
 
-.pp-next-arrow {
-    right: 1px;
+.main-carousel_slider {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  margin: 0 auto;
 }
 
-.part2_slider {
-    display: flex;
-    flex-shrink: 0;
-    justify-content: center;
-    margin: 0 auto;
+.main-carousel_slider.slider-trans {
+  transition: transform 1.75s ease;
 }
 
-.part2_slider.slider-trans {
-    transition: transform 1.75s ease;
+.main-carousel_slider.noslides_set-max-width {
+  max-width: 100%;
 }
 
-.part2_slider.noslides_set-max-width {
-    max-width: 100%;
+.main-carousel_slide {
+  justify-content: center;
+  display: flex;
+  flex: 1 0;
+  margin-right: 0.75rem;
 }
 
-.part2_slide {
-    justify-content: center;
-    display: flex;
-    flex: 1 0;
+.main-carousel_slide:last-of-type {
+  margin-right: 0;
 }
 
-.part2_div-image {
-    display: flex;
-    flex: 1;
-    margin-right: 0.75rem;
+.main-carousel_div-image {
+  display: flex;
+  margin-right: 0.75rem;
 }
 
-.part2_div-image.slide-not-full {
-    flex: initial;
+.main-carousel_div-image.slide-not-full {
+  flex: initial;
 }
 
-.part2_div-image:last-of-type {
-    margin-right: 0;
+.main-carousel_div-image:last-of-type {
+  margin-right: 0;
 }
 
-.part2_div-image img {
-    height: 100%;
-    max-height: 52rem;
-    width: 100%;
-    cursor: pointer;
+.main-carousel_div-image img {
+  height: 100%;
+  max-height: 52rem;
+  width: 100%;
+  cursor: pointer;
 }
-
 
 /* RESPONSIVE >1670px */
 @media screen and (min-width: 1670px) {
-
-    .part2_div-image {
-        margin-right: 1.25rem;
-    }
-    
+  .main-carousel_div-image {
+    margin-right: 1.25rem;
+  }
 }
 
 /* RESPONSIVE <980px */
 @media screen and (max-width: 980px) {
-    
-    .part2 {
-        order: 1;
-        margin: 3rem 0;
-    }
+  .part2 {
+    order: 1;
+    margin: 3rem 0;
+  }
 
-    .part2_slider {
-        justify-content: center;
-        margin: 0;
-    }
+  .main-carousel_slider {
+    justify-content: center;
+    margin: 0;
+  }
 
-    .part2_slider.tablet-1img {
-        margin: auto;
-    }
+  .main-carousel_slider.tablet-1img {
+    margin: auto;
+  }
 
-    .part2_slider.tablet-2img {
-        flex: 1 0;
-    }
+  .main-carousel_slider.tablet-2img {
+    flex: 1 0;
+  }
 }
 
 /* RESPONSIVE <720px */
 @media screen and (max-width: 720px) {
+  .part2 {
+    margin: initial;
+  }
 
-    .part2 {
-        margin: initial;
-    }
-        
-    .carousel-loading {
-        display: none;
-        z-index: unset;
-        position: initial;
-        transform: initial;
-        height: unset;
-    }
-    
-    .part2_carousel {
-        opacity: 100%;
-    }
+  .carousel-loading {
+    display: none;
+    z-index: unset;
+    position: initial;
+    transform: initial;
+    height: unset;
+  }
 
-    .part2_carousel {
-        display: block;
-    }
+  .main-carousel {
+    display: block;
+    opacity: 100%;
+  }
 
-    .pp-c-arrows {
-        display: none;
-    }
-    
-    .part2_slider {
-        display: grid;
-        grid-row-gap: 1.25rem;
-    }
+  .art-c-arrows {
+    display: none;
+  }
 
-    .part2_slider.tablet-1img {
-        margin: 0;
-    }
+  .main-carousel_slider {
+    display: grid;
+    grid-row-gap: 1.25rem;
+  }
 
-    .part2_slider.tablet-2img {
-        flex: initial;
-    }
+  .main-carousel_slider.tablet-1img {
+    margin: 0;
+  }
 
-    .part2_slider.noslides_set-max-width {
-        max-width: unset;
-    }
+  .main-carousel_slider.tablet-2img {
+    flex: initial;
+  }
 
-    .part2_div-image:last-of-type {
-        margin-right: 0;
-    }
+  .main-carousel_slider.noslides_set-max-width {
+    max-width: unset;
+  }
 
-    .part2_div-image img {
-        cursor: initial;
-        max-height: unset;
-        width: 100%;
-    }
+  .main-carousel_div-image:last-of-type {
+    margin-right: 0;
+  }
 
-    .part2_div-image {
-        display: flex;
-        justify-content: center;
-        margin: 0;
-    }
+  .main-carousel_div-image img {
+    cursor: initial;
+    max-height: unset;
+    width: 100%;
+  }
+
+  .main-carousel_div-image {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+  }
 }
-
 
 /* RESPONSIVE <420px */
 @media screen and (max-width: 420px) {
-
-    .part2_slider {
-        grid-row-gap: 0.75rem;
-    }    
+  .main-carousel_slider {
+    grid-row-gap: 0.75rem;
+  }
 }

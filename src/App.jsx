@@ -1,9 +1,6 @@
 import Navbar from "./components/Navbar"
-import Body from "./components/Body"
-import Footer from "./components/Footer"
-import PopupArticlesProvider from "./context/PopupArticlesContext"
-
-
+import Body from "./components/Body/Body"
+import Footer from "./components/Footer/Footer"
 
 function App() {
 

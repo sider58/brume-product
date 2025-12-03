@@ -15,7 +15,7 @@ function useHandleCarouselImages(images = [], carouselElements = { current: {} }
 
     // Gère le changement de taille de la fenêtre et met à jour les états
     const handleResize = useCallback(() => {
-        console.log("isMobile : ", isMobile, "isTablet: " + isTablet, ", isComputer: " + isComputer, ", isModal4: " + isModal4)
+        // console.log("isMobile : ", isMobile, "isTablet: " + isTablet, ", isComputer: " + isComputer, ", isModal4: " + isModal4)
 
         window.innerWidth <= 720
         ? setIsMobile(true)
@@ -52,21 +52,6 @@ function useHandleCarouselImages(images = [], carouselElements = { current: {} }
     const conditionSlidesModal3 = isComputer && window.innerWidth < 1995;
     const conditionSlidesModal4 = isModal4;
 
-    // Etat pour la hauteur du carousel
-    const [carouselHeight, setCarouselHeight] = useState("");
-
-    useEffect(() => console.log(carouselHeight), [carouselHeight])
-
-    // Met à jour la hauteur du carousel en fonction de la largeur de sa 1ère image
-    useEffect(() => {
-        if(imagesLoaded && windowWidth > 720) {
-            console.log(getComputedStyle(carouselElements.current['part2_div-image1']).width)
-            setTimeout(() => {
-               setCarouselHeight(getComputedStyle(carouselElements.current['part2_div-image1']).width)
-            })
-        }
-    }, [imagesLoaded, carouselElements, windowWidth])
-
     // Retourne les conditions et la hauteur pour le composant Carousel
     return {
         conditionWithoutSlides,
@@ -74,7 +59,6 @@ function useHandleCarouselImages(images = [], carouselElements = { current: {} }
         conditionSlidesComputer,
         conditionSlidesModal3,
         conditionSlidesModal4,
-        carouselHeight,
         windowWidth
     };
 }

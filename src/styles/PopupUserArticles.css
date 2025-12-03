@@ -1,5 +1,4 @@
 .popup-user-articles {
-  /* display: none; */
   position: absolute;
   z-index: 4;
   right: 0;
@@ -7,15 +6,19 @@
   font-family: "MS UI Gothic";
   background: #e4e4e4;
   border: 1px solid #9e9a9a;
-  transition: opacity 1.5s ease;
+  transition: opacity 1.25s ease;
 }
 
 .popup-user-articles.popup-active {
-  /* display: block; */
+  opacity: 100%;
 }
 
-.popup-user-articles.popup-fade-effect {
+.popup-user-articles.popup-transition {
   opacity: 0;
+}
+
+.popup-user-articles.popup-none {
+  display: none;
 }
 
 .cross-popup {
@@ -45,12 +48,11 @@
   font-weight: bold;
   padding: 0 2.5rem;
   cursor: pointer;
-  border-bottom: 1px solid black;
 }
 
 .wishlist-tab.popup-active,
 .card-tab.popup-active {
-  border-bottom: 3px solid black;
+  border-bottom: 1px solid black;
 }
 
 .popup-body {
@@ -63,28 +65,10 @@
   padding: 12.5%;
 }
 
-/* .popup-nocontent-message.hide-message {
-    display: none;
-} */
-
-/* .popup-wishlist-count.hide-count, .popup-card-count.hide-count {
-    display: none;
-} */
-
 .popup-wishlist-count,
 .popup-card-count {
   font-size: 15px;
-  margin-bottom: 1.2rem;
-}
-
-.popup-body-wishlist,
-.popup-body-card {
-  /* display: none; */
-}
-
-.popup-body-wishlist.body-active,
-.popup-body-card.body-active {
-  display: block;
+  margin-bottom: 1.25rem;
 }
 
 .popup-art {
@@ -148,7 +132,6 @@
   gap: 4px;
 }
 
-.popup-art_right-block,
 .popup-art-w-buttons {
   display: flex;
   gap: 5px;
@@ -182,6 +165,18 @@
   margin-bottom: 3px;
 }
 
+.select-popup_current {
+  z-index: 4;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.select-popup_current img {
+  width: 1rem;
+  height: 1rem;
+}
+
 .select-popup_current.ux-warning {
   border: 2px solid #d5102d;
 }
@@ -201,33 +196,10 @@
   padding-left: 3px;
 }
 
-.select-popup_current {
-  z-index: 4;
-}
-
-.select-popup_dropdown {
-  position: absolute;
-  right: 3px;
-  top: 5px;
-  height: 1.5rem;
-}
-
-.select-popup_dropdown.select-dropdown-reverse {
-  transform: scaleY(-1);
-}
-
 .select-popup_size-options {
   z-index: 4;
   position: absolute;
   width: 100%;
-}
-
-.select-popup_size-options.show-options {
-  display: block;
-}
-
-.select-popup_size-options div.hide-current-div {
-  display: none;
 }
 
 .popup-art-remove {
@@ -239,18 +211,12 @@
 
 .popup-card-total {
   font-family: "MS Gothic";
-  font-size: 15px;
+  font-size: 17px;
   float: right;
-}
-
-.popup-card-total::before {
-  content: "Sous-total: ";
+  padding-bottom: 1.5rem;
+  padding-right: 1rem;
 }
 
 .popup-card-total::after {
   content: "€";
-}
-
-.popup-card-total.hide-total {
-  display: none;
 }
