@@ -1,9 +1,9 @@
 import React from "react";
-import Infos from "../Body/Infos/pages/Infos";
-import Carousel from "./Carousel/pages/Carousel";
+import Infos from "./Infos/Infos";
+import MainCarousel from "./Carousel/pages/MainCarousel";
 import Suggestions from "./Suggestions";
 
-// Composant principal du corps de la page : regroupe les infos, le carrousel et les suggestions d'articles
+// Composant principal du corps de la page : regroupe les infos, le carousel et les suggestions d'articles
 function Body() {
     return (
         <main className="article" style={{ backgroundColor: "#E4E4E4" }}>
@@ -11,8 +11,8 @@ function Body() {
             <div className="art-wrapper">
                 {/* Bloc d'informations détaillées sur l'article */}
                 <Infos />
-                {/* Carrousel principal d'images d'articles */}
-                <Carousel />
+                {/* Carousel principal d'images d'articles */}
+                <MainCarousel />
                 {/* Suggestions d'autres articles */}
                 <Suggestions />
             </div>

@@ -28,7 +28,7 @@ input:focus:not([type="range"]) {
   position: fixed;
   top: 0.75rem;
   right: 0.25rem;
-  width: 4.25rem;
+  width: 3.5vw;
   height: auto;
   cursor: pointer;
 }

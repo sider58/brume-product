@@ -85,8 +85,8 @@
   transition: transform 1.75s ease;
 }
 
-.main-carousel_slider.noslides_set-max-width {
-  max-width: 100%;
+.main-carousel_slider.slider-2img {
+  flex: 1 0;
 }
 
 .main-carousel_slide {
@@ -105,12 +105,24 @@
   margin-right: 0.75rem;
 }
 
+.main-carousel_div-image:last-of-type {
+  margin-right: 0;
+}
+
 .main-carousel_div-image.slide-not-full {
   flex: initial;
 }
 
-.main-carousel_div-image:last-of-type {
-  margin-right: 0;
+.main-carousel_div-image.slide-full-width img {
+  width: 25vw;
+}
+
+.main-carousel_div-image.slide-3-width img {
+  width: 33,33vw;
+}
+
+.main-carousel_div-image.slide-2-width img {
+  width: 50vw;
 }
 
 .main-carousel_div-image img {
@@ -139,12 +151,8 @@
     margin: 0;
   }
 
-  .main-carousel_slider.tablet-1img {
+  .main-carousel_slider.slider-1img {
     margin: auto;
-  }
-
-  .main-carousel_slider.tablet-2img {
-    flex: 1 0;
   }
 }
 
@@ -176,16 +184,12 @@
     grid-row-gap: 1.25rem;
   }
 
-  .main-carousel_slider.tablet-1img {
+  .main-carousel_slider.slider-1img {
     margin: 0;
   }
 
-  .main-carousel_slider.tablet-2img {
+  .main-carousel_slider.slider-2img {
     flex: initial;
-  }
-
-  .main-carousel_slider.noslides_set-max-width {
-    max-width: unset;
   }
 
   .main-carousel_div-image:last-of-type {

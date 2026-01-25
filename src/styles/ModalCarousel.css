@@ -22,8 +22,8 @@
 }
 
 .art-div_center-img img {
-  max-width: 65rem;
-  max-height: 65rem;
+  max-width: 60vw;
+  max-height: 85vh;
 }
 
 .art-div_center-img img.art-center-img-hidden {
@@ -60,7 +60,7 @@
   position: fixed;
   width: 22.5%;
   min-width: 30rem;
-  max-width: 40rem;
+  max-width: 45rem;
   background-color: #000000;
   border-right: 1px solid #707070;
 }
@@ -138,7 +138,7 @@
   justify-content: center;
 }
 
-.art-main-modal-carousel-div-img img {
+.current-art-modal-carousel img {
   filter: brightness(0.6);
 }
 
@@ -151,22 +151,22 @@
 
 /* RESPONSIVE >1995px */
 @media screen and (min-width: 1995px) {
-  .art-container_modal-carousel {
-    max-width: 45rem;
+
+  .art-modal-carousel-div-img img {
+    max-width: 65%;
   }
 
   .art-center-img_l-arrow,
   .art-center-img_r-arrow {
-    width: 3.5rem;
+    width: 4rem;
   }
 
   .art-div_center-img img {
-    min-width: 100rem;
-    max-height: 100rem;
+    max-width: 70vw;
   }
 
   .art-center-img-count {
-    font-size: 4rem;
+    font-size: 4.5rem;
   }
 }
 
@@ -219,17 +219,15 @@
   .art-slide-modal {
     flex-direction: row;
     grid-row-gap: unset;
-    grid-column-gap: 2rem;
+    grid-column-gap: 1.5rem;
     align-items: center;
     padding: 0;
-    height: 100%;
-    width: 50%;
   }
 
   .art-modal-carousel-div-img img {
     width: auto;
-    max-width: unset;
-    max-height: 12.5rem;
+    max-width: 14.5rem;
+    max-height: 13.5rem;
   }
 
   .art-big_center-img {
@@ -238,8 +236,8 @@
   }
 
   .art-div_center-img img {
-    max-width: 50rem;
-    max-height: 50rem;
+    max-width: 75vw;
+    max-height: 70vh;
   }
 
   .art-center-img-count {

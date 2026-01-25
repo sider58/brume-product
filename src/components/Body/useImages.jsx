@@ -17,32 +17,24 @@ import suggestion4 from '../../assets/images/PLSRS_FA21_0124_370x.png';
 // Utilise useMemo pour éviter de recalculer les tableaux d'images à chaque rendu.
 function useImages() {
     // Images du carousel principal (packshots et variantes)
-    const carouselImgRoot = useMemo(
-        () => [
-            image2,
-            image3,
-            image4,
-            image5,
-            image6,
-            image7,
-            image8,
-            image9,
-            image9,
-        ],
-        []
-    );
+    const carouselImgRoot = useMemo(() => [
+        {"carousel-img-1" : suggestion3},
+        {"carousel-img-2" : suggestion3},
+        {"carousel-img-3" : suggestion1},
+        {"carousel-img-4" : image4},
+        {"carousel-img-5" : image5},
+        {"carousel-img-6" : image6},
+        {"carousel-img-7" : image7},
+        {"carousel-img-8" : image8},
+    ], []);
 
     // Images pour la section suggestions
-    const suggestionsImgRoot = useMemo(
-        () => [suggestion1, suggestion2, suggestion3, suggestion4],
-        []
-    );
+    const suggestionsImgRoot = useMemo(() => 
+        [suggestion1, suggestion2, suggestion3, suggestion4],
+    []);
 
     // Retourne un objet contenant toutes les racines d'images utiles
-    return useMemo(
-        () => ({ mainImageRoot, carouselImgRoot, suggestionsImgRoot }),
-        [carouselImgRoot, suggestionsImgRoot]
-    );
+    return { mainImageRoot, carouselImgRoot, suggestionsImgRoot };
 }
 
 export default useImages;

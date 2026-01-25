@@ -1,3 +1,38 @@
+import { useState, useEffect } from "react";
+
+
+// États pour suivre le chargement des images
+export const useCarouselImagesLoading = (imgLoadedCount, carouselImages) => {
+    // imagesLoaded sera un booléen indiquant si nos images ont été chargés
+    const [imagesLoaded, setImagesLoaded] = useState(false);
+    // state qui va nous permettre d'afficher les images et d'interrompre le loading si true
+    const [loadingImgComplete, setLoadingImgComplete] = useState(false);
+    
+    // MAJ de imagesLoaded
+    useEffect(() => {
+        console.log(imgLoadedCount, carouselImages.length)
+        setImagesLoaded(imgLoadedCount === carouselImages.length)
+    }, [imgLoadedCount])
+    
+    // Timer dès que toutes nos images sont chargés pour ensuite les afficher
+    useEffect(() => {
+        console.log(imagesLoaded)
+        if(imagesLoaded) {
+            const timer = setTimeout(() => {
+                setLoadingImgComplete(true); 
+            }, 1500);
+            
+            return () => clearTimeout(timer);
+        }
+    }, [imagesLoaded]);
+
+    return {
+        imagesLoaded,
+        setImagesLoaded,
+        loadingImgComplete,
+        setLoadingImgComplete
+    }
+}
 
 /**
  * Découpe un tableau d'images en sous-tableaux (slides) selon le nombre d'images par slide
@@ -8,41 +43,51 @@
  * @returns {string[][]} Tableau de slides (chaque slide est un tableau d'URLs)
  */
 export const createSlideStructure = (images, number, imgClicked = null, modalDirection = null) => {
-    let tab = [];
-    let slideIndex = null;
+    // Objet contenant un array qui contiendra les slides et number, le nombre d'images voulu par slides
+    const slidesObj = {
+        container: [],
+        number: number
+    };
 
-    // Regroupe les images dans des sous-tableaux selon number
+    // Indice sur la slide de l'image qui aurait été clické
+    let indexClickedSlide = null;
+
+    // Regroupe les images dans des sous-tableaux (slides) selon number
     images.forEach((img, index, array) => {
-        // Crée une nouvelle slide tous les 'number' éléments
+        // Crée une nouvelle slide d'élements dès que l'itération excède number
         if(!(index % number)) {
-            tab.push(array.slice(index, index + number));
+            slidesObj.container.push(array.slice(index, index + number));
         }
+        console.log(imgClicked)
         // Identifie la slide contenant l'image cliquée
-        if(img === imgClicked) {
-            slideIndex = tab.length - 1
+        if(Object.keys(img)[0] === imgClicked) {
+            indexClickedSlide = slidesObj.container.length - 1
         } 
     })
 
-    // Si une image a été cliquée, déplace sa slide en première position (selon direction)
-    if(imgClicked && slideIndex !== null) {
+    if(imgClicked && indexClickedSlide !== null) {
         // Si carousel se dirige vers l'arrière
         if(modalDirection === 1) {
-            const firstSlides = tab.slice(0, slideIndex + 1) 
-            const lastSlides = tab.filter(slide => !firstSlides.includes(slide))
+            // Slide vers laquelle on se dirige et celles qui suivent jusqu'au bout du container
+            const slideFollowingAndOthers = slidesObj.container.slice(0, indexClickedSlide + 1) 
+            // Slide à partir de laquelle le click a été initié
+            const slideToBeReplaced = slidesObj.container.filter(slide => !slideFollowingAndOthers.includes(slide))
 
-            // On place les slides qui précèdaient celle clické au bout de tab
-            tab = [...lastSlides, ...firstSlides]
+            // On place les slides qui précèdaient celle clické au bout de container
+            slidesObj.container = [...slideToBeReplaced, ...slideFollowingAndOthers]
+            console.log("1", slidesObj)
         } 
-        // Si !carousel ou si carousel se dirige vers l'avant
+        // Si !direction ou si carousel se dirige vers l'avant
         if(!modalDirection || modalDirection === -1) {
-            const lastSlides = tab.slice(slideIndex, tab.length) 
-            const firstSlides = tab.filter(slide => !lastSlides.includes(slide))
+            const slideFollowingAndOthers = slidesObj.container.slice(indexClickedSlide, slidesObj.container.length) 
+            const slideToBeReplaced = slidesObj.container.filter(slide => !slideFollowingAndOthers.includes(slide))
 
-            // On place les slides qui suivent celle clické à l'avant de tab
-            tab = [...lastSlides, ...firstSlides]
+            // On place les slides qui suivent celle clické à l'avant de container
+            slidesObj.container = [...slideFollowingAndOthers, ...slideToBeReplaced]
+            console.log("! || -1", slidesObj)
         }
     }
-    return tab;
+    return slidesObj;
 }
 
 /**
@@ -52,9 +97,9 @@ export const createSlideStructure = (images, number, imgClicked = null, modalDir
  */
 const moveFirstSlideToLast = (setter) => {
     setter(prev => {
-        const newArray = [...prev];
+        const newArray = prev.container;
         newArray.push(newArray.shift()); // Premier élément envoyé à la fin
-        return newArray;
+        return {container: newArray, ...prev};
     })
 }
 
@@ -65,9 +110,9 @@ const moveFirstSlideToLast = (setter) => {
  */
 const moveLastSlideToFirst = (setter) => {
     setter(prev => {
-        const newArray = [...prev];
+        const newArray = prev.container;
         newArray.unshift(newArray.pop()); // Dernier élément déplacé au début
-        return newArray;
+        return {container: newArray, ...prev};
     })
 }
 
@@ -78,7 +123,7 @@ const moveLastSlideToFirst = (setter) => {
  * @param {number|null} direction - Direction actuelle du carousel (1 = arrière, -1 = avant, null = initial)
  * @param {Function} setDirection - Fonction setState pour mettre à jour la direction
  */
-export const actionOnPrevClick = (setSlidesContainer, direction, setDirection) => {
+export const handlePrevClick = (setSlidesContainer, direction, setDirection) => {
 
     // Si pas de direction ou direction vers l'avant, on passe en mode arrière
     if(!direction || direction === -1) {
@@ -96,7 +141,7 @@ export const actionOnPrevClick = (setSlidesContainer, direction, setDirection) =
  * @param {number|null} direction - Direction actuelle du carousel (1 = arrière, -1 = avant, null = initial)
  * @param {Function} setDirection - Fonction setState pour mettre à jour la direction
  */
-export const actionOnNextClick = (setSlidesContainer, direction, setDirection) => {
+export const handleNextClick = (setSlidesContainer, direction, setDirection) => {
 
     // Si le carousel va vers l'arrière, on réorganise d'abord
     if(direction === 1) {
@@ -115,7 +160,7 @@ export const actionOnNextClick = (setSlidesContainer, direction, setDirection) =
  * @param {Function} setSlidesContainer - Fonction setState pour mettre à jour les slides
  * @param {number|string|null} direction - Direction du carousel (1 = arrière, -1 ou '-1' = avant, null = initial)
  */
-export const actionOnTransitionEnd = (setSlidesContainer, direction) => {
+export const handleTransitionEnd = (setSlidesContainer, direction) => {
     
     // Réorganisation des slides selon la direction pour un défilement infini
     // Si direction vers l'avant ou pas de direction, on déplace la première slide à la fin

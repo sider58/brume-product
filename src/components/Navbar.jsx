@@ -2,22 +2,22 @@ import "../styles/Navbar.css";
 import "../styles/popupUserArticles.css";
 import heartIcon from "../../src/assets/icones/809459_heart_love_miscellaneous_romantic_icon.svg";
 import cardIcon from "../../src/assets/icones/shopping-bag.png";
-import { useState, useEffect } from "react";
-import PopupUserArticles from "./Body/PopupUserArticles/pages/PopupUserArticles";
+import PopupUserArticles from "./PopupUserArticles/PopupUserArticles";
 import useTogglePopupStore from "../store/useTogglePopupStore";
 import useAddArticleStore from "../store/useAddArticleStore";
 
 
-// Composant Navbar principal de l'application.
+// Composant Navbar
 // Affiche le logo, les icônes wishlist/panier et gère l'ouverture du popup utilisateur.
 function Navbar() {
   // Récupère l'état et les actions du popup utilisateur via le store Zustand.
   const { isPopupOpen, popupType, openPopup, closePopup } = useTogglePopupStore();
 
-  // Gère le clic sur une icône de la navbar (wishlist ou panier).
+  // Gère le click sur une icône de la navbar (wishlist ou panier).
   // Ouvre ou ferme le popup selon l'état et le type d'icône cliquée.
   const handleNavbarIconClick = (type) => {
     if (isPopupOpen && popupType === type) {
+      console.log("test")
       closePopup();
     } else {
       openPopup(type);

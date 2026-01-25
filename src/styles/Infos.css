@@ -188,8 +188,8 @@
   font-size: 14px;
 }
 
-.select-article_current,
-.select-article_options div {
+.select-article .select-article_current,
+.select-article .select-article_options div {
   height: 2.5rem;
   line-height: 2.5rem;
   background-color: #e4e4e4;
@@ -197,35 +197,35 @@
   cursor: pointer;
 }
 
-.select-article_current p,
-.select-article_options div {
+.select-article .select-article_current p,
+.select-article .select-article_options div {
   color: #000;
   padding-left: 2px;
 }
 
-.select-article_current {
+.select-article .select-article_current {
   position: relative;
 }
 
-.select-article_dropdown {
+.select-article .select-article_dropdown {
   position: absolute;
   right: 3px;
   top: 5px;
   height: 1.5rem;
 }
 
-.select-article_options {
+.select-article .select-article_options {
   display: none;
   z-index: 1;
   position: absolute;
   width: 100%;
 }
 
-.select-article_options.show-options {
+.select-article .select-article_options.show-options {
   display: block;
 }
 
-.select-article_dropdown.open-dd {
+.select-article .select-article_dropdown.open-dd {
   transform: scaleY(-1);
 }
 
@@ -398,8 +398,8 @@
     font-size: 16px;
   }
 
-  .select-article_current,
-  .select-article_options div {
+  .select-article .select-article_current,
+  .select-article .select-article_options div {
     height: 2.5rem;
     line-height: 2.5rem;
   }
@@ -485,8 +485,8 @@
     font-size: 1.75rem;
   }
 
-  .select-article_current,
-  .select-article_options div {
+  .select-article .select-article_current,
+  .select-article .select-article_options div {
     height: 1.75rem;
     line-height: 1.75rem;
   }
@@ -495,7 +495,7 @@
     font-size: 12.5px;
   }
 
-  .select-article_dropdown {
+  .select-article .select-article_dropdown {
     top: 3px;
     height: 1.25rem;
   }
@@ -589,13 +589,13 @@
     font-size: 1.6rem;
   }
 
-  .select-article_current,
-  .select-article_options div {
+  .select-article .select-article_current,
+  .select-article .select-article_options div {
     height: 2.85rem;
     line-height: 2.85rem;
   }
 
-  .select-article_dropdown {
+  .select-article .select-article_dropdown {
     top: 5px;
     height: 1.75rem;
   }

@@ -3,53 +3,66 @@ import imgPreviousArrowIcon from '../../../../assets/icones/FOREGROUND-PREVIOUS-
 import imgNextArrowIcon from '../../../../assets/icones/FOREGROUND-FOLLOWING-SIDE.svg';
 import carouselArrowIcon from '../../../../assets/icones/top-arrow.svg';
 import "../../../../styles/ModalCarousel.css"
-import { useEffect, useState, useRef } from "react";
+import { useMemo, useState, useRef, useCallback } from "react";
 import useImages from "../../useImages";
 import { CarouselImage, CreateSlide, FullImg } from '../components/CarouselComponents';
-import useHandleCarouselImages from '../functions/useHandleCarouselImages';
-import { actionOnNextClick, actionOnPrevClick, actionOnTransitionEnd, createSlideStructure } from '../functions/carouselTools';
+import useHandleImagesOnResize from '../functions/useHandleImagesOnResize';
+import {
+    useFixModalFullImg,
+    useModalSlideStructure,
+    useModalCarouselPrevClick,
+    useModalCarouselNextClick,
+    useModalCarouselTransitionEnd,
+    useHandleImageClicks,
+    usePrevArrowClick,
+    useNextArrowClick,
+    useResizeCloseModal
+} from '../hooks/useModalCarouselEffects';
 
 // Composant ModalCarousel : affiche une image en grand dans une modale
-// Props : imgClicked (élément image cliqué), setImgClicked (setter), closeModal (fermeture)
-function ModalCarousel({imgClicked, setImgClicked, closeModal}) {
+// Props : clickedImgMainCarousel (élément image cliqué), setClickedImgMainCarousel (setter), closeModal (fermeture)
+function ModalCarousel({clickedImgMainCarousel, setClickedImgMainCarousel, closeModal}) {
 
+    // Récupération des images de l'article
     const {mainImageRoot, carouselImgRoot} = useImages();
-    const modalImages = [mainImageRoot, ...carouselImgRoot]
+    const modalImages = useMemo(() => [{"art-main-image": mainImageRoot}, ...carouselImgRoot], [mainImageRoot, carouselImgRoot])
     
+    // Conditions applicable au resizing (et mounting)
     const {
         conditionWithoutSlides,
+        isComputer,
         conditionSlidesModal3,
-        conditionSlidesModal4,
-        windowWidth
-    } = useHandleCarouselImages(modalImages)
+        isModalCarousel4Img,
+    } = useHandleImagesOnResize(modalImages)
 
-    const [modalCarouselWidth, setModalCarouselWidth] = useState(0)
+    // Le container de l'image centré ("FullImg")
+    const [modalCenterImgWidth, setModalCenterImgWidth] = useState(0)
+    // Depuis cette ref, on va récupérer la width du modal carousel
     const modalCarouselContainerRef = useRef(null);
-    
-    // Pour bien ré-axer "FullImg", on récupère la width du contenant carousel 
-    useEffect(() => {
-        if(modalCarouselContainerRef.current) {
-            setModalCarouselWidth(getComputedStyle(modalCarouselContainerRef.current).width);
-        }
-    }, [modalCarouselContainerRef, windowWidth])
 
+    // Ici on vient ré-axer "FullImg" au coeur de l'overlay (visible)
+    useFixModalFullImg(isComputer, modalCarouselContainerRef, setModalCenterImgWidth);
 
-    const [modalSlidesContainer, setModalSlidesContainer] = useState([])
+    // modalSlidesData stocke chacune des slides du carousel dans un array
+    const [modalSlidesData, setModalSlidesData] = useState(null)
+    // La direction du slider est régit par cet état
     const [modalDirection, setModalDirection] = useState(null)
 
+    // L'id de l'image courante (clické, flouté dans le carousel) 
+    const [currentImgId, setCurrentImgId] = useState(null)
 
     // Import de la structure du slider depuis createSlideStructure
-    useEffect(() => {
-        // Selon le nombres d'images voulu par slides
-        if(imgClicked && conditionSlidesModal3) {
-            setModalSlidesContainer(createSlideStructure(modalImages, 3, imgClicked.getAttribute("src")))
-        } 
-        if(imgClicked && conditionSlidesModal4) {
-            setModalSlidesContainer(createSlideStructure(modalImages, 4, imgClicked.getAttribute("src")))
-        }
-    }, [imgClicked, conditionSlidesModal3, conditionSlidesModal4])
-    
-    
+    useModalSlideStructure(
+        clickedImgMainCarousel,
+        currentImgId,
+        modalDirection,
+        conditionSlidesModal3,
+        isModalCarousel4Img,
+        modalImages,
+        setModalSlidesData
+    );
+
+
     // États spécifiques au modal pour piloter animations et déplacements
     const [modalCarouselPrevClick, setModalCarouselPrevClick] = useState(0)
     const [modalCarouselNextClick, setModalCarouselNextClick] = useState(0)
@@ -59,141 +72,84 @@ function ModalCarousel({imgClicked, setImgClicked, closeModal}) {
     const [isModalSliderTransition, setIsModalSliderTransition] = useState(true)
     const [modalSliderTransform, setModalSliderTransform] = useState(null)
 
-    useEffect(() => {
-        if(modalCarouselPrevClick) {
-            // Application/vérification de direction et de mouvement depuis slider
-            actionOnPrevClick(setModalSlidesContainer, modalDirection, setModalDirection)
-            setIsModalSliderTransition(true)
+    // Effet qui vient gérer le click sur la flèche précèdente du modal carousel
+    useModalCarouselPrevClick(
+        modalCarouselPrevClick,
+        setModalSlidesData,
+        modalDirection,
+        setModalDirection,
+        setIsModalSliderTransition,
+        setModalSliderTransform,
+        modalSlidesData
+    );
 
-            // Paramètrage du sens de défilement du carousel selon la fenêtre de largeur d'écran
-            windowWidth > 980 
-            ? setModalSliderTransform(`translateY(calc(100% / ${modalSlidesContainer.length}))`)
-            : setModalSliderTransform(`translateX(calc(100% / ${modalSlidesContainer.length}))`)
-        } 
-    }, [modalCarouselPrevClick])
-
-    useEffect(() => {
-        if(modalCarouselNextClick) {
-            // Application/vérification de direction et de mouvement depuis slider
-            actionOnNextClick(setModalSlidesContainer, modalDirection, setModalDirection)
-            setIsModalSliderTransition(true)
-
-            // Paramètrage du sens de défilement du carousel selon la fenêtre de largeur d'écran
-            windowWidth > 980 
-            ? setModalSliderTransform(`translateY(calc(-100% / ${modalSlidesContainer.length}))`)
-            : setModalSliderTransform(`translateX(calc(-100% / ${modalSlidesContainer.length}))`)
-        } 
-    }, [modalCarouselNextClick])
-
-    const [modalCarouselCurrentImg, setModalCarouselCurrentImg] = useState(null)
+    // Effet qui vient gérer le click sur la flèche suivante du modal carousel
+    useModalCarouselNextClick(
+        modalCarouselNextClick,
+        setModalSlidesData,
+        modalDirection,
+        setModalDirection,
+        setIsModalSliderTransition,
+        setModalSliderTransform,
+        modalSlidesData
+    );
 
     // A la fin de la transition, on repositionne et on neutralise la transition
-    useEffect(() => {
-        if(modalCarouselTransitionEnd) {
-            actionOnTransitionEnd(setModalSlidesContainer, modalDirection)
+    useModalCarouselTransitionEnd(
+        modalCarouselTransitionEnd,
+        setModalSlidesData,
+        modalDirection,
+        setIsModalSliderTransition,
+        setModalSliderTransform
+    );
 
-            setIsModalSliderTransition(false)
-            setModalSliderTransform("")
-            
-            setModalCarouselCurrentImg(null)
-        }
-    }, [modalCarouselTransitionEnd])
-
-    const [fullImgId, setFullImgId] = useState(0)
+    // Image clické dans le modal carousel
+    const [clickedImgModalCarousel, setClickedImgModalCarousel] = useState(null)
+    // Compteur affiché sur l'image centrée et indice pour identifier l'image courante
     const [count, setCount] = useState(0)
-    const [currentImgSrc, setCurrentImgSrc] = useState(null)
 
-    // Affichage de l'image au centre à l'aide de modalImages et l'attribut src
-    useEffect(() => {
-        if(!imgClicked || !modalImages.length) return;
-
-        const carouselClickedSrc = imgClicked.getAttribute("src");
-        const modalCarouselClickedSrc = modalCarouselCurrentImg?.getAttribute("src")
-
-        const findClickedImg = (images, src) => {
-            images.find((imgSrc, id) => {
-                if(imgSrc === src) {
-                    setCurrentImgSrc(src)
-                    // fullImgId qui va nous permettre la bascule vers l'image précèdente/suivante
-                    setFullImgId(id)
-                    // Le compteur mis en marche
-                    setCount(id + 1)
-                }
-            });
-        }
-
-        !currentImgSrc
-        ? findClickedImg(modalImages, carouselClickedSrc)
-        : findClickedImg(modalImages, modalCarouselClickedSrc)
-
-    }, [imgClicked, modalCarouselCurrentImg])
+    // Affichage de l'image au centre à partir de l'attribut data-key de l'img cliqué
+    useHandleImageClicks(
+        clickedImgMainCarousel,
+        clickedImgModalCarousel,
+        modalImages,
+        setCurrentImgId,
+        setCount
+    );
 
     // Etats des clicks sur les flèches sur l'image au centre
     const [prevArrowClick, setPrevArrowClick] = useState(0)
     const [nextArrowClick, setNextArrowClick] = useState(0)
 
-    useEffect(() => {
-        if(prevArrowClick > 0) {
-            setModalDirection(1)
-            if(fullImgId !== 0) {
-                setFullImgId(fullImgId - 1)
-                setCurrentImgSrc(modalImages[modalImages.indexOf(currentImgSrc) - 1])
-            }
-            else {
-                setFullImgId(modalImages.length - 1)
-                setCurrentImgSrc(modalImages[modalImages.length - 1])
-            }
-        }
-    }, [prevArrowClick])
-
-    useEffect(() => {
-        if(nextArrowClick > 0) {
-            setModalDirection(-1)
-            if(fullImgId < modalImages.length - 1) {
-                setFullImgId(id => id + 1)
-                setCurrentImgSrc(modalImages[modalImages.indexOf(currentImgSrc) + 1])
-            } 
-            else {
-                setFullImgId(0)
-                setCurrentImgSrc(modalImages[0])
-            }
-        }
-    }, [nextArrowClick])
-
-    useEffect(() => {
-        if(currentImgSrc) {
-            if(conditionSlidesModal3) {
-                setModalSlidesContainer(createSlideStructure(modalImages, 3, currentImgSrc, modalDirection))
-            } 
-            if(conditionSlidesModal4) {
-                setModalSlidesContainer(createSlideStructure(modalImages, 4, currentImgSrc, modalDirection))
-            }
-        }
-    }, [currentImgSrc, 
+    // Gestion du click sur la flèche précédente de l'image centrée
+    usePrevArrowClick(
         prevArrowClick,
-        nextArrowClick, 
-        conditionSlidesModal3, 
-        conditionSlidesModal4,
-    ])
+        count,
+        modalImages,
+        setModalDirection,
+        setCount,
+        setCurrentImgId
+    );
 
-    // Changement d'image au centre et du compteur dès altération sur fullImgId
-    useEffect(() => {
-        setCount(fullImgId + 1)
-    }, [fullImgId])
+    // Gestion du click sur la flèche suivante de l'image centrée
+    useNextArrowClick(
+        nextArrowClick,
+        count,
+        modalImages,
+        setModalDirection,
+        setCount,
+        setCurrentImgId
+    );
 
 
-    const handleModalClose = () => {
-        setImgClicked(null);
-        setFullImgId(null)
-        setModalCarouselWidth(null)
-        closeModal()
-    }
+    // Nettoyage et cloture du modal carousel
+    const handleModalClose = useCallback(() => {
+        setClickedImgMainCarousel(null); 
+        closeModal() 
+    }, [setClickedImgMainCarousel, closeModal])
 
-    useEffect(() => {
-        if(windowWidth < 720) {
-            handleModalClose()
-        } 
-    }, [windowWidth])
+    // Execution de handleModalClose
+    useResizeCloseModal(handleModalClose);
 
     return (
         <>
@@ -207,11 +163,10 @@ function ModalCarousel({imgClicked, setImgClicked, closeModal}) {
                 <div 
                     className={"art-modal-carousel" + (modalDirection == 1 ? " d1" : "")}
                 >
-
                     {/*** FLECHES CAROUSEL ***/}
                     <div 
                         className="art-div-modal-carousel_t-arrow prev-arrow"
-                        onClick={(e) => {
+                        onClick={() => {
                             setModalCarouselPrevClick(c => c + 1)
                         }}
                     >
@@ -219,7 +174,7 @@ function ModalCarousel({imgClicked, setImgClicked, closeModal}) {
                     </div>
                     <div 
                         className="art-div-modal-carousel_b-arrow next-arrow"
-                        onClick={(e) => {
+                        onClick={() => {
                             setModalCarouselNextClick(c => c + 1)
                         }}
                     >
@@ -230,46 +185,32 @@ function ModalCarousel({imgClicked, setImgClicked, closeModal}) {
                     <div 
                         className={"art-slider-modal" + (isModalSliderTransition ? " slider-trans" : "")}
                         style={{
-                            height: windowWidth > 980 ? `${modalSlidesContainer.length * 100}%` : "",
-                            width: windowWidth > 720 && windowWidth <= 980 ? `${modalSlidesContainer.length * 100}%` : "",
+                            height: window.innerWidth > 980 ? `${modalSlidesData?.container.length * 100}%` : "",
+                            width: window.innerWidth > 720 && window.innerWidth <= 980 ? `${modalSlidesData?.container.length * 100}%` : "",
                             transform: modalSliderTransform,
                             transition: isModalSliderTransition
                         }}
                         onTransitionEnd={() => {
-                            actionOnTransitionEnd(modalSlidesContainer, setModalSlidesContainer, modalDirection)
                             setModalCarouselTransitionEnd(c => c + 1)
                         }}
                     >
-                        {conditionWithoutSlides && modalImages.map((image, id) => {
+                        {conditionWithoutSlides && modalImages.map((image, id) => 
                             <CarouselImage
                                 key={`modal-carousel-img${id + 1}`}
                                 divClassName={"art-slide-modal"}
-                                src={image} 
+                                attr={{src: image}} 
                                 clickedFunction={(e) => {
-                                    setModalCarouselCurrentImg(e.target)
+                                    setClickedImgModalCarousel(e.target)
                                 }}
                             />
-                        })}
-                        {conditionSlidesModal3 && setModalSlidesContainer &&
-                            <CreateSlide
-                                slidesContainer={modalSlidesContainer}
-                                number={3}
-                                className={"art-slide-modal"}
-                                divImgClassName={"art-modal-carousel-div-img"}
-                                setImgClicked={setModalCarouselCurrentImg}
-                                currentImgSrc={currentImgSrc}               
-                            />
-                        }
-                        {conditionSlidesModal4 &&
-                            <CreateSlide
-                                slidesContainer={modalSlidesContainer}
-                                number={4}
-                                className={"art-slide-modal"}
-                                divImgClassName={"art-modal-carousel-div-img"}
-                                setImgClicked={setModalCarouselCurrentImg}
-                                currentImgSrc={currentImgSrc}               
-                            />
-                        }
+                        )}
+                        <CreateSlide
+                            slidesData={modalSlidesData}
+                            className={"art-slide-modal"}
+                            divImgClassName={"art-modal-carousel-div-img"}
+                            setImgClicked={setClickedImgModalCarousel}
+                            currentImgId={currentImgId}               
+                        />
                     </div>
                 </div>    
             </div>
@@ -278,15 +219,15 @@ function ModalCarousel({imgClicked, setImgClicked, closeModal}) {
             {/*** CONTENANT IMAGE CENTREE ***/}
             <div 
                 className="art-big_center-img" 
-                style={{ width: windowWidth <= 980 ? "" : `calc(100% + ${modalCarouselWidth})`}}
+                style={{ width: modalCenterImgWidth ? `calc(100% + ${modalCenterImgWidth})` : ""}}
             >
                 <div className="art-pre-div_center-img">
                     {/*** IMAGE AU CENTRE ***/}
                     <div className="art-div_center-img">
-                        <FullImg fullImgId={fullImgId} modalImages={modalImages} />
+                        <FullImg count={count} modalImages={modalImages} />
                     </div>
         
-                    {/*** FLECHES SUR IMAGE CENTREE ***/}
+                        {/*** FLECHES SUR IMAGE CENTREE ***/}
                         <img 
                             className="art-center-img_l-arrow" 
                             src={imgPreviousArrowIcon}
@@ -307,7 +248,7 @@ function ModalCarousel({imgClicked, setImgClicked, closeModal}) {
                         /> 
 
                     {/*** COMPTEUR SUR IMAGE CENTREE***/}
-                    <p className="art-center-img-count">{`${count}/${modalImages.length}`}</p>
+                    <p className="art-center-img-count">{`${count + 1}/${modalImages.length}`}</p>
                 </div>
 
                 {/*** OVERLAY ***/}
