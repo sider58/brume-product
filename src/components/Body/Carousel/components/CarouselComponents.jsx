@@ -59,8 +59,6 @@ export const CreateSlide = ({
               "slide-not-full": slide.length < slidesData?.number
             });
 
-            // console.log(currentImgId)
-
             // ???
             const imgStyleWidth = {maxWidth: 
               divImgClassName === "main-carousel_div-image" && window.innerWidth > 980 

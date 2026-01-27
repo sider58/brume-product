@@ -10,13 +10,11 @@ export const useCarouselImagesLoading = (imgLoadedCount, carouselImages) => {
     
     // MAJ de imagesLoaded
     useEffect(() => {
-        console.log(imgLoadedCount, carouselImages.length)
         setImagesLoaded(imgLoadedCount === carouselImages.length)
     }, [imgLoadedCount])
     
     // Timer dès que toutes nos images sont chargés pour ensuite les afficher
     useEffect(() => {
-        console.log(imagesLoaded)
         if(imagesLoaded) {
             const timer = setTimeout(() => {
                 setLoadingImgComplete(true); 
@@ -58,7 +56,6 @@ export const createSlideStructure = (images, number, imgClicked = null, modalDir
         if(!(index % number)) {
             slidesObj.container.push(array.slice(index, index + number));
         }
-        console.log(imgClicked)
         // Identifie la slide contenant l'image cliquée
         if(Object.keys(img)[0] === imgClicked) {
             indexClickedSlide = slidesObj.container.length - 1
@@ -70,21 +67,19 @@ export const createSlideStructure = (images, number, imgClicked = null, modalDir
         if(modalDirection === 1) {
             // Slide vers laquelle on se dirige et celles qui suivent jusqu'au bout du container
             const slideFollowingAndOthers = slidesObj.container.slice(0, indexClickedSlide + 1) 
-            // Slide à partir de laquelle le click a été initié
+            // Slide à partir de laquelle le click sur la flèche a été initié
             const slideToBeReplaced = slidesObj.container.filter(slide => !slideFollowingAndOthers.includes(slide))
 
-            // On place les slides qui précèdaient celle clické au bout de container
+            // On place les slides qui précèdaient celle courante au bout de container
             slidesObj.container = [...slideToBeReplaced, ...slideFollowingAndOthers]
-            console.log("1", slidesObj)
         } 
         // Si !direction ou si carousel se dirige vers l'avant
         if(!modalDirection || modalDirection === -1) {
             const slideFollowingAndOthers = slidesObj.container.slice(indexClickedSlide, slidesObj.container.length) 
             const slideToBeReplaced = slidesObj.container.filter(slide => !slideFollowingAndOthers.includes(slide))
 
-            // On place les slides qui suivent celle clické à l'avant de container
+            // On place les slides qui suivent la courante à l'avant de container
             slidesObj.container = [...slideFollowingAndOthers, ...slideToBeReplaced]
-            console.log("! || -1", slidesObj)
         }
     }
     return slidesObj;

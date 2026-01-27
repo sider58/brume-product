@@ -17,7 +17,6 @@ function Navbar() {
   // Ouvre ou ferme le popup selon l'état et le type d'icône cliquée.
   const handleNavbarIconClick = (type) => {
     if (isPopupOpen && popupType === type) {
-      console.log("test")
       closePopup();
     } else {
       openPopup(type);

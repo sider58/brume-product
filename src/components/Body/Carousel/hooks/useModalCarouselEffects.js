@@ -44,7 +44,6 @@ export const useModalSlideStructure = (
     }, [
         clickedImgMainCarousel, 
         currentImgId, 
-        modalDirection, 
         conditionSlidesModal3, 
         isModalCarousel4Img,
         modalImages
@@ -70,13 +69,9 @@ export const useModalCarouselPrevClick = (
             // Paramétrage du sens de défilement du carousel selon la fenêtre de largeur d'écran
             window.innerWidth > 980 
             ? setModalSliderTransform(`translateY(calc(100% / ${modalSlidesData?.container.length}))`)
-            : setModalSliderTransform(`translateX(calc(100% / ${modalSlidesData?.container.length}))`);
+            : setModalSliderTransform(`translateX(calc(100% / ${modalSlidesData?.container.length}))`)
         } 
-    }, [
-        modalCarouselPrevClick,
-        modalDirection,
-        modalSlidesData
-    ]);
+    }, [modalCarouselPrevClick]);
 };
 
 // Effet qui vient gérer le click sur la flèche suivante du modal carousel
@@ -98,13 +93,9 @@ export const useModalCarouselNextClick = (
             // Paramétrage du sens de défilement du carousel selon la fenêtre de largeur d'écran
             window.innerWidth > 980 
             ? setModalSliderTransform(`translateY(calc(-100% / ${modalSlidesData?.container.length}))`)
-            : setModalSliderTransform(`translateX(calc(-100% / ${modalSlidesData?.container.length}))`);
+            : setModalSliderTransform(`translateX(calc(-100% / ${modalSlidesData?.container.length}))`)
         } 
-    }, [
-        modalCarouselNextClick,
-        modalDirection,
-        modalSlidesData
-    ]);
+    }, [modalCarouselNextClick]);
 };
 
 // Effet qui vient gérer la fin de transition du modal carousel
@@ -122,10 +113,7 @@ export const useModalCarouselTransitionEnd = (
             setIsModalSliderTransition(false);
             setModalSliderTransform("");
         }
-    }, [
-        modalCarouselTransitionEnd,
-        modalDirection,
-    ]);
+    }, [modalCarouselTransitionEnd]);
 };
 
 // Effet venant récupérer les infos des images clickés
@@ -137,7 +125,7 @@ export const useHandleImageClicks = (
     setCount
 ) => {
     useEffect(() => {
-        // Fonction qui va récupérer l'id et l'index de l'image dans son array
+        // Fonction qui va set l'id et l'index de l'image dans les states dédiés
         const handleImgOnClicks = (clickedImg) => {
             // L'état recupere l'identifiant qui nous permettra d'identifier l'image
             setCurrentImgId(clickedImg.getAttribute('data-key'));
