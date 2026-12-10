@@ -75,10 +75,18 @@
 }
 
 .main-carousel_slider {
+  /* Espace entre les images, réutilisé dans le calcul de leur largeur */
+  --gap: 0.75rem;
   display: flex;
   flex-shrink: 0;
   justify-content: center;
+  /* Largeur par défaut (sans slides) ; avec slides, le style inline impose n * 100% */
+  width: 100%;
   margin: 0 auto;
+}
+
+.main-carousel_slider.slider-no-slides {
+  gap: var(--gap);
 }
 
 .main-carousel_slider.slider-trans {
@@ -93,6 +101,7 @@
   justify-content: center;
   display: flex;
   flex: 1 0;
+  gap: var(--gap);
   margin-right: 0.75rem;
 }
 
@@ -100,42 +109,30 @@
   margin-right: 0;
 }
 
+/*
+  Chaque image occupe 1/N de la largeur (N = --per-slide : nombre d'images PRÉVU par slide,
+  pas le nombre réel), et reste carrée grâce à aspect-ratio : la hauteur découle de la largeur,
+  elle est donc identique sur toutes les slides, même incomplètes. Aucun calcul JS nécessaire.
+*/
 .main-carousel_div-image {
   display: flex;
-  margin-right: 0.75rem;
-}
-
-.main-carousel_div-image:last-of-type {
-  margin-right: 0;
-}
-
-.main-carousel_div-image.slide-not-full {
-  flex: initial;
-}
-
-.main-carousel_div-image.slide-full-width img {
-  width: 25vw;
-}
-
-.main-carousel_div-image.slide-3-width img {
-  width: 33,33vw;
-}
-
-.main-carousel_div-image.slide-2-width img {
-  width: 50vw;
+  flex: 0 0 calc((100% - (var(--per-slide, 4) - 1) * var(--gap)) / var(--per-slide, 4));
+  max-width: 52rem;
+  aspect-ratio: 1 / 1;
+  background-color: #fff;
 }
 
 .main-carousel_div-image img {
-  height: 100%;
-  max-height: 52rem;
   width: 100%;
+  height: 100%;
+  object-fit: contain;
   cursor: pointer;
 }
 
 /* RESPONSIVE >1670px */
 @media screen and (min-width: 1670px) {
-  .main-carousel_div-image {
-    margin-right: 1.25rem;
+  .main-carousel_slider {
+    --gap: 1.25rem;
   }
 }
 
@@ -192,13 +189,9 @@
     flex: initial;
   }
 
-  .main-carousel_div-image:last-of-type {
-    margin-right: 0;
-  }
-
   .main-carousel_div-image img {
     cursor: initial;
-    max-height: unset;
+    height: auto;
     width: 100%;
   }
 
@@ -206,6 +199,9 @@
     display: flex;
     justify-content: center;
     margin: 0;
+    max-width: none;
+    aspect-ratio: auto;
+    background-color: transparent;
   }
 }
 

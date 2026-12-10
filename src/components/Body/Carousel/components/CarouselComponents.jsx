@@ -1,7 +1,6 @@
 import { forwardRef } from 'react';
 import { handleImageShape } from "../../../../shared/tools";
 import clsx from "clsx";
-import useImages from '@components/Body/useImages';
 
 // const CarouselImg = ({images, attr}) => {
 //   imag.map((img, index) => (
@@ -19,7 +18,7 @@ export const CarouselImage = forwardRef(
           // Prend en compte le chargement de l'image
           loadImages();
           // Applique une modification des dimensions de l'image (hors modal)
-          divClassName == "main-carousel_div-image" ? handleImageShape(e) : "";
+          divClassName.includes("main-carousel_div-image") ? handleImageShape(e) : "";
         }}
         onClick={clickFunctions}
         alt="img-carousel"
@@ -27,6 +26,8 @@ export const CarouselImage = forwardRef(
     </div>
   )
 ); 
+
+CarouselImage.displayName = 'CarouselImage';
 
 // Composant qui crée les slides du carousel, chaque slide contenant plusieurs images
 export const CreateSlide = ({
@@ -45,6 +46,8 @@ export const CreateSlide = ({
         <div 
           key={"carousel-slide-" + slideIndex}
           className={className + ` ${className}-n` + (slideIndex + 1)}
+          // Nombre d'images par slide : sert au calcul CSS de la largeur (et donc de la hauteur) de chaque image
+          style={{ "--per-slide": slidesData.number }}
         >
           
           {/* On vient manipuler les images issue d'un slide */}
@@ -59,12 +62,6 @@ export const CreateSlide = ({
               "slide-not-full": slide.length < slidesData?.number
             });
 
-            // ???
-            const imgStyleWidth = {maxWidth: 
-              divImgClassName === "main-carousel_div-image" && window.innerWidth > 980 
-              ? `${100 / slide.length}vw` : ""
-            };
-
             {/* On vient return chaque image à l'intérieur de sa slide propre */}
             return (
               <CarouselImage
@@ -75,7 +72,7 @@ export const CreateSlide = ({
                     : undefined
                 }
                 divClassName={divCarouselImgStyles}
-                attr={{src: Object.values(img)[0], style: imgStyleWidth, 'data-key': Object.keys(img)[0]}}
+                attr={{src: Object.values(img)[0], 'data-key': Object.keys(img)[0]}}
                 clickFunctions={(e) => {
                   setImgClicked(e.target);
                 }}

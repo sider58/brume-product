@@ -1,5 +1,5 @@
 import "../styles/Navbar.css";
-import "../styles/popupUserArticles.css";
+import "../styles/PopupUserArticles.css";
 import heartIcon from "../../src/assets/icones/809459_heart_love_miscellaneous_romantic_icon.svg";
 import cardIcon from "../../src/assets/icones/shopping-bag.png";
 import PopupUserArticles from "./PopupUserArticles/PopupUserArticles";

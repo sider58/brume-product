@@ -30,36 +30,6 @@ function MainCarousel() {
     const { conditionWithoutSlides, isTablet, isComputer } 
     = useHandleImagesOnResize(carouselImgRoot, carouselElements, imagesLoaded);
 
-    // const [carouselHeight, setCarouselHeight] = useState("");
-
-    // Met à jour la hauteur du carousel en fonction de la largeur de sa 1ère image
-    // useEffect(() => {
-
-        // Trouver des alternatives à ça
-        // 1. A travers le grid layout
-        // 1.1 Ajouter une image vide lorsque le grid n'est pas rempli pour fit ?
-        // 2. En imposant une height (pourcentage de la hauteur de la page ?) au slider selon le nombres d'images
-
-
-
-        // const handleCarouselHeight = () => {
-        //     if(imagesLoaded) {
-        //         console.log(getComputedStyle(carouselElements.current['main-carousel_div-image1']).width)
-        //         setTimeout(() => {
-        //             carouselElements.current['main-carousel_slider'].style.height = 
-        //             getComputedStyle(carouselElements.current['main-carousel_div-image1']).width
-        //         })
-        //     }
-        //     // setCarouselHeight(getComputedStyle(carouselElements?.current['main-carousel_div-image1']).width)
-        // } 
-        // handleCarouselHeight()
-        // window.addEventListener('resize', handleCarouselHeight)
-
-        // return () => {
-        //     window.removeEventListener('resize', handleCarouselHeight)
-        // }
-    // }, [imagesLoaded])
-
     // Contrôle l'affichage des flèches lors du survol
     const [showArrows, setShowArrows] = useState(false);
 
@@ -117,9 +87,11 @@ function MainCarousel() {
 
     // CLSX des classes CSS essentielle au slider (transition et redimensionnement)
     // "slider-trans": applique la transition au slider
+    // "slider-no-slides": images posées directement dans le slider (espacement via gap)
     // "slider-1img" et "slider-2img": appliquent des changements selon le nombres d'images
     const sliderStyles = clsx("main-carousel_slider", {
         "slider-trans": isTransition,
+        "slider-no-slides": conditionWithoutSlides,
         "slider-2img": carouselImgRoot.length === 2,
         "slider-1img": carouselImgRoot.length === 1
     });
@@ -181,7 +153,8 @@ function MainCarousel() {
                         className={sliderStyles} 
                         style={
                             {   
-                                // height: window.innerWidth > 720 ? carouselHeight : "",
+                                // Sans slides, toutes les images partagent la largeur du slider (hauteur = largeur, cf. MainCarousel.css)
+                                "--per-slide": carouselImgRoot.length,
                                 width: window.innerWidth > 720 && slidesData?.container.length > 0 ? `${slidesData?.container.length * 100}%` : "",
                                 transform: transformValue,
                             }

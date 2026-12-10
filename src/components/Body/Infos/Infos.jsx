@@ -1,5 +1,5 @@
 import "../../../styles/Infos.css";
-import "../../../styles/popupUserArticles.css";
+import "../../../styles/PopupUserArticles.css";
 import { hideScrollbar, allSizes, ModalCarouselDisplay } from "../../../shared/tools";
 import { useState, useEffect, useRef } from "react";
 import useAddArticleStore from "../../../store/useAddArticleStore";
