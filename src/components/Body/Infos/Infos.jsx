@@ -1,8 +1,9 @@
 import "../../../styles/Infos.css";
 import "../../../styles/PopupUserArticles.css";
-import { hideScrollbar, allSizes, ModalCarouselDisplay } from "../../../shared/tools";
+import { allSizes, ModalCarouselDisplay } from "../../../shared/tools";
 import { useState, useEffect, useRef } from "react";
 import useAddArticleStore from "../../../store/useAddArticleStore";
+import { useShallow } from "zustand/react/shallow";
 import { 
   MainImage,
   ArticleDescription,
@@ -75,15 +76,14 @@ function Infos() {
   // Objets zustand contenant chaque articles pour chaque onglet respectifs
   // Utilisés en paramètre dans l'execution de handleAddArticleBtn
   // Au click sur un des boutons d'ajout
-  const { wishlistArticles, cardArticles } = useAddArticleStore();
+  const { wishlistArticles, cardArticles } = useAddArticleStore(
+    useShallow((s) => ({ wishlistArticles: s.wishlistArticles, cardArticles: s.cardArticles }))
+  );
 
   /*** GESTION MODAL ***/
   
   // Futur identifiant de l'état du carousel
   const [displayModal, setDisplayModal] = useState(false)
-  
-  // Hook permettant de cacher la scrollbar dès l'affichage du modal
-  hideScrollbar(displayModal);
   
   // Cet état va être necessaire pour gérer le click sur l'image principale,
   // son identification et son affichage dans le modal 

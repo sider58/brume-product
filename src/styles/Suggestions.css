@@ -1,5 +1,5 @@
 .part3 {
-  margin-top: 12.5rem;
+  margin-top: 9rem;
 }
 
 .part3 h2::before {
@@ -8,19 +8,20 @@
 
 .part3 h2 {
   font-family: "MS Gothic";
-  font-size: 2.45rem;
+  font-size: clamp(2.45rem, 2.2vw, 4.5rem);
   text-align: center;
   color: #707070;
-  margin-bottom: 8.5rem;
+  margin-bottom: clamp(5rem, 5.5vw, 18rem);
 }
 
-.art-suggestion-carousel:not(.art-suggestion-carousel > div) {
-  position: relative;
-  display: flex;
+.art-suggestion-carousel {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
   width: 100%;
   max-width: 196rem;
   justify-content: center;
   margin: 0 auto;
+  gap: 2rem;
 }
 
 .art-suggestion-carousel article {
@@ -30,18 +31,11 @@
   justify-content: center;
   width: 100%;
   background-color: #ffffff;
-  margin-right: 2rem;
 }
 
-.art-suggestion-carousel article:last-of-type {
-  margin-right: 0;
-}
-
-.art-suggestion-carousel article img {
-  height: 100%;
-  max-height: 50rem;
+.art-suggestion-carousel img {
   width: 100%;
-  max-width: 50rem;
+  max-height: 22vw;
   cursor: pointer;
 }
 
@@ -76,28 +70,21 @@
   }
 }
 
-/* RESPONSIVE >1280px */
-@media screen and (min-width: 1280px) {
-  .part3 h2 {
-    font-size: min(2.2vw, 4.5rem);
-  }
-}
-
 /* RESPONSIVE >980px */
 @media screen and (max-width: 980px) {
   .part3 {
     order: 3;
-    margin-top: 7.5rem;
+    margin-top: 6.5rem;
   }
 
-  .art-suggestion-carousel:not(.art-suggestion-carousel > div) {
+  .art-suggestion-carousel {
     grid-template-columns: repeat(3, minmax(12rem, 30rem));
-    grid-column-gap: 1.75rem;
     max-width: 96rem;
+    gap: 1.75rem;
   }
 
   .art-suggestion-carousel img {
-    max-height: 30rem;
+    max-height: 35vw;
   }
 
   .art-suggestion-carousel article:nth-child(4) {
@@ -116,9 +103,9 @@
     margin-bottom: 5.5rem;
   }
 
-  .art-suggestion-carousel:not(.art-suggestion-carousel > div) {
+  .art-suggestion-carousel {
     grid-template-columns: repeat(2, minmax(12rem, 35rem));
-    grid-gap: 1.5rem;
+    gap: 1.5rem;
   }
 
   .art-suggestion-carousel img {
@@ -140,7 +127,7 @@
     margin-top: 5.5rem;
   }
 
-  .art-suggestion-carousel:not(.art-suggestion-carousel > div) {
-    grid-gap: 1rem;
+  .art-suggestion-carousel {
+    gap: 1rem;
   }
 }

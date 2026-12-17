@@ -1,6 +1,5 @@
 import "../../../styles/FooterConditions.css";
-import crossModal from "@assets/icones/icons8-effacer-grey.svg";
-import { ModalOverlay } from "../Footer";
+import { FooterDialog } from "./FooterDialog";
 
 // Modèle de template pour les modal livraisons/retours et termes et conditions
 export const FooterTextTemplate = ({ children, type }) => (
@@ -14,15 +13,10 @@ export const FooterTextTemplate = ({ children, type }) => (
 // Composant DeliveryAndReturns : affiche les informations sur les livraisons et retours
 export const DeliveryAndReturns = ({ closeModal }) => {
   return (
-    <>
-      {/* Bouton de fermeture */}
-      <img
-        className="cross-modal"
-        src={crossModal}
-        onClick={closeModal}
-        alt="close-modal"
-      />
-
+    <FooterDialog 
+      label="Livraisons et Retours" 
+      closeModal={closeModal}
+    >
       {/***** TEMPLATE *****/}
       <FooterTextTemplate type="delivery">
         <h1>Livraisons et Retours</h1>
@@ -84,9 +78,6 @@ export const DeliveryAndReturns = ({ closeModal }) => {
             </span>
         </p>
       </FooterTextTemplate>
-
-      {/* Overlay semi-transparent pour la fermeture */}
-      <ModalOverlay closeModal={closeModal}/>
-    </>
+    </FooterDialog>
   );
 }

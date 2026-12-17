@@ -1,4 +1,5 @@
 import useTogglePopupStore from "../../store/useTogglePopupStore";
+import { useShallow } from "zustand/react/shallow";
 import {
   PopupCloseButton,
   PopupTab,
@@ -7,7 +8,7 @@ import {
 } from "./components/PopupComponents.jsx";
 import clsx from "clsx";
 import { usePopupTransition, handleClickOutsidePopup } from "./handler/handler";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { useClickOutside } from "../../shared/tools";
 
 // Composant PopupUserArticles : gère l'affichage du popup de wishlist/panier
@@ -15,7 +16,9 @@ import { useClickOutside } from "../../shared/tools";
 function PopupUserArticles() {
   // isPopupOpen: Etat booléan indiquant ouverture/fermeture du popup
   // closePopup: Methode permettant la fermeture du popup
-  const { isPopupOpen, closePopup } = useTogglePopupStore();
+  const { isPopupOpen, closePopup } = useTogglePopupStore(
+    useShallow((s) => ({ isPopupOpen: s.isPopupOpen, closePopup: s.closePopup }))
+  );
   
   // Hook qui va nous permettre d'identifier et de cloturer le popup,
   // lorsqu'il y'a un click en dehors de celui-ci et de ses triggers
@@ -51,7 +54,7 @@ function PopupUserArticles() {
         onTransitionEnd={() => setPopupTransitionOut(true)}
       >
         {/* Bouton de fermeture du popup */}
-        <PopupCloseButton closePopup={closePopup} />
+        <PopupCloseButton/>
 
         {/* Onglets wishlist/panier */}
         <div className="popup-tab">

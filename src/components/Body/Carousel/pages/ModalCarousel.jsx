@@ -22,10 +22,16 @@ import {
 // Composant ModalCarousel : affiche une image en grand dans une modale
 // Props : clickedImgMainCarousel (élément image cliqué), setClickedImgMainCarousel (setter), closeModal (fermeture)
 function ModalCarousel({clickedImgMainCarousel, setClickedImgMainCarousel, closeModal}) {
+    // Cache la scrollbar
+    if (!document.body.classList.contains("oY")) {
+        document.body.classList.add("oY");
+    }
 
     // Récupération des images de l'article
     const {mainImageRoot, carouselImgRoot} = useImages();
-    const modalImages = useMemo(() => [{"art-main-image": mainImageRoot}, ...carouselImgRoot], [mainImageRoot, carouselImgRoot])
+    const modalImages = useMemo(() => [
+        {"art-main-image": mainImageRoot}, ...carouselImgRoot],
+    [mainImageRoot, carouselImgRoot])
     
     // Conditions applicable au resizing (et mounting)
     const {
@@ -146,6 +152,8 @@ function ModalCarousel({clickedImgMainCarousel, setClickedImgMainCarousel, close
     const handleModalClose = useCallback(() => {
         setClickedImgMainCarousel(null); 
         closeModal() 
+        document.body.classList.contains("oY") &&
+            document.body.classList.remove("oY");
     }, [setClickedImgMainCarousel, closeModal])
 
     // Execution de handleModalClose

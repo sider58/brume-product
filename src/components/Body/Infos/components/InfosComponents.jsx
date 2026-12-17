@@ -1,5 +1,5 @@
 import useImages from "../../useImages";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import caret from "@assets/icones/details-pyratri.svg";
 import dropdownIcon from "@assets/icones/angle-arrow-down.png";
 import { colorRef, useClickOutside } from "../../../../shared/tools";

@@ -4,14 +4,22 @@ import heartIcon from "../../src/assets/icones/809459_heart_love_miscellaneous_r
 import cardIcon from "../../src/assets/icones/shopping-bag.png";
 import PopupUserArticles from "./PopupUserArticles/PopupUserArticles";
 import useTogglePopupStore from "../store/useTogglePopupStore";
-import useAddArticleStore from "../store/useAddArticleStore";
+import useAddArticleStore, { selectCardLength } from "../store/useAddArticleStore";
+import { useShallow } from "zustand/react/shallow";
 
 
 // Composant Navbar
 // Affiche le logo, les icônes wishlist/panier et gère l'ouverture du popup utilisateur.
 function Navbar() {
   // Récupère l'état et les actions du popup utilisateur via le store Zustand.
-  const { isPopupOpen, popupType, openPopup, closePopup } = useTogglePopupStore();
+  const { isPopupOpen, popupType, openPopup, closePopup } = useTogglePopupStore(
+    useShallow((s) => ({
+      isPopupOpen: s.isPopupOpen,
+      popupType: s.popupType,
+      openPopup: s.openPopup,
+      closePopup: s.closePopup,
+    }))
+  );
 
   // Gère le click sur une icône de la navbar (wishlist ou panier).
   // Ouvre ou ferme le popup selon l'état et le type d'icône cliquée.
@@ -75,7 +83,8 @@ function Navbar() {
   // Gère le clic pour ouvrir/fermer le popup utilisateur.
   const NavbarIcons = ({ type, img }) => {
     // Récupère les articles de la wishlist et la longueur du panier via le store.
-    const { wishlistArticles, getCardLength } = useAddArticleStore();
+    const wishlistLength = useAddArticleStore((s) => s.wishlistArticles.length);
+    const cardLength = useAddArticleStore(selectCardLength);
 
     return (
       <div
@@ -89,15 +98,15 @@ function Navbar() {
         />
         {type === "wishlist" ? (
           <div
-            className={`wishlist-sum trigger-popup ${wishlistArticles.length > 0 ? "added-to-wishlist" : ""}`}
+            className={`wishlist-sum trigger-popup ${wishlistLength > 0 ? "added-to-wishlist" : ""}`}
           >
-            {wishlistArticles.length}
+            {wishlistLength}
           </div>
         ) : (
           <div
-            className={`card-sum trigger-popup ${getCardLength() > 0 ? "added-to-card" : ""}`}
+            className={`card-sum trigger-popup ${cardLength > 0 ? "added-to-card" : ""}`}
           >
-            {getCardLength()}
+            {cardLength}
           </div>
         )}
       </div>

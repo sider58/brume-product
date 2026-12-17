@@ -12,7 +12,7 @@ import {
 import { CarouselImage, CreateSlide } from "../components/CarouselComponents"
 import useHandleImagesOnResize from "../functions/useHandleImagesOnResize"
 import clsx from "clsx";
-import { ModalCarouselDisplay, hideScrollbar } from "../../../../shared/tools"
+import { ModalCarouselDisplay } from "../../../../shared/tools"
 
 // Composant principal du carousel d'images
 function MainCarousel() {
@@ -99,17 +99,14 @@ function MainCarousel() {
     // Futur identifiant de l'état du modal (image centrée + carousel sur le côté)
     const [displayModal, setDisplayModal] = useState(false)
     
-    // Hook permettant de cacher la scrollbar dès l'affichage du modal
-    hideScrollbar(displayModal);
-
     // États pour le modal de visualisation d'image en grand
     const [imgClicked, setImgClicked] = useState(null);
 
-    // Si image clické, modal montré
+    // Si image clické, modal montré (sauf <= 720px : pas de modal, donc pas de scroll bloqué)
     useEffect(() => {
-        if(imgClicked) setDisplayModal(true)
+        if(!imgClicked) return;
+        setDisplayModal(true);
     }, [imgClicked])
-
 
     // Rendu du carousel : structure du slider, affichage des flèches, mapping images, slides découpées, etc.
     return (
@@ -180,18 +177,20 @@ function MainCarousel() {
                                 }}
                             />
                         ))}
-                        <CreateSlide 
-                            slidesData={slidesData}
-                            className={"main-carousel_slide"}
-                            divImgClassName={"main-carousel_div-image"} 
-                            reference={carouselElements.current} 
-                            setImgClicked={setImgClicked}
-                            loadImages={() => {
-                                if(imgLoadedCount < carouselImgRoot.length) {
-                                    setImgLoadedCount(count => count + 1)
-                                } 
-                            }}
-                        />
+                        {window.innerWidth > 720 && (
+                            <CreateSlide 
+                                slidesData={slidesData}
+                                className={"main-carousel_slide"}
+                                divImgClassName={"main-carousel_div-image"} 
+                                reference={carouselElements.current} 
+                                setImgClicked={setImgClicked}
+                                loadImages={() => {
+                                    if(imgLoadedCount < carouselImgRoot.length) {
+                                        setImgLoadedCount(count => count + 1)
+                                    } 
+                                }}
+                            />
+                        )}
                     </div>
                 </div>
             </div>

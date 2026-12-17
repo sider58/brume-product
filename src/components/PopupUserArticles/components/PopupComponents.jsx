@@ -3,15 +3,16 @@ import cardIcon from "@assets/icones/basket-outlined-shopping-svgrepo-com.svg";
 import imgHeartFull from "@assets/icones/heart-svgrepo-com.svg";
 import imgHeartEmpty from "@assets/icones/heart-svgrepo-com-outlined.svg";
 import { useState } from "react";
-import useAddArticleStore from "../../../store/useAddArticleStore";
+import useAddArticleStore, { selectCardLength, selectCardTotal } from "../../../store/useAddArticleStore";
 import useTogglePopupStore from "../../../store/useTogglePopupStore";
+import { useShallow } from "zustand/react/shallow";
 import { useAddArtToCard } from "../handler/handler";
 import { SelectArticle } from "@components/Body/Infos/components/InfosComponents";
 
 
 // Bouton de cloture du popup utilisateur
 export const PopupCloseButton = () => {
-  const { closePopup } = useTogglePopupStore()
+  const closePopup = useTogglePopupStore((s) => s.closePopup)
   return (
     <p onClick={closePopup} className="cross-popup">
       X
@@ -21,7 +22,9 @@ export const PopupCloseButton = () => {
 
 // Onglet du popup (wishlist ou panier), permet de switcher entre les deux.
 export const PopupTab = ({ type, title }) => {
-  const { popupType, openPopup } = useTogglePopupStore()
+  const { popupType, openPopup } = useTogglePopupStore(
+    useShallow((s) => ({ popupType: s.popupType, openPopup: s.openPopup }))
+  )
   return (
     <div
       className={`${type}-tab` + (popupType === type ? " popup-active" : "")}
@@ -77,7 +80,13 @@ export const PopupWishlistOptions = ({ article }) => {
 
 // Affiche un article dans le popup (image, infos, actions) 
 export const PopupArticle = ({ type, article }) => {
-  const { wishlistArticles, removeWishlistArticle, removeCardArticle } = useAddArticleStore()
+  const { wishlistArticles, removeWishlistArticle, removeCardArticle } = useAddArticleStore(
+    useShallow((s) => ({
+      wishlistArticles: s.wishlistArticles,
+      removeWishlistArticle: s.removeWishlistArticle,
+      removeCardArticle: s.removeCardArticle,
+    }))
+  )
   return (
     <div className={`popup-art popup-art-${article.id}`}>
       {/* Coté gauche: Infos sur l'article */}
@@ -150,8 +159,8 @@ export const PopupArticle = ({ type, article }) => {
 // Affiche le contenu de l'onglet Wishlist (liste d'articles ou message vide).
 export const PopupWishlistBody = () => {
   // Récupération des dépendances issue de store Zustand
-  const { popupType } = useTogglePopupStore()
-  const { wishlistArticles } = useAddArticleStore()
+  const popupType = useTogglePopupStore((s) => s.popupType)
+  const wishlistArticles = useAddArticleStore((s) => s.wishlistArticles)
   const hasContent = wishlistArticles.length > 0;
 
   return (
@@ -183,8 +192,10 @@ export const PopupWishlistBody = () => {
 // Affiche le contenu de l'onglet Card (liste d'articles ou message vide).
 export const PopupCardBody = () => {
   // Récupération des dépendances issue de store Zustand
-  const { popupType } = useTogglePopupStore()
-  const { cardArticles, getCardLength, getCardTotal } = useAddArticleStore();
+  const popupType = useTogglePopupStore((s) => s.popupType)
+  const cardArticles = useAddArticleStore((s) => s.cardArticles);
+  const cardLength = useAddArticleStore(selectCardLength);
+  const cardTotal = useAddArticleStore(selectCardTotal);
   const hasContent = cardArticles.length > 0;
   
   return (
@@ -194,7 +205,7 @@ export const PopupCardBody = () => {
           (
             <>
               <p className={`popup-card-count`}>
-                {`${getCardLength()} ARTICLE${cardArticles.length > 1 ? "S" : ""}`}
+                {`${cardLength} ARTICLE${cardArticles.length > 1 ? "S" : ""}`}
               </p>
               {cardArticles.map(art => (
                 <PopupArticle
@@ -203,7 +214,7 @@ export const PopupCardBody = () => {
                   article={art}
                 />
               ))}
-              <div className="popup-card-total">Sous total: {getCardTotal()}</div>
+              <div className="popup-card-total">Sous total: {cardTotal}</div>
             </>
           )
           :

@@ -5,13 +5,6 @@ import { TermsAndConditions } from "./components/TermsAndConditions";
 import { DeliveryAndReturns } from "./components/DeliveryAndReturns";
 import { Newsletter } from "./components/Newsletter";
 import { Contact } from "./components/Contact";
-import { createPortal } from "react-dom";
-import { hideScrollbar } from "../../shared/tools";
-
-{/* Overlay semi-transparent pour la fermeture */}
-export const ModalOverlay = ({ closeModal }) => (
-  <div className="art-overlay" onClick={closeModal}></div>
-)
 
 // Composant Footer : pied de page avec liens vers modales informationnelles
 // Gère les modales pour Contact, Livraisons, Newsletter et Termes et Conditions
@@ -32,8 +25,6 @@ function Footer() {
     // Le modal s'affichera
     setShowFooterModal(true)
   }
-
-  hideScrollbar(showFooterModal)
 
   return (
     <>
@@ -77,19 +68,27 @@ function Footer() {
        </div>
       </footer>
 
-      {/* AFFICHAGE DU MODAL VIA CREATEPORTAL SELON CONDITIONS */}
+      {/* AFFICHAGE DU MODAL (DIALOG) SELON CONDITIONS */}
 
-      {footerModal === "TC" && showFooterModal 
-        && createPortal(<TermsAndConditions closeModal={() => setShowFooterModal(false)}/>, document.querySelector('.container-modal'))
+      {(footerModal === "TC" && showFooterModal) && 
+        <TermsAndConditions
+          closeModal={() => setShowFooterModal(false)}
+        />
       }
-      {footerModal === "LR" && showFooterModal 
-        && createPortal(<DeliveryAndReturns closeModal={() => setShowFooterModal(false)}/>, document.querySelector('.container-modal'))
+      {(footerModal === "LR" && showFooterModal) && 
+        <DeliveryAndReturns
+          closeModal={() => setShowFooterModal(false)}
+        />
       }
-      {footerModal === "Newsletter" && showFooterModal 
-        && createPortal(<Newsletter closeModal={() => setShowFooterModal(false)}/>, document.querySelector('.container-modal'))
+      {(footerModal === "Newsletter" && showFooterModal) && 
+        <Newsletter
+          closeModal={() => setShowFooterModal(false)}
+        />
       }
-      {footerModal === "Contact" && showFooterModal 
-        && createPortal(<Contact closeModal={() => setShowFooterModal(false)}/>, document.querySelector('.container-modal'))
+      {(footerModal === "Contact" && showFooterModal) && 
+        <Contact
+          closeModal={() => setShowFooterModal(false)}
+        />
       }
     </>
   );

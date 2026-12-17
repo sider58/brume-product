@@ -75,12 +75,10 @@
 }
 
 .main-carousel_slider {
-  /* Espace entre les images, réutilisé dans le calcul de leur largeur */
   --gap: 0.75rem;
   display: flex;
   flex-shrink: 0;
   justify-content: center;
-  /* Largeur par défaut (sans slides) ; avec slides, le style inline impose n * 100% */
   width: 100%;
   margin: 0 auto;
 }
@@ -102,11 +100,6 @@
   display: flex;
   flex: 1 0;
   gap: var(--gap);
-  margin-right: 0.75rem;
-}
-
-.main-carousel_slide:last-of-type {
-  margin-right: 0;
 }
 
 /*
@@ -116,7 +109,7 @@
 */
 .main-carousel_div-image {
   display: flex;
-  flex: 0 0 calc((100% - (var(--per-slide, 4) - 1) * var(--gap)) / var(--per-slide, 4));
+  flex-basis: calc((100% - (var(--per-slide, 4) - 1) * var(--gap)) / var(--per-slide, 4));
   max-width: 52rem;
   aspect-ratio: 1 / 1;
   background-color: #fff;

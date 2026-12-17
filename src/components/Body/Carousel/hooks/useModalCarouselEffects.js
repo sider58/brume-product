@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { createSlideStructure, handlePrevClick, handleNextClick, handleTransitionEnd } from '../functions/handler';
+import {  } from '../../../../shared/tools';
 
 // Effet pour ré-axer l'image au centre (avec counter et fléches directionnelles)
 // On récupère la width du contenant carousel pour l'additionner à celle de "FullImg"
@@ -145,7 +146,6 @@ export const useHandleImageClicks = (
 // Effet qui vient gérer le click sur la flèche précèdente de l'image centré
 export const usePrevArrowClick = (
     prevArrowClick,
-    count,
     modalImages,
     setModalDirection,
     setCount,
@@ -169,7 +169,6 @@ export const usePrevArrowClick = (
 // Effet qui vient gérer le click sur la flèche suivante de l'image centré
 export const useNextArrowClick = (
     nextArrowClick,
-    count,
     modalImages,
     setModalDirection,
     setCount,
@@ -192,9 +191,9 @@ export const useNextArrowClick = (
 // Effet venant nettoyer puis cloturer la modal
 export const useResizeCloseModal = (handleModalClose) => {
     useEffect(() => {
-        // Execution de handleModalClose sur les écrans de moins de 720px
+        // Execution de handleModalClose sur les écrans de 720px ou moins
         const onResize = () => {
-            if(window.innerWidth < 720) handleModalClose();
+            window.innerWidth <= 720 && handleModalClose();
         };
         window.addEventListener('resize', onResize);
         return () => window.removeEventListener('resize', onResize);

@@ -24,6 +24,7 @@
   background-color: #e4e4e4;
   padding: 0 1rem;
   border: 0.15rem solid #707070;
+  outline: none; /* le dialog donne le focus à ce bloc à son ouverture */
 }
 
 .fp_termsaconditions h1,

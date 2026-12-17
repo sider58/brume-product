@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 // Store Zustand gérant l'ajout d'articles à la wishlist et au panier
-const useAddArticleStore = create((set, get) => ({
+const useAddArticleStore = create((set) => ({
 
   /*** ETAT WISHLIST ET SES SETTERS ***/
 
@@ -56,23 +56,17 @@ const useAddArticleStore = create((set, get) => ({
   removeCardArticle: (artId) =>
     set((state) => ({ cardArticles: state.cardArticles.filter((art) => art.id !== artId) })),
 
-  // Retourne la somme des quantités présentes dans le panier
-  // Si le panier est vide, retourne 0
-  getCardLength: () => {
-    const { cardArticles } = get();
-    return cardArticles.length > 0
-      ? cardArticles.map((art) => art.quantity).reduce((acc, current) => acc + current, 0)
-      : 0;
-  },
-
-  // Retourne le total prix du panier (prix * quantité)
-  // Si le panier est vide, retourne 0
-  getCardTotal: () => {
-    const { cardArticles } = get();
-    return cardArticles.length > 0
-      ? cardArticles.map((art) => art.price * art.quantity).reduce((acc, current) => acc + current, 0)
-      : 0;
-  },
 }));
+
+/*** SELECTEURS DERIVES ***/
+// Le composant ne se re-rend que si la valeur calculée change (comparaison de primitives)
+
+// Somme des quantités présentes dans le panier parmis tous les articles (0 si vide)
+export const selectCardLength = (state) =>
+  state.cardArticles.reduce((acc, art) => acc + art.quantity, 0);
+
+// Total prix du panier (prix * quantité, 0 si vide)
+export const selectCardTotal = (state) =>
+  state.cardArticles.reduce((acc, art) => acc + art.price * art.quantity, 0);
 
 export default useAddArticleStore;

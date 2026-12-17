@@ -1,5 +1,4 @@
 import { forwardRef } from 'react';
-import { handleImageShape } from "../../../../shared/tools";
 import clsx from "clsx";
 
 // const CarouselImg = ({images, attr}) => {
@@ -14,12 +13,8 @@ export const CarouselImage = forwardRef(
     <div ref={ref} className={divClassName}>
       <img
         {...attr}
-        onLoad={(e) => {
-          // Prend en compte le chargement de l'image
-          loadImages();
-          // Applique une modification des dimensions de l'image (hors modal)
-          divClassName.includes("main-carousel_div-image") ? handleImageShape(e) : "";
-        }}
+        // Prend en compte le chargement de l'image
+        onLoad={() => loadImages()}
         onClick={clickFunctions}
         alt="img-carousel"
       />

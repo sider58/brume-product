@@ -1,5 +1,4 @@
 import "../../styles/Suggestions.css"
-import { handleImageShape } from "../../shared/tools";
 import useImagesRoot from "./useImages";
 
 // Composant Suggestions : affiche un carrousel d'articles suggérés avec prix
@@ -13,7 +12,6 @@ function Suggestions() {
          <article>
             <img
                 src={img}
-                onLoad={e => handleImageShape(e)}
                 alt={`suggestion-${id}`}
             />
             <div className="art-price">

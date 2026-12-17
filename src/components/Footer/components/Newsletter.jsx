@@ -1,6 +1,5 @@
 import "../../../styles/FooterNewsletter.css";
-import crossModal from "@assets/icones/icons8-effacer-grey.svg";
-import { ModalOverlay } from "../Footer";
+import { FooterDialog } from "./FooterDialog";
 
 // En-tête avec proposition et avantage de la newsletter
 export const NewsletterHeading = () => (
@@ -54,15 +53,10 @@ export const NewsletterForm = () => (
 
 // Composant Newsletter : formulaire d'inscription à la newsletter
 export const Newsletter = ({ closeModal }) => (
-  <>
-    {/* Bouton de fermeture */}
-    <img
-      className="cross-modal"
-      src={crossModal}
-      onClick={closeModal}
-      alt="close-modal"
-    />
-
+  <FooterDialog 
+    label="Newsletter" 
+    closeModal={closeModal}
+  >
     {/***** TEMPLATE *****/}
     <div className="footer-block footer-newsletter">
       <div className="footer-block-cn">
@@ -70,8 +64,5 @@ export const Newsletter = ({ closeModal }) => (
         <NewsletterForm/>
       </div>
     </div>
-
-    {/* Overlay semi-transparent pour la fermeture */}
-    <ModalOverlay closeModal={closeModal}/>
-  </>
+  </FooterDialog>
 );

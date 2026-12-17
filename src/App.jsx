@@ -6,9 +6,10 @@ function App() {
 
   return (
     <>
-        <Navbar/>
-        <Body/>
-        <Footer/>
+      <div className="container-modal"></div>
+      <Navbar/>
+      <Body/>
+      <Footer/>
     </>
   )
 }

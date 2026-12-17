@@ -1,6 +1,9 @@
 import useTogglePopupStore from "../../../../store/useTogglePopupStore";
 import useAddArticleStore from "../../../../store/useAddArticleStore";
+import { useShallow } from "zustand/react/shallow";
 
+// État par défaut d'une size (aucune sélectionnée)
+const resetSize = { className: null, isActive: false, isWarning: false };
 
 // Fonction gérant le clic sur une taille.
 // Active/désactive la taille sélectionnée.
@@ -13,20 +16,29 @@ export const handleSizeClick = (e, sizeClicked, setSizeClicked) => {
         });
     } 
     else {
-        sizeClicked.isActive && setSizeClicked({ className: null, isActive: false, isWarning: false })
+        sizeClicked.isActive && setSizeClicked(resetSize)
     }
 };
 
 // Custom hook gérant l'ajout d'un article
 // Encapsule la logique de vérification, mise à jour des stores et affichage du popup
 export const useAddingArticle = () => {
-    const { isPopupOpen, popupType, openPopup } = useTogglePopupStore();
-    const { 
-        addWishlistArticle, 
-        updateWishlistArticle, 
-        addCardArticle, 
-        updateCardArticle 
-    } = useAddArticleStore();
+    const { isPopupOpen, popupType, openPopup } = useTogglePopupStore(
+        useShallow((s) => ({ isPopupOpen: s.isPopupOpen, popupType: s.popupType, openPopup: s.openPopup }))
+    );
+    const {
+        addWishlistArticle,
+        updateWishlistArticle,
+        addCardArticle,
+        updateCardArticle
+    } = useAddArticleStore(
+        useShallow((s) => ({
+            addWishlistArticle: s.addWishlistArticle,
+            updateWishlistArticle: s.updateWishlistArticle,
+            addCardArticle: s.addCardArticle,
+            updateCardArticle: s.updateCardArticle,
+        }))
+    );
 
     // Fonction qui va gérer l'ajout d'un article,
     // Du click sur l'un des boutons d'ajout, au transfert de données jusqu'à l'onglet voulu
@@ -34,56 +46,47 @@ export const useAddingArticle = () => {
         e,
         {sizeClicked, setSizeClicked},
         artData, 
-        artObj,
+        database,
         type
     ) => {
         // Au click sur le btn card, si aucune size n'a été clické
         if(type === "card" && !sizeClicked.isActive) {
             setSizeClicked({...sizeClicked, isWarning: true})
-            return e.preventDefault()
+            e.preventDefault();
+            return; 
         }
 
         // Identifiant d'un article propre (sans spécificité.s)
-        const articleId = artData.id.split(".")[0]
+        const articleId = artData.id.split(".")[0];
+        const isSameArticle = (art) => art.id.startsWith(articleId);
 
-        // On vérifie si un article est déjà enregistré dans la destination
-        const artInTab = artObj.find(art => art.id.startsWith(articleId));
-        const isArtSizeSame = artObj.some(art => 
-            art.id.startsWith(articleId) && art.size === artData.size
-        )
+        if(type === "card") {
+            // Même article avec la même size déjà dans le panier ?
+            const sameSize = database.find(art => isSameArticle(art) && art.size === artData.size);
 
-        // Aucun match dans le tableau? Ou match dans panier mais la size elle ne match pas ? 
-        if(!artInTab || (type === "card" && artInTab && !isArtSizeSame)) {
-            type === "wishlist" && addWishlistArticle(artData)
-            type === "card" && addCardArticle(artData)
-        }
+            // Oui : incrémentation de la quantité / Non : ajout au panier
+            sameSize
+                ? updateCardArticle(sameSize.id, sameSize.quantity + artData.quantity)
+                : addCardArticle(artData);
+        } 
         else {
-            if(type === "wishlist" && !isArtSizeSame) {
-                // Ajout d'une extension à l'id si size est true
-                const idExtended = articleId + "." + Math.floor(Math.random() * 999999);
+            const existing = database.find(isSameArticle);
 
-                // MAJ de l'id et size pour l'article wishlist
+            if (!existing) addWishlistArticle(artData);
+            // Déjà en wishlist avec une autre size : MAJ de l'id (extension si size) et de la size
+            else if (existing.size !== artData.size) {
                 updateWishlistArticle(articleId, {
-                    id: artData.size ? idExtended : articleId,
-                    size: artData.size
-                })
-            } 
-            if(type === "card" && isArtSizeSame) {
-                const artInCard = artObj.find(art => 
-                    art.id.startsWith(articleId) && art.size === artData.size
-                )
-                // Incrémentation de la quantité de l'article card ayant la même size
-                updateCardArticle(artInCard.id, artInCard.quantity + artData.quantity)
+                    id: artData.size ? `${articleId}.${Math.floor(Math.random() * 999999)}` : articleId,
+                    size: artData.size,
+                });
             }
         }
-        
+
         // Affichage de l'onglet du popup
-        if(!isPopupOpen || isPopupOpen && popupType !== type) {
-            openPopup(type);
-        }
+        if (!isPopupOpen || popupType !== type) openPopup(type);
 
         // Reset des sizes et de leurs états
-        setTimeout(() => setSizeClicked({className: null, isActive: false, isWarning: false}))
+        setTimeout(() => setSizeClicked(resetSize));
     }
 
     return handleAddArticleBtn;

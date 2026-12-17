@@ -5,7 +5,6 @@ export const InfosDetails = () => (
     <div className="art-details">
         {/*** INFOS ARTICLE ***/}
         <ArticleDetail
-            className="art-d1-article"
             typeToggle="infosToggle"
             title="* Informations article"
         >
@@ -22,7 +21,6 @@ export const InfosDetails = () => (
 
         {/*** CREDITS ***/}
         <ArticleDetail
-            className="art-d2-credits"
             typeToggle="creditsToggle"
             title="* Crédits"
         >
@@ -35,7 +33,7 @@ export const InfosDetails = () => (
 
         {/*** RETOURS ET LIVRAISONS ***/}
         <ArticleDetail
-            className="art-d3-rl"
+            className="art-detail-rl"
             typeToggle="shippingReturnToggle"
             title="* Retours et livraisons"
         >
@@ -72,7 +70,7 @@ export const InfosDetails = () => (
                 nous vous rembourserons le montant total de vos articles selon
                 le mode de paiement initial. Nous nous efforçons de vous
                 rembourser dans les 14 jours suivant la réception du retour.
-                Après cela? Nous ne pouvons pas accepter les retours de biens
+                Après cela ? Nous ne pouvons pas accepter les retours de biens
                 non désirés après l'expiration du délai imparti pour les
                 retours. Si vous essayez de faire un retour plus tard, nous
                 risquons de vous retourner le colis et vous demander de

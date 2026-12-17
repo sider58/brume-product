@@ -1,6 +1,5 @@
 import "../../../styles/FooterContact.css";
-import crossModal from "@assets/icones/icons8-effacer-grey.svg";
-import { ModalOverlay } from "../Footer";
+import { FooterDialog } from "./FooterDialog";
 
 // En-tête du formulaire
 const ContactHeading = () => (
@@ -69,15 +68,10 @@ const ContactForm = () => (
 
 // Composant Contact : Un formulaire pour un client souhaitant avoir des infos
 export const Contact = ({ closeModal }) => (
-  <>
-    {/* Bouton de fermeture */}
-    <img
-      className="cross-modal"
-      src={crossModal}
-      onClick={closeModal}
-      alt="close-modal"
-    />
-
+  <FooterDialog 
+    label="Contact" 
+    closeModal={closeModal}
+  >
     {/***** TEMPLATE *****/}
     <div className="footer-block footer-contact">
       <div className="footer-block-cn">
@@ -85,8 +79,5 @@ export const Contact = ({ closeModal }) => (
         <ContactForm/>
       </div>
     </div>
-    
-    {/* Overlay semi-transparent pour la fermeture */}
-    <ModalOverlay closeModal={closeModal}/>
-  </>
+  </FooterDialog>
 );

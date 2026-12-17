@@ -1,20 +1,14 @@
 import "../../../styles/FooterConditions.css";
-import crossModal from "@assets/icones/icons8-effacer-grey.svg";
 import { FooterTextTemplate } from "./DeliveryAndReturns";
-import { ModalOverlay } from "../Footer";
+import { FooterDialog } from "./FooterDialog";
 
 // Composant TermsAndConditions : affiche les termes et conditions générales
 export const TermsAndConditions = ({ closeModal }) => {
   return (
-    <>
-      {/* Bouton de fermeture */}
-      <img
-        className="cross-modal"
-        src={crossModal}
-        onClick={closeModal}
-        alt="close-modal"
-      />
-
+    <FooterDialog 
+      label="Termes et Conditions" 
+      closeModal={closeModal}
+    >
       {/***** TEMPLATE *****/}
       <FooterTextTemplate type="terms">
         <h1>Termes et Conditions</h1>
@@ -80,9 +74,6 @@ export const TermsAndConditions = ({ closeModal }) => {
             clairement indiqués lorsque vous vous rendrez à la caisse et sont inclus dans le montant total. Les prix incluent la TVA.
         </p>
       </FooterTextTemplate>
-
-      {/* Overlay semi-transparent pour la fermeture */}
-      <ModalOverlay closeModal={closeModal}/>
-    </>
+    </FooterDialog>
   );
 }

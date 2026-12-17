@@ -3,43 +3,13 @@ import { lazy } from "react";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 
-// Gère la mise en forme des images selon leur ratio largeur/hauteur natif.
-// Ajoute du padding pour éviter les déformations dans le carousel ou suggestions.
-export const handleImageShape = (event) => {
-  const img = event.target;
-  const nativeWidth = img.naturalWidth;
-  const nativeHeight = img.naturalHeight;
-
-  if(nativeWidth > nativeHeight * 1.1) {
-    img.style.padding = "1.75vw 0";
-  }
-  if(nativeHeight > nativeWidth * 1.1) {
-    img.style.padding = "0 1.75vw";
-  }
-};
-
-// Cache le scroll dès le click sur une image déclanchant l'affichage du modal
-export const hideScrollbar = (displayModal) => {
-
-  // Effet pour gérer le scroll du body selon l'état du modal.
-  useEffect(() => {
-    if (displayModal) {
-        document.body.classList.add("oY");
-    } else if (document.body.classList.contains("oY")) {
-        document.body.classList.remove("oY");
-    }
-  }, [displayModal]);
-}
-
 // Composant créant un modal avec carousel et image centrée en plein écran
 export const ModalCarouselDisplay = ({imgClicked, setImgClicked, setDisplayModal}) => {
   // Lazy loading du composant ModalCarousel
   const ModalCarousel = lazy(() => import("../components/Body/Carousel/pages/ModalCarousel"));
 
   return (
-    <Suspense
-      fallback={null}
-    >
+    <Suspense fallback={null}>
       {createPortal(
         <ModalCarousel
           clickedImgMainCarousel={imgClicked}
@@ -93,4 +63,38 @@ export const colorRef = {
   yellow: "#E8F00F",
   orange: "#EF860F",
   alt: "#000"
+};
+
+// Récupère la couleur la plus présente sur les bords d'une image chargée.
+// Retourne null si les bords sont transparents.
+export const getEdgeColor = (img, size = 32) => {
+  // Copie réduite de l'image : suffisant pour la couleur, et rapide à lire
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, size, size);
+  const { data } = ctx.getImageData(0, 0, size, size);
+
+  // Regroupe les teintes proches, puis garde le groupe le plus fréquent
+  const buckets = {};
+  for (let i = 0; i < data.length; i += 4) {
+    const x = (i / 4) % size;
+    const y = Math.floor(i / 4 / size);
+    const isEdge = x === 0 || y === 0 || x === size - 1 || y === size - 1;
+    if (!isEdge || data[i + 3] < 125) continue;
+
+    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+    const key = `${r >> 4},${g >> 4},${b >> 4}`;
+    const bucket = (buckets[key] ??= { r: 0, g: 0, b: 0, count: 0 });
+    bucket.r += r;
+    bucket.g += g;
+    bucket.b += b;
+    bucket.count++;
+  }
+
+  const top = Object.values(buckets).sort((a, b) => b.count - a.count)[0];
+  if (!top) return null;
+
+  const [r, g, b] = [top.r, top.g, top.b].map((total) => Math.round(total / top.count));
+  return `rgb(${r}, ${g}, ${b})`;
 };

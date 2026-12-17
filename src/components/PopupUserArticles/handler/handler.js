@@ -1,12 +1,19 @@
 import useAddArticleStore from "../../../store/useAddArticleStore";
 import useTogglePopupStore from "../../../store/useTogglePopupStore";
+import { useShallow } from "zustand/react/shallow";
 import { useEffect, useState } from "react";
 
 // Hook qui a travers sa fonction permet le transfert d'un article de la wishlist vers le panier
 export const useAddArtToCard = () => {
     // Récupèration des hooks depuis leurs store
-    const { cardArticles, addCardArticle, updateCardArticle } = useAddArticleStore()
-    const { openPopup } = useTogglePopupStore()
+    const { cardArticles, addCardArticle, updateCardArticle } = useAddArticleStore(
+        useShallow((s) => ({
+            cardArticles: s.cardArticles,
+            addCardArticle: s.addCardArticle,
+            updateCardArticle: s.updateCardArticle,
+        }))
+    )
+    const openPopup = useTogglePopupStore((s) => s.openPopup)
     
     const handleWishlistArtToCard = (wishlistArt, size) => {
         // Cherche tous les articles avec le même ID (indépendamment de leurs spécificité)
@@ -41,7 +48,7 @@ export const useAddArtToCard = () => {
     return handleWishlistArtToCard;
 }
 
-// Gére le click en dehors du popup et dès lors sa cloture
+// Gére le click en dehors du popup et dès lors, sa cloture
 export const handleClickOutsidePopup = (ref, event, closePopup) => {
     // Vérifie si le click est en dehors du popup
     const isOutside = ref.current && !ref.current.contains(event.target);
@@ -56,7 +63,14 @@ export const handleClickOutsidePopup = (ref, event, closePopup) => {
 // Hook qui a pour effet la gestion de la transition du display du popup
 export const usePopupTransition = () => {
     // Etats incontournables pour la gestion du toggle du popup
-    const { isPopupOpen, closePopup, openPopup, popupType } = useTogglePopupStore()
+    const { isPopupOpen, closePopup, openPopup, popupType } = useTogglePopupStore(
+        useShallow((s) => ({
+            isPopupOpen: s.isPopupOpen,
+            closePopup: s.closePopup,
+            openPopup: s.openPopup,
+            popupType: s.popupType,
+        }))
+    )
 
     // popupFadeOut va permettre la transition
     // true: transition a été exécutée, popup en display: none
