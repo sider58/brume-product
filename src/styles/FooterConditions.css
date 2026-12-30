@@ -4,60 +4,44 @@
   top: 12.5%;
 }
 
-.fp_termsaconditions::-webkit-scrollbar,
-.fp_deliveryareturns::-webkit-scrollbar {
+.footer-paragraphs > div {
+  width: 90%;
+  height: 75vh;
+  overflow-y: auto;
+  padding: 0 1rem;
+  font-family: var(--font-ui);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 0.15rem solid var(--color-text);
+}
+
+.footer-paragraphs > div::-webkit-scrollbar {
   width: 1rem;
   background: #ababab;
 }
 
-.fp_termsaconditions::-webkit-scrollbar-thumb,
-.fp_deliveryareturns::-webkit-scrollbar-thumb {
+.footer-paragraphs > div::-webkit-scrollbar-thumb {
   border-radius: 3rem;
-  background: #707070;
+  background: var(--color-text);
 }
 
-.fp_termsaconditions,
-.fp_deliveryareturns {
-  width: 90%;
-  height: 75vh;
-  overflow-y: auto;
-  background-color: #e4e4e4;
-  padding: 0 1rem;
-  border: 0.15rem solid #707070;
-  outline: none; /* le dialog donne le focus à ce bloc à son ouverture */
-}
-
-.fp_termsaconditions h1,
-.fp_deliveryareturns h1 {
-  font-family: "MS UI Gothic";
+.footer-paragraphs h1 {
   font-size: 2.45rem;
-  color: #707070;
-  margin-top: 2rem;
-  margin-bottom: 4rem;
+  margin: 2rem 0 4rem;
 }
 
-.fp_termsaconditions h2,
-.fp_termsaconditions h3,
-.fp_termsaconditions h4,
-.fp_deliveryareturns h2,
-.fp_deliveryareturns h3 {
-  font-family: "MS UI Gothic";
+.footer-paragraphs :is(h2, h3, h4) {
   font-size: 2.2rem;
-  color: #707070;
   margin-bottom: 2.5rem;
 }
 
-.fp_termsaconditions p,
-.fp_deliveryareturns p {
-  font-family: "MS UI Gothic";
+.footer-paragraphs p {
   font-size: 1.75rem;
-  color: #707070;
   padding-right: 2rem;
   margin-bottom: 4rem;
 }
 
-.fp_termsaconditions span,
-.fp_deliveryareturns span {
+.footer-paragraphs span {
   display: block;
   margin-top: 1.5rem;
 }
@@ -71,8 +55,7 @@
 
 /* RESPONSIVE <530px */
 @media screen and (max-width: 530px) {
-  .fp_termsaconditions,
-  .fp_deliveryareturns {
+  .footer-paragraphs > div {
     margin: 1rem auto;
   }
 }

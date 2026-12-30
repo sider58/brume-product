@@ -1,57 +1,29 @@
-import { useCallback } from "react";
-import { useEffect, useState } from "react";
+import { MEDIA, useMediaQuery } from "../../../../shared/tools";
 
-// Hook personnalisé pour gérer le redimensionnement et l'affichage des images du carousel
+// Hook personnalisé pour adapter l'affichage des images du carousel à la largeur de l'écran
+// Basé sur matchMedia : un re-render seulement quand on franchit un breakpoint
 function useHandleImagesOnResize(images = []) {
 
-    // Etats pour déterminer le type d'appareil/configuration en fonction de la largeur de la fenêtre
-    const [isMobile, setIsMobile] = useState(window.innerWidth <= 720);
-    const [isTablet, setIsTablet] = useState(window.innerWidth <= 980 && window.innerWidth > 720);
-    const [isComputer, setIsComputer] = useState(window.innerWidth > 980);
-    const [isModalCarousel4Img, setIsModalCarousel4Img] = 
-        useState(window.innerWidth >= 1995 || window.innerWidth <= 980 && window.innerWidth > 720);
+    // Type d'appareil/configuration en fonction de la largeur de la fenêtre
+    const isMobile = useMediaQuery(MEDIA.mobile);
+    const isTabletOrLess = useMediaQuery(MEDIA.tabletOrLess);
+    const isLargeScreen = useMediaQuery(MEDIA.large);
 
-    // Gère le changement de taille de la fenêtre et met à jour les états
-    const handleResize = useCallback(() => {
-        // Mobile
-        window.innerWidth <= 720
-        ? setIsMobile(true)
-        : setIsMobile(false)
+    const isTablet = isTabletOrLess && !isMobile;
+    const isComputer = !isTabletOrLess;
 
-        // Tablette
-        window.innerWidth <= 980 && window.innerWidth > 720
-        ? setIsTablet(true)
-        : setIsTablet(false)
+    // Pour la configuration du modalCarousel qui pourrait contenir 4 images
+    const isModalCarousel4Img = isLargeScreen || isTablet;
 
-        // Ordinateur et +
-        window.innerWidth > 980 
-        ? setIsComputer(true) 
-        : setIsComputer(false)
-        
-        // Pour la configuration du modalCarousel qui pourrait contenir 4 images
-        window.innerWidth >= 1995 || window.innerWidth <= 980 && window.innerWidth > 720
-        ? setIsModalCarousel4Img(true)
-        : setIsModalCarousel4Img(false)
-    });
-
-    // Ajoute/retire l'écouteur d'événement resize
-    useEffect(() => {
-        window.addEventListener('resize', handleResize);
-
-        return () => {
-            window.removeEventListener('resize', handleResize);
-        };
-    }, []);
-
-    
     // Conditions pour le rendu des slides
-    const conditionWithoutSlides = isMobile || isTablet && images.length <= 2 || isComputer && images.length <= 4
-    const conditionSlidesModal3 = isComputer && window.innerWidth < 1995;
+    const conditionWithoutSlide = isMobile || isTablet && images.length <= 2 || isComputer && images.length <= 4
+    const conditionSlidesModal3 = isComputer && !isLargeScreen;
 
     return {
+        isMobile,
         isTablet,
         isComputer,
-        conditionWithoutSlides,
+        conditionWithoutSlide,
         conditionSlidesModal3,
         isModalCarousel4Img,
     };

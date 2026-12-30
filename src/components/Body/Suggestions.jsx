@@ -1,25 +1,23 @@
 import "../../styles/Suggestions.css"
-import useImagesRoot from "./useImages";
+import { SUGGESTIONS } from "../../data/images";
+import { FallbackImage } from "../../shared/components/FallbackImage";
+
+// Composant pour chaque suggestion d'article (déclaré hors de Suggestions pour ne pas être recréé à chaque rendu)
+const ArticleSuggestion = ({ img, id, price }) => (
+    <article>
+        <FallbackImage
+            src={img}
+            alt={`suggestion-${id}`}
+        />
+        <div className="art-price">
+            <p>{price}</p>
+        </div>
+    </article>
+);
 
 // Composant Suggestions : affiche un carrousel d'articles suggérés avec prix
-// Utilise les images fournies par le hook useImagesRoot
+// Les images et prix viennent des données (SUGGESTIONS), plus de prix codés en dur dans le rendu
 function Suggestions() {
-    // Récupération des images de suggestions depuis le hook custom
-    const { suggestionsImgRoot } = useImagesRoot();
-
-    // Création du composant pour chaque suggestion d'article
-    const ArticleSuggestion = ({img, id, price}) => (
-         <article>
-            <img
-                src={img}
-                alt={`suggestion-${id}`}
-            />
-            <div className="art-price">
-                <p>{price}</p>
-            </div>
-        </article>
-    );
-
     return (
         <>
             {/* SEGMENT IMAGE PRINCIPALE */}
@@ -28,12 +26,12 @@ function Suggestions() {
                 <div>
                     <div className="art-suggestion-carousel">
                         {/* Affichage de chaque suggestion d'article avec son prix */}
-                        {suggestionsImgRoot && suggestionsImgRoot.map((img, id) => (
+                        {SUGGESTIONS.map(({ img, price }, id) => (
                             <ArticleSuggestion 
                                 key={"suggestion-img-" + id}
                                 img={img}
                                 id={id}
-                                price={id === 0 ? "€50" : id === 1 ? "€70" : id === 2 ? "€135" : "€80"}
+                                price={price}
                             />
                         ))}
                     </div>

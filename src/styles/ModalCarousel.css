@@ -1,10 +1,6 @@
-.suspense-carousel-loading {
-  z-index: 9999;
-  position: fixed;
-  inset: 0; /* top/right/bottom/left: 0 */
-  margin: auto; /* si tu veux le centrer */
-  pointer-events: none;
-}
+/********** MODAL CAROUSEL **********/
+
+/*** IMAGE CENTREE ***/
 
 .art-big_center-img {
   z-index: 5;
@@ -23,11 +19,7 @@
 
 .art-div_center-img img {
   max-width: 60vw;
-  max-height: 85vh;
-}
-
-.art-div_center-img img.art-center-img-hidden {
-  display: none;
+  max-height: 86vh;
 }
 
 .art-center-img_l-arrow,
@@ -50,10 +42,12 @@
   position: absolute;
   top: 5%;
   right: 5%;
-  font-family: "MS Gothic";
+  font-family: var(--font-mono);
   font-size: clamp(2.25rem, 1vw, 4rem);
-  color: #707070;
+  color: var(--color-text);
 }
+
+/*** CAROUSEL SUR LE COTE ***/
 
 .art-container_modal-carousel {
   z-index: 15;
@@ -61,22 +55,22 @@
   width: 22.5%;
   min-width: 30rem;
   max-width: 45rem;
-  background-color: #000000;
-  border-right: 1px solid #707070;
+  background-color: #000;
+  border-right: 1px solid var(--color-text);
 }
 
 .art-modal-carousel {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  width: 100%;
-  height: 100vh;
+  height: 100dvh;
 }
 
+/* Défilement vers l'arrière : le slider est aligné sur sa dernière slide */
 .art-modal-carousel.d1 {
   justify-content: flex-end;
 }
 
+/* Bandeaux des flèches (t: haut, b: bas) */
 .art-div-modal-carousel_t-arrow,
 .art-div-modal-carousel_b-arrow {
   z-index: 10;
@@ -88,7 +82,7 @@
   justify-content: center;
   cursor: pointer;
   background: #000;
-  border: 1px solid #707070;
+  border: 1px solid var(--color-text);
   border-right: 0;
 }
 
@@ -103,9 +97,6 @@
 .art-modal-carousel_t-arrow,
 .art-modal-carousel_b-arrow {
   width: 1.5rem;
-}
-
-.art-modal-carousel_t-arrow {
   transform: rotate(90deg);
 }
 
@@ -129,17 +120,13 @@
   flex: 1 0;
   flex-direction: column;
   justify-content: center;
-  grid-row-gap: 2rem;
+  gap: 2rem;
   padding: 4.5rem 0;
 }
 
 .art-modal-carousel-div-img {
   display: flex;
   justify-content: center;
-}
-
-.current-art-modal-carousel img {
-  filter: brightness(0.6);
 }
 
 .art-modal-carousel-div-img img {
@@ -149,11 +136,14 @@
   cursor: pointer;
 }
 
+.current-art-modal-carousel img {
+  filter: brightness(0.6);
+}
+
 /* RESPONSIVE >1995px */
 @media screen and (min-width: 1995px) {
-
-  .art-modal-carousel-div-img img {
-    max-width: 40%;
+  .art-div_center-img img {
+    max-width: 65vw;
   }
 
   .art-center-img_l-arrow,
@@ -161,70 +151,13 @@
     width: 4rem;
   }
 
-  .art-div_center-img img {
-    max-width: 65vw;
+  .art-modal-carousel-div-img img {
+    max-width: 40%;
   }
 }
 
-/* RESPONSIVE <980px */
+/* RESPONSIVE <980px : le carousel passe en bas, à l'horizontale */
 @media screen and (max-width: 980px) {
-  .art-container_modal-carousel {
-    top: unset;
-    flex-direction: unset;
-    height: 17.5rem;
-    width: 100%;
-    max-width: unset;
-    bottom: 0;
-  }
-
-  .art-modal-carousel {
-    height: 100%;
-    flex-direction: unset;
-  }
-
-  .art-div-modal-carousel_t-arrow,
-  .art-div-modal-carousel_b-arrow {
-    height: 100%;
-    left: unset;
-    width: 3.5rem;
-  }
-
-  .art-div-modal-carousel_t-arrow {
-    left: 0;
-    border-right: 1px solid #707070;
-  }
-
-  .art-modal-carousel_t-arrow {
-    transform: rotate(0deg);
-  }
-
-  .art-div-modal-carousel_b-arrow {
-    right: 0;
-  }
-
-  .art-modal-carousel_b-arrow {
-    transform: rotate(180deg);
-  }
-
-  .art-slider-modal {
-    display: flex;
-    flex-direction: unset;
-    height: 100%;
-  }
-
-  .art-slide-modal {
-    flex-direction: row;
-    grid-row-gap: unset;
-    grid-column-gap: 1.5rem;
-    align-items: center;
-    padding: 0;
-  }
-
-  .art-modal-carousel-div-img img {
-    max-width: clamp(14.5rem, 20vw, 20rem);
-    max-height: 13.5rem;
-  }
-
   .art-big_center-img {
     bottom: 12.5%;
     width: 100%;
@@ -235,19 +168,70 @@
     max-height: 70vh;
   }
 
+  .art-center-img_l-arrow,
+  .art-center-img_r-arrow {
+    width: 1.7rem;
+  }
+
   .art-center-img-count {
     font-size: 2rem;
   }
 
-  .art-center-img_l-arrow,
-  .art-center-img_r-arrow {
-    width: 1.7rem;
+  .art-container_modal-carousel {
+    bottom: 0;
+    height: 17.5rem;
+    width: 100%;
+    max-width: none;
+  }
+
+  .art-modal-carousel {
+    flex-direction: row;
+    height: 100%;
+  }
+
+  .art-div-modal-carousel_t-arrow,
+  .art-div-modal-carousel_b-arrow {
+    height: 100%;
+    width: 3.5rem;
+  }
+
+  .art-div-modal-carousel_t-arrow {
+    border-right: 1px solid var(--color-text);
+  }
+
+  .art-div-modal-carousel_b-arrow {
+    left: auto;
+    right: 0;
+  }
+
+  .art-modal-carousel_t-arrow {
+    transform: none;
+  }
+
+  .art-modal-carousel_b-arrow {
+    transform: rotate(180deg);
+  }
+
+  .art-slider-modal {
+    flex-direction: row;
+    height: 100%;
+  }
+
+  .art-slide-modal {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .art-modal-carousel-div-img img {
+    max-width: clamp(14.5rem, 20vw, 20rem);
+    max-height: 13.5rem;
   }
 }
 
 /* RESPONSIVE <530px */
 @media screen and (max-width: 530px) {
-  .art-div_center-img,
   .art-div_center-img img {
     max-width: 35rem;
   }
@@ -255,7 +239,6 @@
 
 /* RESPONSIVE <420px */
 @media screen and (max-width: 420px) {
-  .art-div_center-img,
   .art-div_center-img img {
     max-width: 27.5rem;
   }

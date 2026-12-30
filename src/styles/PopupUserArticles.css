@@ -1,23 +1,21 @@
+/********** POPUP WISHLIST / PANIER **********/
+
 .popup-user-articles {
   position: absolute;
   z-index: 4;
   right: 0;
-  width: 32rem;
-  font-family: "MS UI Gothic";
-  background: #e4e4e4;
-  border: 1px solid #9e9a9a;
-  transition: opacity 1.25s ease;
+  width: 36rem;
+  font-family: var(--font-ui);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  transition: opacity 0.75s ease;
 }
 
-.popup-user-articles.popup-active {
-  opacity: 100%;
-}
-
-.popup-user-articles.popup-transition {
+.popup-transition {
   opacity: 0;
 }
 
-.popup-user-articles.popup-none {
+.popup-none {
   display: none;
 }
 
@@ -32,32 +30,35 @@
   cursor: pointer;
 }
 
+/*** ONGLETS ***/
+
 .popup-tab {
   display: flex;
-  justify-content: flex-end;
-  width: 100%;
+  width: 70%;
+  margin-left: auto;
+  padding-left: 3rem;
 }
 
-.wishlist-tab,
-.card-tab {
+.popup-tab > div {
   display: flex;
+  flex: 1;
+  justify-content: center;
   align-items: center;
-  text-align: center;
-  height: 3rem;
-  font-size: 1.4rem;
+  height: 3.5rem;
+  font-size: 1.5rem;
   font-weight: bold;
-  padding: 0 2.5rem;
   cursor: pointer;
 }
 
-.wishlist-tab.popup-active,
-.card-tab.popup-active {
-  border-bottom: 1px solid black;
+.popup-tab > .popup-active {
+  border-bottom: 1px solid #000;
 }
+
+/*** CONTENU D'UN ONGLET ***/
 
 .popup-body {
   display: none;
-  padding: 2rem 1rem;
+  padding: 2rem 1rem 7px;
 }
 
 .popup-body.popup-active {
@@ -70,89 +71,129 @@
   padding: 12.5%;
 }
 
-.popup-wishlist-count,
-.popup-card-count {
-  font-size: 15px;
-  margin-bottom: 1.25rem;
+.popup-body-header {
+  margin-bottom: 1.5rem;
+  font-size: 17px;
 }
 
-.popup-art {
+/* Liste des articles : la barre de défilement n'apparaît qu'au survol */
+.popup-art-container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-bottom: 1rem;
+  max-height: 12rem;
+  overflow-y: auto;
+  gap: 1.5rem;
+  scrollbar-color: transparent transparent;
+}
+
+.popup-art-container:hover {
+  scrollbar-color: auto;
+}
+
+.popup-art-container::-webkit-scrollbar {
+  width: 1rem;
+  border-radius: 3rem;
+}
+
+.popup-art-container::-webkit-scrollbar-thumb {
+  border-radius: 3rem;
+}
+
+.popup-art-container:hover::-webkit-scrollbar {
+  background: #c1bfbf;
+}
+
+.popup-art-container:hover::-webkit-scrollbar-thumb {
+  background: var(--color-text);
+}
+
+.popup-body-wishlist .popup-art-container {
+  margin-bottom: 2rem;
+}
+
+/*** ARTICLE : IMAGE ET INFOS ***/
+
+.popup-art {
+  display: flex;
+  padding-block: 3px;
 }
 
 .popup-art-detail1 {
   display: flex;
-  font-size: 12px;
+  flex: 2;
+  height: fit-content;
 }
 
-.popup-art-infos {
-  margin-left: 1rem;
-  grid-gap: 1rem;
-}
-
-.popup-art-infos > p {
-  width: 16rem;
-  margin-bottom: 2.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.popup-art-c-img {
+  align-self: center;
 }
 
 .popup-art-img {
-  height: 8rem;
-  width: 8rem;
+  max-height: 12rem;
+  max-width: 8rem;
   padding: 0 0.5vw;
+}
+
+.popup-art-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 1.5rem;
+  font-size: 14px;
 }
 
 .popup-art-div-color {
   display: flex;
   gap: 5px;
-  margin-bottom: 5px;
+  padding-block: 1px;
 }
 
 .popup-art-div-color div {
-  width: 2rem;
-  height: 1.2rem;
-  line-height: 1.2;
-  font-size: 7px;
+  width: 2.4rem;
+  height: 1.4rem;
+  line-height: 1.4;
+  font-size: 8px;
   text-align: center;
-  border: 2px solid #707070;
   color: #fff;
+  border: 2px solid var(--color-text);
 }
 
-.popup-art-price {
+.popup-art-price,
+.popup-card-art_quantity {
   font-size: 14px;
+  white-space: nowrap;
 }
 
 .popup-art-price::after {
   content: " EUR";
 }
 
-.popup-art-detail2 {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.popup-art-w-buttons {
-  display: flex;
-  gap: 5px;
-}
-
-.popup-card-art_quantity {
-  font-size: 12px;
-}
-
 .popup-card-art_quantity::before {
   content: "Qté: ";
 }
 
+/*** ARTICLE : ACTIONS ***/
+
+.popup-art-detail2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.aside-card {
+  gap: 5px;
+}
+
+.popup-art-w-buttons {
+  display: flex;
+}
+
+.aside-wishlist .popup-art-w-buttons {
+  margin-bottom: 5px;
+}
+
 .popup-add-to-wishlist-button,
 .popup-wishlist-to-card {
-  width: 1.75rem;
+  width: 2rem;
   cursor: pointer;
 }
 
@@ -160,75 +201,80 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
 }
 
-.select-popup-wishlist {
-  position: relative;
-  text-align: center;
+.popup-art-remove {
   font-size: 13px;
-  width: 5rem;
-  margin-bottom: 3px;
-}
-
-.select-popup-wishlist .select-article_current,
-.select-popup-wishlist .select-article_options div {
-  height: 1.75rem;
-  line-height: 1.75rem;
-  background-color: #e4e4e4;
-  border: 1px solid #000;
+  font-weight: bold;
+  color: var(--color-alert);
   cursor: pointer;
 }
 
-.select-popup-wishlist .select-article_current {
-  z-index: 4;
+/*** SELECTEUR DE TAILLE (variante de .select-article, cf. Infos.css) ***/
+
+.select-article.select-wishlist {
+  width: 5rem;
+  font-size: 14px;
+  text-align: center;
+}
+
+.select-wishlist :is(.select-article_current, .select-article_options div) {
+  height: 1.7rem;
+}
+
+.select-wishlist :is(.select-article_current p, .select-article_options div) {
+  line-height: normal;
+  padding-left: 3px;
+}
+
+.select-wishlist .select-article_current {
   display: flex;
   justify-content: space-around;
   align-items: center;
 }
 
-.select-popup-wishlist .select-article_current img {
+.select-wishlist .select-article_dropdown {
   position: initial;
   width: 1.2rem;
   height: 1.2rem;
 }
 
-.select-popup-wishlist .select-article_current.ux-warning {
-  border: 2px solid #d5102d;
-}
-
-.select-popup-wishlist .select-article_dropdown.open-dd {
-  transform: scaleY(-1);
-}
-
-.select-popup-wishlist .select-article_current p,
-.select-popup-wishlist .select-article_options div {
-  color: #000;
-  padding-left: 3px;
-}
-
-.select-popup-wishlist .select-article_options {
-  display: none;
+.select-wishlist .select-article_options {
   z-index: 4;
-  position: absolute;
-  width: 100%;
 }
 
-.select-popup-wishlist .select-article_options.show-options {
-  display: block;
+.select-wishlist .ux-warning {
+  border: 2px solid var(--color-alert);
 }
 
-.popup-art-remove {
-  font-size: 12px;
-  font-weight: bold;
-  color: #d5102d;
+/*** BAS DU PANIER ***/
+
+.popup-card-bottom {
+  padding: 2rem 0 5px;
+}
+
+.popup-clear,
+.popup-card-total {
+  font-size: 17px;
+}
+
+.popup-clear {
+  font-family: var(--font-ui);
+  color: #000;
+  background: none;
+  border: none;
   cursor: pointer;
 }
 
+.popup-clear:hover {
+  text-decoration: underline;
+}
+
 .popup-card-total {
-  font-family: "MS Gothic";
-  font-size: 17px;
   float: right;
-  padding-bottom: 1.5rem;
+  font-family: var(--font-mono);
 }
 
 .popup-card-total::after {

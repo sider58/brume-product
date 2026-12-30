@@ -10,21 +10,11 @@ import { Contact } from "./components/Contact";
 // Gère les modales pour Contact, Livraisons, Newsletter et Termes et Conditions
 function Footer() {
 
-  // État pour identifier la modal à afficher
+  // Modal affiché ("TC", "LR", "Newsletter", "Contact") ou null si aucun.
+  // Un seul état, et chaque lien donne son id : le texte affiché ne sert plus à la logique.
   const [footerModal, setFooterModal] = useState(null);
-  // État pour contrôler l'affichage/masquage de la modale
-  const [showFooterModal, setShowFooterModal] = useState(false);
 
-  const handleClick = (e) => {
-    // Identification du modal à return
-    e.target.innerHTML === "Termes et Conditions" && setFooterModal("TC")
-    e.target.innerHTML === "Livraisons et Retours" && setFooterModal("LR")
-    e.target.innerHTML === "Newsletter" && setFooterModal("Newsletter")
-    e.target.innerHTML === "Contact" && setFooterModal("Contact")
-
-    // Le modal s'affichera
-    setShowFooterModal(true)
-  }
+  const closeModal = () => setFooterModal(null);
 
   return (
     <>
@@ -42,19 +32,19 @@ function Footer() {
           <div className="footer-texte">
             <div className="footer-split footer-split1">
               <div>
-                <p onClick={e => handleClick(e)}>Termes et Conditions</p>
+                <p onClick={() => setFooterModal("TC")}>Termes et Conditions</p>
               </div>
               <div>
-                <p onClick={e => handleClick(e)}>Livraisons et Retours</p>
+                <p onClick={() => setFooterModal("LR")}>Livraisons et Retours</p>
               </div>
             </div>
 
             <div className="footer-split footer-split2">
               <div>
-                <p onClick={e => handleClick(e)}>Newsletter</p>
+                <p onClick={() => setFooterModal("Newsletter")}>Newsletter</p>
               </div>
               <div>
-                <p onClick={e => handleClick(e)}>Contact</p>
+                <p onClick={() => setFooterModal("Contact")}>Contact</p>
               </div>
           </div>
         </div>
@@ -70,26 +60,10 @@ function Footer() {
 
       {/* AFFICHAGE DU MODAL (DIALOG) SELON CONDITIONS */}
 
-      {(footerModal === "TC" && showFooterModal) && 
-        <TermsAndConditions
-          closeModal={() => setShowFooterModal(false)}
-        />
-      }
-      {(footerModal === "LR" && showFooterModal) && 
-        <DeliveryAndReturns
-          closeModal={() => setShowFooterModal(false)}
-        />
-      }
-      {(footerModal === "Newsletter" && showFooterModal) && 
-        <Newsletter
-          closeModal={() => setShowFooterModal(false)}
-        />
-      }
-      {(footerModal === "Contact" && showFooterModal) && 
-        <Contact
-          closeModal={() => setShowFooterModal(false)}
-        />
-      }
+      {footerModal === "TC" && <TermsAndConditions closeModal={closeModal} />}
+      {footerModal === "LR" && <DeliveryAndReturns closeModal={closeModal} />}
+      {footerModal === "Newsletter" && <Newsletter closeModal={closeModal} />}
+      {footerModal === "Contact" && <Contact closeModal={closeModal} />}
     </>
   );
 }

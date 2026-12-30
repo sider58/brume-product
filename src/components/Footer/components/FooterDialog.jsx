@@ -1,21 +1,13 @@
 import crossModal from "@assets/icones/icons8-effacer-grey.svg";
-import { useCallback } from "react";
+import { useLockBodyScroll } from "../../../shared/tools";
 
 // Modèle commun aux modals du footer, basé sur l'élément natif <dialog>
 // Props : label (nom lu par les lecteurs d'écran), closeModal (fermeture), children (contenu)
 export const FooterDialog = ({ label, closeModal, children }) => {
-  // Cache la scrollbar
-  if(!document.body.classList.contains('oY')) {
-    document.body.classList.add("oY")
-  }
+  // Cache la scrollbar tant que le modal est monté : le cleanup du hook la réaffiche au démontage.
+  // closeModal est passé tel quel : aucun useCallback utile ici (pas d'enfant mémoïsé ni de dépendance d'effet).
+  useLockBodyScroll();
 
-  // Handle la fermeture du modal
-  const handleCloseModal = useCallback(() => {
-    closeModal();
-    if(document.body.classList.contains('oY')) {
-      document.body.classList.remove("oY")
-    }
-  })
   return (
     <aside
       className="footer-dialog"
@@ -25,14 +17,14 @@ export const FooterDialog = ({ label, closeModal, children }) => {
       <img
         className="cross-modal"
         src={crossModal}
-        onClick={handleCloseModal}
+        onClick={closeModal}
         alt="close-modal"
       />
 
       {children}
 
       {/* Overlay semi-transparent pour la fermeture */}
-      <div className="art-overlay" onClick={handleCloseModal}></div>
+      <div className="art-overlay" onClick={closeModal}></div>
     </aside>
   );
 };

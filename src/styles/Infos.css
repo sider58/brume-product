@@ -1,12 +1,27 @@
+/********** PAGE ARTICLE **********/
+
+/* Tailles qui varient selon l'écran : les media queries ne changent que ces variables */
 .article {
+  --description-text: 1.8rem;
+  --detail-title: 1.85rem;
+  --path-text: 1.75rem;
+  --title-text: 2.25rem;
+  --title-gap: 1rem;
+  --color-label: 2rem;
+  --swatch-width: 5rem;
+  --swatch-height: 2rem;
+  --size-width: 5rem;
+  --size-height: 3.5rem;
+  --size-text: 1.8rem;
+  --button-height: 4.5rem;
+  --button-text: 1.35rem;
+  --button-gap: 1rem;
+
   padding: 2rem 2.5rem 0;
 }
 
-.article p,
-.article h3,
-.article h4,
-.article a {
-  color: #707070;
+.article :is(p, h3, h4, a) {
+  color: var(--color-text);
 }
 
 .article a {
@@ -19,9 +34,10 @@
   padding-top: 2.5rem;
 }
 
+/*** IMAGE PRINCIPALE ***/
+
 .art-div-mi {
   display: flex;
-  width: auto;
   height: 100%;
 }
 
@@ -32,14 +48,16 @@
   cursor: pointer;
 }
 
+/*** DESCRIPTION ET DETAILS ***/
+
 .art-dd {
   max-width: 80rem;
   margin: 0 3.5rem;
 }
 
 .art-description {
-  font-family: "MS Gothic";
-  font-size: 1.8rem;
+  font-family: var(--font-mono);
+  font-size: var(--description-text);
   margin-bottom: 10%;
 }
 
@@ -48,10 +66,25 @@
   margin-bottom: 0.7rem;
 }
 
+.art-details :is(h3, h4) {
+  font-family: var(--font-title);
+}
+
+.art-details h3 {
+  font-size: var(--detail-title);
+}
+
+.art-details p {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  line-height: 1.9rem;
+  margin: 0.75rem 0;
+}
+
 .art-d-ii {
   display: flex;
-  cursor: pointer;
   width: fit-content;
+  cursor: pointer;
 }
 
 .art-d-ii img {
@@ -62,7 +95,7 @@
   transition: transform 0.25s ease-in-out;
 }
 
-.art-d-ii img.dd-icon_on {
+.art-d-ii .dd-icon_on {
   transform: scaleY(-1);
 }
 
@@ -75,25 +108,12 @@
   display: block;
 }
 
-.art-details h3 {
-  font-family: "Segoe UI";
-  font-size: 1.85rem;
-}
-
-.art-details p {
-  font-family: "MS Gothic";
-  line-height: 1.9rem;
-  font-size: 1.5rem;
-  margin: 0.75rem 0;
-}
-
 .art-detail-rl h4 {
-  font-family: "Segoe UI";
   font-size: 1.75rem;
   margin: 1.25rem 0;
 }
 
-.art-detail-rl p {
+.art-details .art-detail-rl p {
   font-size: 1.6rem;
   letter-spacing: 1.5px;
 }
@@ -103,18 +123,18 @@
   margin-top: 0.75rem;
 }
 
+/*** INFOS : CATEGORIES, MARQUE, TITRE, PRIX ***/
+
 .art-p_infos {
-  font-family: "MS Gothic";
+  font-family: var(--font-mono);
   word-wrap: break-word;
-  height: auto;
-  width: auto;
   min-width: 30rem;
 }
 
 .art-racine {
-  font-size: 1.75rem;
-  margin-bottom: 2rem;
   display: table;
+  font-size: var(--path-text);
+  margin-bottom: 2rem;
 }
 
 .art-racine a::after {
@@ -127,17 +147,16 @@
 }
 
 .art-racine span:hover {
-  text-decoration: underline #707070;
+  text-decoration: underline;
 }
 
 .art-mip {
   margin-bottom: 1.5rem;
 }
 
-.art-mip a,
-.art-mip p {
-  font-size: 2.25rem;
-  margin-bottom: 1rem;
+.art-mip :is(a, p) {
+  font-size: var(--title-text);
+  margin-bottom: var(--title-gap);
 }
 
 .art-mip p:last-of-type {
@@ -147,6 +166,8 @@
 .art-mip p:last-of-type::before {
   content: "€";
 }
+
+/*** COULEUR ET QUANTITE ***/
 
 .art-c_s {
   display: flex;
@@ -159,19 +180,19 @@
   align-items: center;
 }
 
-.art-c {
-  height: 2rem;
-  line-height: 2rem;
-  width: 5rem;
-  border: 0.2rem solid #707070;
-  margin-right: 0.75rem;
-  text-align: center;
-  font-size: 1rem;
-  color: #fff;
+.art-color p {
+  font-size: var(--color-label);
 }
 
-.art-color p {
-  font-size: 2rem;
+.art-c {
+  height: var(--swatch-height);
+  line-height: var(--swatch-height);
+  width: var(--swatch-width);
+  margin-right: 0.75rem;
+  font-size: 1rem;
+  text-align: center;
+  color: #fff;
+  border: 0.2rem solid var(--color-text);
 }
 
 .art-i-selector {
@@ -179,57 +200,61 @@
   align-self: center;
 }
 
+/* Sélecteur partagé avec le popup. --option-height : hauteur de chaque ligne */
 .select-article {
+  --option-height: 2.5rem;
   position: relative;
   width: 5rem;
   font-size: 14px;
 }
 
-.select-article .select-article_current,
-.select-article .select-article_options div {
-  height: 2.5rem;
-  line-height: 2.5rem;
-  background-color: #e4e4e4;
+.select-article_current,
+.select-article_options div {
+  height: var(--option-height);
+  line-height: var(--option-height);
+  background-color: var(--color-bg);
   border: 1px solid #000;
   cursor: pointer;
 }
 
-.select-article .select-article_current p,
-.select-article .select-article_options div {
+.select-article_current p,
+.select-article_options div {
   color: #000;
   padding-left: 2px;
 }
 
-.select-article .select-article_current {
+.select-article_current {
   position: relative;
 }
 
-.select-article .select-article_dropdown {
+.select-article_dropdown {
   position: absolute;
   right: 3px;
   top: 5px;
   height: 1.5rem;
 }
 
-.select-article .select-article_options {
+.select-article_dropdown.open-dd {
+  transform: scaleY(-1);
+}
+
+.select-article_options {
   display: none;
   z-index: 1;
   position: absolute;
   width: 100%;
 }
 
-.select-article .select-article_options.show-options {
+.select-article_options.show-options {
   display: block;
 }
 
-.select-article .select-article_dropdown.open-dd {
-  transform: scaleY(-1);
-}
+/*** TAILLES ***/
 
 .art-size {
   display: grid;
-  grid-template-columns: repeat(5, 5rem);
-  grid-row-gap: 1.5rem;
+  grid-template-columns: repeat(5, var(--size-width));
+  row-gap: 1.5rem;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 2rem;
@@ -239,15 +264,20 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  height: var(--size-height);
   text-align: center;
-  height: 3.5rem;
   cursor: pointer;
-  background-color: #f4f0e3;
-  border: 0.1rem solid #000000;
+  background-color: var(--color-cream);
+  border: 0.1rem solid #000;
+}
+
+.art-size p {
+  font-size: var(--size-text);
+  padding: 0 7px;
 }
 
 .art-size div.ux-warning {
-  border: 0.2rem solid #d5102d;
+  border: 0.2rem solid var(--color-alert);
 }
 
 .art-size div:hover {
@@ -255,67 +285,45 @@
 }
 
 .art-size div.size-added {
-  color: #fff;
-  background-color: #000000;
+  background-color: #000;
   border: 0.1rem solid #fff;
-}
-
-.art-size p {
-  font-size: 1.8rem;
-  padding: 0 7px;
 }
 
 .art-size p.size-added {
   color: #fff;
 }
 
+/*** BOUTONS D'AJOUT ***/
+
 .art-i-buttons button {
-  height: 4.5rem;
+  height: var(--button-height);
   width: 100%;
-  cursor: pointer;
-  font-size: 1.35rem;
+  font-family: var(--font-button);
+  font-size: var(--button-text);
   font-weight: bold;
+  color: #fff;
+  background-color: #000;
+  border: 0.1rem solid #000;
+  cursor: pointer;
 }
 
-.btn-wishlist {
-  margin-bottom: 1rem;
-  color: #ffffff;
+.art-i-buttons .btn-wishlist {
+  margin-bottom: var(--button-gap);
   background-color: #583d3d;
-  border: 0.1rem solid #000000;
-}
-
-.btn-wishlist::before {
-  content: "AJOUTER A LA WISHLIST";
-}
-
-.btn-card {
-  color: #ffffff;
-  background-color: #000000;
-  border: 0.1rem solid #000000;
-}
-
-.btn-card::before {
-  content: "AJOUTER AU PANIER";
 }
 
 /* RESPONSIVE >1280px */
 @media screen and (min-width: 1280px) {
-  .art-description {
-    font-size: 2rem;
+  .article {
+    --description-text: 2rem;
+    --size-height: 3.75rem;
+    --button-height: 5rem;
+    --button-text: 1.4rem;
   }
 
   .art-p_infos {
     width: 100%;
     max-width: 32.5rem;
-  }
-
-  .art-size div {
-    height: 3.75rem;
-  }
-
-  .art-i-buttons button {
-    height: 5rem;
-    font-size: 1.4rem;
   }
 }
 
@@ -330,91 +338,45 @@
 /* RESPONSIVE >1670px */
 @media screen and (min-width: 1670px) {
   .article {
+    --description-text: 2.5rem;
+    --detail-title: 2.25rem;
+    --path-text: 2rem;
+    --title-text: 2.75rem;
+    --title-gap: 1.25rem;
+    --color-label: 2.5rem;
+    --swatch-width: 6.75rem;
+    --swatch-height: 2.5rem;
+    --size-height: 4.5rem;
+    --size-text: 2rem;
+    --button-height: 6rem;
+    --button-text: 1.8rem;
+    --button-gap: 1.5rem;
     padding: 5rem 5rem 0;
   }
 
   .part1 {
     margin: 0 auto;
     max-width: 196rem;
-    justify-content: center;
-  }
-
-  .art-description {
-    font-size: 2.5rem;
-  }
-
-  .art-d-ii h3 {
-    font-size: 2.25rem;
   }
 
   .art-p_infos {
-    width: 100%;
     max-width: 37.5rem;
-  }
-
-  .art-racine {
-    font-size: 2rem;
-  }
-
-  .art-color p {
-    font-size: 2.2rem;
   }
 
   .art-mip {
     margin-bottom: 2rem;
   }
 
-  .art-mip a,
-  .art-mip p {
-    font-size: 2.75rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .art-c {
-    width: 6.75rem;
-    height: 2.5rem;
-    line-height: 2.5rem;
-  }
-
   .art-c_s {
     margin-bottom: 3rem;
   }
 
-  .art-color p {
-    font-size: 2.5rem;
-  }
-
   .select-article {
-    width: 5rem;
     font-size: 16px;
   }
 
-  .select-article .select-article_current,
-  .select-article .select-article_options div {
-    height: 2.5rem;
-    line-height: 2.5rem;
-  }
-
   .art-size {
-    grid-template-columns: repeat(5, 5rem);
     margin-bottom: 2.5rem;
-  }
-
-  .art-size div {
-    height: 4.5rem;
-  }
-
-  .art-size p {
-    font-size: 2rem;
-  }
-
-  .art-i-buttons button {
-    font-size: 1.8rem;
-    height: 6rem;
-  }
-
-  .btn-wishlist {
-    margin-bottom: 1.5rem;
   }
 }
 
@@ -425,12 +387,22 @@
   }
 
   .art-size p {
-    color: #000000;
+    color: #000;
   }
 }
 
 /* RESPONSIVE <1205px */
 @media screen and (max-width: 1205px) {
+  .article {
+    --description-text: 1.75rem;
+    --detail-title: 1.75rem;
+    --path-text: 1.5rem;
+    --title-text: 2rem;
+    --color-label: 1.75rem;
+    --swatch-height: 1.75rem;
+    --size-width: 4.25rem;
+  }
+
   .art-wrapper {
     display: flex;
     flex-direction: column;
@@ -440,71 +412,41 @@
     margin: 0 2rem;
   }
 
-  .art-description {
-    font-size: 1.75rem;
-  }
-
-  .art-racine {
-    font-size: 1.5rem;
-  }
-
-  .art-mip a,
-  .art-mip p {
-    font-size: 2rem;
-  }
-
-  .art-c {
-    height: 1.75rem;
-    line-height: 1.75rem;
-  }
-
-  .art-color p {
-    font-size: 1.75rem;
-  }
-
-  .art-p_infos {
-    min-width: 27.5rem;
-  }
-
   .art-d-ii img {
     margin-top: 0.5rem;
     margin-left: 0.75rem;
     width: 1rem;
   }
 
-  .art-details h3 {
-    font-size: 1.75rem;
-  }
-
-  .select-article .select-article_current,
-  .select-article .select-article_options div {
-    height: 1.75rem;
-    line-height: 1.75rem;
+  .art-p_infos {
+    min-width: 27.5rem;
   }
 
   .select-article {
+    --option-height: 1.75rem;
     font-size: 12.5px;
   }
 
-  .select-article .select-article_dropdown {
+  .select-article_dropdown {
     top: 3px;
     height: 1.25rem;
   }
-
-  .art-size {
-    grid-template-columns: repeat(5, 4.25rem);
-  }
-
-  .art-size div {
-    height: 3.5rem;
-  }
 }
 
-/* RESPONSIVE >980px */
+/* RESPONSIVE <980px */
 @media screen and (max-width: 980px) {
-  .art-wrapper {
-    display: flex;
-    flex-direction: column;
+  .article {
+    --title-text: 2.5rem;
+    --title-gap: 1.25rem;
+    --color-label: 2.5rem;
+    --swatch-width: 6.5rem;
+    --swatch-height: 2.45rem;
+    --size-width: 5rem;
+    --size-height: 5rem;
+    --size-text: 2.25rem;
+    --button-height: 5.5rem;
+    --button-text: 1.5rem;
+    --button-gap: 1.5rem;
   }
 
   .part1 {
@@ -512,15 +454,12 @@
     width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 1fr;
-    grid-template-rows: 1fr;
-    grid-row-gap: 6.25rem;
-    grid-column-gap: 4.5rem;
+    gap: 6.25rem 4.5rem;
     margin-top: 2.5rem;
-    padding-top: unset;
+    padding-top: 0;
   }
 
   .art-div-mi {
-    display: flex;
     justify-content: center;
     align-items: center;
   }
@@ -534,11 +473,10 @@
 
   .art-dd {
     grid-column: 1 / span 2;
-    margin: unset;
-    min-width: initial;
-    max-width: initial;
+    margin: 0;
+    max-width: none;
   }
-  
+
   .art-description {
     margin-bottom: 4.75rem;
   }
@@ -551,39 +489,14 @@
     font-size: 1.6rem;
   }
 
-  .art-detail-rl p {
-    font-size: 1.6rem;
-  }
-
   .art-p_infos {
     grid-area: 1 / 2 / 2 / 3;
     display: flex;
     flex-direction: column;
   }
 
-  .art-racine p {
-    font-size: 2rem;
-    margin-bottom: 3.5rem;
-  }
-
   .art-mip {
     margin-bottom: 2.75rem;
-  }
-
-  .art-mip a,
-  .art-mip p {
-    font-size: 2.5rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .art-c {
-    width: 6.5rem;
-    height: 2.45rem;
-    line-height: 2.45rem;
-  }
-
-  .art-color p {
-    font-size: 2.5rem;
   }
 
   .art-c_s {
@@ -591,67 +504,49 @@
   }
 
   .select-article {
-    width: 5rem;
+    --option-height: 2.85rem;
     font-size: 1.6rem;
   }
 
-  .select-article .select-article_current,
-  .select-article .select-article_options div {
-    height: 2.85rem;
-    line-height: 2.85rem;
-  }
-
-  .select-article .select-article_dropdown {
+  .select-article_dropdown {
     top: 5px;
     height: 1.75rem;
   }
 
   .art-size {
-    grid-template-columns: repeat(5, 5rem);
     margin-bottom: 3rem;
-  }
-
-  .art-size div {
-    height: 5rem;
-  }
-
-  .art-size p {
-    font-size: 2.25rem;
-  }
-
-  .art-p_infos button {
-    height: 5.5rem;
-    font-size: 1.5rem;
-  }
-
-  .btn-wishlist {
-    margin-bottom: 1.5rem;
   }
 }
 
 /* RESPONSIVE <720px */
 @media screen and (max-width: 720px) {
   .article {
+    --size-width: 6rem;
+    --size-height: 6rem;
     padding: 1rem 1.5rem 0;
-  }
-
-  .art-main-image {
-    max-height: unset;
-    width: 100%;
-    cursor: initial;
   }
 
   .part1 {
     display: flex;
     flex-direction: column;
-    grid-row-gap: unset;
+    gap: 0;
     margin-top: 1.25rem;
+  }
+
+  .art-main-image {
+    max-height: none;
+    width: 100%;
+    cursor: initial;
   }
 
   .art-p_infos {
     order: 1;
     width: 100%;
     margin: 4.5rem 0;
+  }
+
+  .art-dd {
+    order: 2;
   }
 
   .art-racine {
@@ -661,29 +556,16 @@
   .select-article {
     width: max(5rem, 12vw);
   }
-
-  .select-article_dropdown {
-    right: 3.5px;
-  }
-
-  .art-size {
-    grid-template-columns: repeat(5, 6rem);
-  }
-
-  .art-size div {
-    height: 6rem;
-  }
-
-  .art-dd {
-    order: 2;
-    min-width: unset;
-    max-width: unset;
-  }
 }
 
 /* RESPONSIVE <420px */
 @media screen and (max-width: 420px) {
   .article {
+    --swatch-height: 2.5rem;
+    --size-width: 5rem;
+    --size-height: 5rem;
+    --size-text: 2rem;
+    --button-gap: 1.25rem;
     zoom: 90%;
   }
 
@@ -691,45 +573,8 @@
     margin-top: 0.75rem;
   }
 
-  .art-racine p {
-    font-size: 1.75rem;
-  }
-
-  .art-mip p,
-  .art-mip a {
-    font-size: 2.5rem;
-  }
-
-  .art-c {
-    height: 2.5rem;
-    line-height: 2.5rem;
-  }
-
-  .art-color p {
-    font-size: 2.5rem;
-  }
-
-  .select-article_current,
-  .select-article_options div {
-    height: 2.5rem;
-    line-height: 2.5rem;
-  }
-
   .art-size {
-    grid-template-columns: repeat(5, 5rem);
-    grid-column-gap: 0.1rem;
-  }
-
-  .art-size div {
-    height: 5rem;
-  }
-
-  .art-size p {
-    font-size: 2rem;
-  }
-
-  .btn-wishlist {
-    margin-bottom: 1.25rem;
+    column-gap: 0.1rem;
   }
 }
 

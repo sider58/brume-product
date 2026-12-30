@@ -1,28 +1,68 @@
-import { Suspense } from "react";
-import { lazy } from "react";
-import { useEffect } from "react";
-import { createPortal } from "react-dom";
+import { useState, useCallback, useEffect } from "react";
 
-// Composant créant un modal avec carousel et image centrée en plein écran
-export const ModalCarouselDisplay = ({imgClicked, setImgClicked, setDisplayModal}) => {
-  // Lazy loading du composant ModalCarousel
-  const ModalCarousel = lazy(() => import("../components/Body/Carousel/pages/ModalCarousel"));
+// Suivi de chargement d'images pour y intégrer un loader avant leur affichage
+export const useImagesLoading = (imagesFullCount) => {
+  // State qui va nous permettre de reconnaître les images chargées
+  const [settledImageKeys, setSettledImageKeys] = useState(() => new Set());
 
-  return (
-    <Suspense fallback={null}>
-      {createPortal(
-        <ModalCarousel
-          clickedImgMainCarousel={imgClicked}
-          setClickedImgMainCarousel={setImgClicked}
-          closeModal={() => setDisplayModal(false)}
-        />,
-        document.querySelector(".container-modal")
-      )}
-    </Suspense>
-  )
-} 
+  // Ajout d'images dans un Set (si chargé, pas de doublon identifiant unique)
+  const markImageSettled = useCallback((key) => {
+    setSettledImageKeys((prev) => (prev.has(key) ? prev : new Set(prev).add(key)));
+  }, []);
 
-// Hook qui a pour effet de gérer le click en dehors d'un élément
+  // Images chargées, cet état donne la confirmation et permet de les afficher
+  const [loadingImgComplete, setLoadingImgComplete] = useState(false);
+
+  // La correspondance entre les images et leurs chargement
+  const allSettled = settledImageKeys.size >= imagesFullCount;
+
+  // Timer pour un preview du loading avant l'affichage des images
+  useEffect(() => {
+    if(!allSettled) return
+    const timer = setTimeout(() => {
+      setLoadingImgComplete(true); 
+    }, 1000);
+    
+    return () => clearTimeout(timer);
+  }, [allSettled]);
+
+  return { markImageSettled, loadingImgComplete };
+}
+
+// Hook qui bloque le scroll de la page à l'affichage d'un modal
+// Le cleanup retire la classe quelle que soit la façon dont le composant est démonté.
+export const useLockBodyScroll = () => {
+  useEffect(() => {
+    document.body.classList.add("oY");
+    return () => document.body.classList.remove("oY");
+  }, []);
+};
+
+// Breakpoints partagés avec le CSS (mêmes valeurs que les media queries)
+export const MEDIA = {
+  mobile: "(max-width: 720px)",
+  tabletOrLess: "(max-width: 980px)",
+  large: "(min-width: 1995px)",
+};
+
+// Hook qui renvoie true si la media query correspond.
+// matchMedia ne prévient que lorsqu'on franchit le breakpoint, contrairement à "resize"
+// qui se déclenche en continu pendant un redimensionnement.
+export const useMediaQuery = (query) => {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+
+  useEffect(() => {
+    const mediaQueryList = window.matchMedia(query);
+    const onChange = (e) => setMatches(e.matches);
+    mediaQueryList.addEventListener("change", onChange);
+    setMatches(mediaQueryList.matches);
+    return () => mediaQueryList.removeEventListener("change", onChange);
+  }, [query]);
+
+  return matches;
+};
+
+// Hook qui a pour effet d'executer une fonction qui gére le click en dehors d'un élément
 export const useClickOutside = (condition, handler) => {
   useEffect(() => {
     // Si condition est false, on n'attache pas l'event listener
@@ -38,18 +78,10 @@ export const useClickOutside = (condition, handler) => {
   }, [handler, condition]);
 }
 
-// Liste des tailles disponibles pour les articles, chaque objet contient la classe CSS et la valeur affichée.
-export const allSizes = [
-  { className: "size1", children: "36" },
-  { className: "size2", children: "40" },
-  { className: "size3", children: "42" },
-  { className: "size4", children: "46" },
-  { className: "size5", children: "48" }
-];
-
+// Sélecteur d'option réutilisable dans la page article et le popup wishlist.
 // Référence centralisée des couleurs hexadécimales utilisées dans l'application.
 // Permet d'assurer la cohérence des couleurs dans tous les composants.
-export const colorRef = {
+export const COLOR_REF = {
   white: "#fff",
   black: "#000",
   gray: "#484747",

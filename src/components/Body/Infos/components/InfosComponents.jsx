@@ -1,37 +1,35 @@
-import useImages from "../../useImages";
-import { useState, useRef } from "react";
+import { Fragment, useState } from "react";
 import caret from "@assets/icones/details-pyratri.svg";
-import dropdownIcon from "@assets/icones/angle-arrow-down.png";
-import { colorRef, useClickOutside } from "../../../../shared/tools";
-import { forwardRef } from "react";
+import { COLOR_REF } from "../../../../shared/tools";
+import { FallbackImage } from "../../../../shared/components/FallbackImage";
 import clsx from "clsx";
 
+// Composant affichant l'image principale de l'article et gérant l'ouverture du modal.
+export const MainImage = ({ src, onClick }) => {
+  return (
+    <div className="art-div-mi">
+      <FallbackImage
+        className="art-main-image"
+        data-key="art-main-image"
+        src={src}
+        onClick={onClick}
+        alt="art-main-image"
+      />
+    </div>
+  );
+} 
 
-// Composant affichant l'image principale du article et gérant l'ouverture du modal.
-export const MainImage = forwardRef(({setImgClicked, setDisplayModal}, ref) =>  {
-    const { mainImageRoot } = useImages(); 
-    return (
-      <>
-        <div className="art-div-mi">
-          <img
-            ref={e => ref["art-main-image"] = e}
-            className="art-main-image"
-            data-key="art-main-image"
-            src={mainImageRoot}
-            onClick={(e) => {
-                setImgClicked(e.target)
-                setDisplayModal(true)
-            }}
-            alt="art-main-image"
-          />
-        </div>
-      </>
-    );
-})
 
 // Composant affichant la description textuelle de l'article.
-export const ArticleDescription = ({ children }) => (
-  <p className="art-description">{children}</p>
+export const ArticleDescription = ({ lines }) => (
+  <p className="art-description">
+    {lines.map((line, index) => (
+      <Fragment key={`description-line-${index}`}>
+        {line}
+        {index < lines.length - 1 && <br />}
+      </Fragment>
+    ))}
+  </p>
 );
 
 // Affiche un segment de détail (infos, crédits, retours/livraisons)
@@ -49,7 +47,7 @@ export const ArticleDetail = ({
     shippingReturnToggle: false,
   });
 
-   return (
+  return (
     <div className={className}>
       <div
         className="art-d-ii"
@@ -102,108 +100,37 @@ export const Root = ({link}) => (
 );
 
 // Composant affichant le block couleur d'un article
-export const ColorBlock = forwardRef(({ color }, ref) => (
+export const ColorBlock = ({ color }) => (
   <div className="art-color">
     <div
       className="art-c"
-      style={{ backgroundColor: colorRef[color] }}
+      style={{ backgroundColor: COLOR_REF[color] }}
     >
       {color === "alt" ? "ALT" : null}
     </div>
-    <p ref={(e) => (ref["article-color"] = e)}>
-      {color.toUpperCase()}
-    </p>
+    <p>{color.toUpperCase()}</p>
   </div>
-));
+);
 
-// Sélecteur de quantité d'article
-export const SelectArticle = ({
-  selectedOption,
-  setSelectedOption,
-  options,
-  warningState
-}) => {
-  // Toggler du select
-  const [selectToggle, setSelectToggle] = useState(false);
-  // Ref DOM du select
-  const selectRef = useRef(null)
-
-  // Gère le click en dehors du select et dès lors sa cloture
-  const handleClickOutsideSelect = (event) => {
-    !selectRef.current?.contains(event.target) && setSelectToggle(false);
-  };
-
-  // Execution du handler dans un eventListener
-  useClickOutside(selectToggle, handleClickOutsideSelect);
-
-  return (
-    <div 
-      ref={e => selectRef.current = e}
-      className={warningState ? "select-popup-wishlist" : "select-article"}
-    >
-      {/* Affiche l'option sélectionnée et le dropdown icon */}
-      <div
-        className={"select-article_current" + (warningState?.size ? " ux-warning" : "")}
-        onClick={() => setSelectToggle((toggle) => !toggle)}
-      >
-        <p>{selectedOption}</p>
-        <img
-          className={
-            "select-article_dropdown" + (selectToggle ? " open-dd" : "")
-          }
-          src={dropdownIcon}
-          alt="dropdown-icon"
-        />
-      </div>
-
-      {/* Options */}
-      <div
-        className={
-          "select-article_options" + (selectToggle ? " show-options" : "")
-        }
-      >
-        {options.map((option, index) => (
-          <div
-            key={`option-${option + index}`}
-            onClick={() => {
-              setSelectedOption(option);
-              setSelectToggle(false);
-              warningState?.setter && warningState.setter(false)
-            }}
-          >
-            {option}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-} 
 // Composant bouton pour sélectionner une taille d'article
 export const SizeButton = ({
   className,
-  sizeClicked,
-  setSizeClicked,
-  handler,
+  isSelected,
+  isWarning,
+  onClick,
   children,
 }) => {
-  // Vérifie si la size est sélectionnée et active
-  const conditionConfirm =
-    sizeClicked.className === className && sizeClicked.isActive;
-
   // Gestion des classes CSS conditionnelles :
   // - "size-added" : indique à l'utilisateur sa sélection
   // - "ux-warning" : affiche un warning si la size n'a pas été sélectionnée
   const sizeBtnClassNames = clsx(className, {
-    "size-added": conditionConfirm,
-    "ux-warning": sizeClicked.isWarning,
+    "size-added": isSelected,
+    "ux-warning": isWarning,
   });
 
   return (
-    <div
-      className={sizeBtnClassNames}
-      onClick={(e) => handler(e, sizeClicked, setSizeClicked)}
-    >
-      <p className={className + (conditionConfirm ? " size-added" : "")}>
+    <div className={sizeBtnClassNames} onClick={onClick}>
+      <p className={clsx(className, { "size-added": isSelected })}>
         {children}
       </p>
     </div>
@@ -211,6 +138,8 @@ export const SizeButton = ({
 };
 
 // Composant pour les boutons d'ajout à la wishlist ou au panier
-export const ButtonAddArticle = ({ className, handler }) => (
-  <button className={className} onClick={handler} />
+export const ButtonAddArticle = ({ className, onClick, children }) => (
+  <button className={className} onClick={onClick}>
+    {children}
+  </button>
 );

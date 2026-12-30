@@ -1,27 +1,28 @@
+/********** ARTICLES SUGGERES **********/
+
 .part3 {
   margin-top: 9rem;
+}
+
+.part3 h2 {
+  font-family: var(--font-mono);
+  font-size: clamp(2.45rem, 2.2vw, 4.5rem);
+  text-align: center;
+  color: var(--color-text);
+  margin-bottom: clamp(5rem, 5.5vw, 18rem);
 }
 
 .part3 h2::before {
   content: "AUTRES ";
 }
 
-.part3 h2 {
-  font-family: "MS Gothic";
-  font-size: clamp(2.45rem, 2.2vw, 4.5rem);
-  text-align: center;
-  color: #707070;
-  margin-bottom: clamp(5rem, 5.5vw, 18rem);
-}
-
 .art-suggestion-carousel {
   display: grid;
   grid-template-columns: repeat(4, auto);
-  width: 100%;
-  max-width: 196rem;
   justify-content: center;
-  margin: 0 auto;
   gap: 2rem;
+  max-width: 196rem;
+  margin: 0 auto;
 }
 
 .art-suggestion-carousel article {
@@ -29,8 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  background-color: #ffffff;
+  background-color: #fff;
 }
 
 .art-suggestion-carousel img {
@@ -50,14 +50,14 @@
   width: 22.5%;
   min-width: 3.75rem;
   max-width: 6.25rem;
-  border: 0.2rem solid #000000;
-  background-color: #f4f0e3;
+  font-family: var(--font-ui);
+  font-size: 1.6rem;
+  border: 0.2rem solid #000;
+  background-color: var(--color-cream);
 }
 
 .art-price p {
-  font-family: "MS UI Gothic";
-  font-size: 1.6rem;
-  color: #000000;
+  color: #000;
 }
 
 /* RESPONSIVE >2025px */
@@ -70,7 +70,7 @@
   }
 }
 
-/* RESPONSIVE >980px */
+/* RESPONSIVE <980px */
 @media screen and (max-width: 980px) {
   .part3 {
     order: 3;
@@ -94,13 +94,13 @@
 
 /* RESPONSIVE <720px */
 @media screen and (max-width: 720px) {
-  .part3 h2::before {
-    content: none;
-  }
-
   .part3 h2 {
     font-size: 2.3rem;
     margin-bottom: 5.5rem;
+  }
+
+  .part3 h2::before {
+    content: none;
   }
 
   .art-suggestion-carousel {

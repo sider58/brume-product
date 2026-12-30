@@ -3,29 +3,21 @@
 .navbar {
   position: relative;
   zoom: 105%;
-  width: 100%;
   height: 6rem;
-  background-color: #e4e4e4;
-  border-bottom: 0.3rem solid #9e9a9a;
+  background-color: var(--color-bg);
+  border-bottom: 0.3rem solid var(--color-border);
 }
 
 .navbar_logo {
   display: flex;
-  width: 100%;
   justify-content: center;
+  align-items: center;
 }
 
-.div-logo {
-  align-self: center;
-}
-
-.div-logo svg {
+.navbar_logo img {
+  display: block;
   width: 9.5rem;
   height: 6rem;
-}
-
-.div-logo a:first-of-type svg {
-  display: block;
 }
 
 .navbar_right-block {
@@ -38,53 +30,46 @@
   gap: 5px;
 }
 
-.navbar_wishlist-icon,
-.navbar_card-icon {
+.navbar_right-block > div {
   position: relative;
   cursor: pointer;
 }
 
-.navbar_wishlist-icon img,
-.navbar_card-icon img {
+.navbar_right-block img {
   height: 3rem;
-  z-index: 2;
 }
 
-.navbar_wishlist-icon div,
-.navbar_card-icon div {
+/* Compteurs : affichés dès le premier article ajouté */
+.wishlist-sum,
+.card-sum {
   display: none;
-}
-
-.wishlist-sum.added-to-wishlist,
-.card-sum.added-to-card {
-  display: block;
   position: absolute;
   width: 1.9rem;
   height: 1.9rem;
   right: -3px;
   bottom: -1px;
-  font-family: "MS UI Gothic";
+  font-family: var(--font-ui);
   font-size: 16px;
   letter-spacing: -1px;
   text-align: center;
-  background-color: #d5102d;
+  background-color: var(--color-alert);
   border-radius: 50%;
 }
 
-/* RESPONSIVE <520px */
+.added-to-wishlist,
+.added-to-card {
+  display: block;
+}
+
+/* RESPONSIVE <720px */
 @media screen and (max-width: 720px) {
   .navbar {
     display: flex;
     justify-content: space-between;
   }
 
-  .div-logo svg {
+  .navbar_logo img {
     margin-left: 1.2rem;
-  }
-
-  .navbar_logo {
-    width: auto;
-    justify-content: unset;
   }
 
   .navbar_right-block {

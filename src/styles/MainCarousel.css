@@ -1,3 +1,5 @@
+/********** CAROUSEL PRINCIPAL **********/
+
 .part2 {
   position: relative;
   display: flex;
@@ -5,44 +7,27 @@
   margin-top: 8.5rem;
 }
 
-.carousel-loading {
-  z-index: 1;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  height: 30vh;
-  transition: opacity ease-out 0.5s;
-}
-
-.carousel-loading.loading-off {
-  display: none;
-}
-
 .main-carousel {
   position: relative;
-  opacity: 0;
+  display: flex;
   width: 100%;
   height: 100%;
-  display: flex;
-  justify-content: flex-start;
   max-width: 196rem;
-  margin: 0 auto;
   overflow: hidden;
+  opacity: 0;
   transition: opacity ease-in 0.5s;
 }
 
 .main-carousel.show-carousel {
-  opacity: 100%;
+  opacity: 1;
 }
 
+/* Défilement vers l'arrière : le slider est aligné sur sa dernière slide */
 .main-carousel.d1 {
   justify-content: flex-end;
 }
 
-.art-c-arrows.show-arrows {
-  visibility: visible;
-}
+/*** FLECHES ***/
 
 .art-c-arrows {
   z-index: 1;
@@ -51,8 +36,11 @@
   align-items: center;
 }
 
-.art-prev-arrow,
-.art-next-arrow {
+.art-c-arrows.show-arrows {
+  visibility: visible;
+}
+
+.art-c-arrows img {
   position: absolute;
   height: 100%;
   padding-right: 0.5rem;
@@ -60,8 +48,7 @@
   cursor: pointer;
 }
 
-.art-prev-arrow:hover,
-.art-next-arrow:hover {
+.art-c-arrows img:hover {
   background: linear-gradient(90deg, transparent, #a3a3a3);
 }
 
@@ -74,6 +61,8 @@
   right: 1px;
 }
 
+/*** SLIDER, SLIDES ET IMAGES ***/
+
 .main-carousel_slider {
   --gap: 0.75rem;
   display: flex;
@@ -83,7 +72,7 @@
   margin: 0 auto;
 }
 
-.main-carousel_slider.slider-no-slides {
+.slider-no-slides {
   gap: var(--gap);
 }
 
@@ -91,14 +80,14 @@
   transition: transform 1.75s ease;
 }
 
-.main-carousel_slider.slider-2img {
+.slider-2img {
   flex: 1 0;
 }
 
 .main-carousel_slide {
-  justify-content: center;
   display: flex;
   flex: 1 0;
+  justify-content: center;
   gap: var(--gap);
 }
 
@@ -137,32 +126,23 @@
   }
 
   .main-carousel_slider {
-    justify-content: center;
     margin: 0;
   }
 
-  .main-carousel_slider.slider-1img {
+  .slider-1img {
     margin: auto;
   }
 }
 
-/* RESPONSIVE <720px */
+/* RESPONSIVE <720px : pas de slides, les images s'empilent */
 @media screen and (max-width: 720px) {
   .part2 {
-    margin: initial;
-  }
-
-  .carousel-loading {
-    display: none;
-    z-index: unset;
-    position: initial;
-    transform: initial;
-    height: unset;
+    margin: 0;
   }
 
   .main-carousel {
     display: block;
-    opacity: 100%;
+    opacity: 1;
   }
 
   .art-c-arrows {
@@ -171,36 +151,25 @@
 
   .main-carousel_slider {
     display: grid;
-    grid-row-gap: 1.25rem;
   }
 
-  .main-carousel_slider.slider-1img {
+  .slider-1img {
     margin: 0;
   }
 
-  .main-carousel_slider.slider-2img {
+  .slider-2img {
     flex: initial;
   }
 
-  .main-carousel_div-image img {
-    cursor: initial;
-    height: auto;
-    width: 100%;
-  }
-
   .main-carousel_div-image {
-    display: flex;
     justify-content: center;
-    margin: 0;
     max-width: none;
     aspect-ratio: auto;
     background-color: transparent;
   }
-}
 
-/* RESPONSIVE <420px */
-@media screen and (max-width: 420px) {
-  .main-carousel_slider {
-    grid-row-gap: 0.75rem;
+  .main-carousel_div-image img {
+    height: auto;
+    cursor: initial;
   }
 }

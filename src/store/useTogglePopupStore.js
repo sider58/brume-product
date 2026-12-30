@@ -20,6 +20,15 @@ const useTogglePopupStore = create((set) => ({
     set({
       isPopupOpen: false
     }),
+
+  // Clic sur une icône de la navbar : ferme le popup s'il affiche déjà cet onglet, sinon l'ouvre dessus.
+  // Les actions Zustand gardent toujours la même référence : pas besoin de useCallback côté composant.
+  togglePopup: (type) =>
+    set((state) =>
+      state.isPopupOpen && state.popupType === type
+        ? { isPopupOpen: false }
+        : { isPopupOpen: true, popupType: type }
+    ),
 }));
 
 export default useTogglePopupStore;

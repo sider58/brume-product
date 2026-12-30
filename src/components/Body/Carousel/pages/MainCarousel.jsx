@@ -1,89 +1,50 @@
 import "../../../../styles/MainCarousel.css"
-import useImages from '../../useImages'
 import loadingImg from '@assets/bforbrume.gif'
-import { useRef, useState, useEffect } from 'react'
-import { 
-    useCarouselImagesLoading,
-    createSlideStructure,
-    handleNextClick,
-    handlePrevClick,
-    handleTransitionEnd
-} from '../functions/handler'
+import arrowIcon from '@assets/icones/SLIDE RIGHT.svg'
+import { useState, useEffect, useCallback } from 'react'
+import { createSlideStructure } from '../functions/handler'
 import { CarouselImage, CreateSlide } from "../components/CarouselComponents"
 import useHandleImagesOnResize from "../functions/useHandleImagesOnResize"
+import { useInfiniteSlider } from "../hooks/useInfiniteSlider"
 import clsx from "clsx";
-import { ModalCarouselDisplay } from "../../../../shared/tools"
+import { useImagesLoading } from "../../../../shared/tools"
+import { ModalCarouselDisplay } from "../../../../shared/components/ModalCarouselDisplay";
+import { CAROUSEL_IMAGES } from "../../../../data/images"
+
+// Classes CSS des slides et images de ce carousel
+const SLIDE_CLASSNAMES = { slide: "main-carousel_slide", image: "main-carousel_div-image" };
 
 // Composant principal du carousel d'images
 function MainCarousel() {
-    // Récupère les images du carousel via un hook personnalisé
-    const { carouselImgRoot } = useImages();
-
-    // Stocke les références DOM de chaque élément clé du carousel
-    const carouselElements = useRef({});
-
     // imgLoadedCount itèrera pour toutes images chargés dans le carousel
-    const [imgLoadedCount, setImgLoadedCount] = useState(0);
-    const { imagesLoaded, loadingImgComplete } = useCarouselImagesLoading(imgLoadedCount, carouselImgRoot)
-    
-    // Récupère les conditions pour l'affichage du carousel selon l'appareil et sa hauteur, avec un hook maison
-    const { conditionWithoutSlides, isTablet, isComputer } 
-    = useHandleImagesOnResize(carouselImgRoot, carouselElements, imagesLoaded);
+    const { markImageSettled, loadingImgComplete } = useImagesLoading(CAROUSEL_IMAGES.length)
+
+    // Récupère les conditions pour l'affichage du carousel selon l'appareil, avec un hook maison
+    const { conditionWithoutSlide, isMobile, isTablet, isComputer } = useHandleImagesOnResize(CAROUSEL_IMAGES);
 
     // Contrôle l'affichage des flèches lors du survol
     const [showArrows, setShowArrows] = useState(false);
 
-    // Gère le découpage du tableau principal en slides 
-    const [slidesData, setSlidesData] = useState(null);
-    const [direction, setDirection] = useState(null);
+    // Etat et actions du slider infini (slides, direction, transform, transition)
+    const {
+        slidesData,
+        setSlidesData,
+        direction,
+        isTransition,
+        transform,
+        goPrev, 
+        goNext,
+        onTransitionEnd
+    } = useInfiniteSlider("X");
 
     // Initialisation des slides au mounting et au resizing selon la résolution (tablette, pc, etc.)
     useEffect(() => {
-        if (isTablet && carouselImgRoot.length > 2) {
-            setSlidesData(createSlideStructure(carouselImgRoot, 2));
-        } else if(isComputer && carouselImgRoot.length > 4) {
-            setSlidesData(createSlideStructure(carouselImgRoot, 4));
+        if(isTablet && CAROUSEL_IMAGES.length > 2) {
+            setSlidesData(createSlideStructure(CAROUSEL_IMAGES, 2));
+        } else if(isComputer && CAROUSEL_IMAGES.length > 4) {
+            setSlidesData(createSlideStructure(CAROUSEL_IMAGES, 4));
         }
-    }, [isTablet, isComputer]);
-
-    // États pour piloter le déplacement et l’animation des slides
-    const [carouselPrevClick, setCarouselPrevClick] = useState(0)
-    const [carouselNextClick, setCarouselNextClick] = useState(0)
-    const [carouselTransitionEnd, setCarouselTransitionEnd] = useState(0);
-
-    // Etats value et booléen s'appliquant sur le slider
-    const [transformValue, setTransformValue] = useState(null)
-    const [isTransition, setIsTransition] = useState(true)
-
-    useEffect(() => {
-        // Au click sur la flèche précèdente
-        if(carouselPrevClick) {
-            // Les mouvements sur le DOM s'applique
-            handlePrevClick(setSlidesData, direction, setDirection)
-            setIsTransition(true)
-            setTransformValue(`translateX(calc(100% / ${slidesData.container.length}))`)
-        } 
-    }, [carouselPrevClick])
-
-    useEffect(() => {
-        // Au click sur la flèche suivante
-        if(carouselNextClick) {
-            // Les mouvements sur le DOM s'applique
-            handleNextClick(setSlidesData, direction, setDirection)
-            setIsTransition(true)
-            setTransformValue(`translateX(calc(-100% / ${slidesData.container.length}))`)
-        } 
-    }, [carouselNextClick])
-
-    useEffect(() => {
-        // A la fin de la transition, la slide courante (au click) est déplacé vers l'autre extremité de la slide
-        // Pour préserver l'ordre et que prenne place la slide suivante (celle voulu)
-        if(carouselTransitionEnd) {
-            handleTransitionEnd(setSlidesData, direction)
-            setIsTransition(false)
-            setTransformValue(null)
-        }
-    }, [carouselTransitionEnd])
+    }, [isTablet, isComputer, setSlidesData]);
 
     // CLSX des classes CSS essentielle au slider (transition et redimensionnement)
     // "slider-trans": applique la transition au slider
@@ -91,22 +52,16 @@ function MainCarousel() {
     // "slider-1img" et "slider-2img": appliquent des changements selon le nombres d'images
     const sliderStyles = clsx("main-carousel_slider", {
         "slider-trans": isTransition,
-        "slider-no-slides": conditionWithoutSlides,
-        "slider-2img": carouselImgRoot.length === 2,
-        "slider-1img": carouselImgRoot.length === 1
+        "slider-no-slides": conditionWithoutSlide,
+        "slider-2img": CAROUSEL_IMAGES.length === 2,
+        "slider-1img": CAROUSEL_IMAGES.length === 1
     });
 
-    // Futur identifiant de l'état du modal (image centrée + carousel sur le côté)
-    const [displayModal, setDisplayModal] = useState(false)
-    
-    // États pour le modal de visualisation d'image en grand
+    // Image cliquée : le modal (image centrée + carousel sur le côté) est affiché tant qu'elle existe.
     const [imgClicked, setImgClicked] = useState(null);
 
-    // Si image clické, modal montré (sauf <= 720px : pas de modal, donc pas de scroll bloqué)
-    useEffect(() => {
-        if(!imgClicked) return;
-        setDisplayModal(true);
-    }, [imgClicked])
+    // Fermeture du modal, useCallback : elle est utilisée comme dépendance d'un effet dans le modal
+    const closeModal = useCallback(() => setImgClicked(null), []);
 
     // Rendu du carousel : structure du slider, affichage des flèches, mapping images, slides découpées, etc.
     return (
@@ -115,7 +70,7 @@ function MainCarousel() {
 
                 {/* Loader du carousel (affiché pendant le chargement des images) */}
                 <img 
-                    className={`carousel-loading ${loadingImgComplete ? 'loading-off' : ''}`} 
+                    className={`logo-loading ${loadingImgComplete ? 'loading-off' : ''}`} 
                     src={loadingImg} 
                     alt="loading-img" 
                 />
@@ -125,83 +80,62 @@ function MainCarousel() {
                     onMouseOut={() => !imgClicked && setShowArrows(false)}
                 >
                     {/* Flèches de navigation */}
-                    <div className={"art-c-arrows" + (showArrows && !conditionWithoutSlides ? " show-arrows" : "")}>
+                    <div className={"art-c-arrows" + (showArrows && !conditionWithoutSlide ? " show-arrows" : "")}>
                         <img 
                             className="art-prev-arrow prev-arrow" 
-                            src="/src/assets/icones/SLIDE RIGHT.svg"
+                            src={arrowIcon}
                             alt="Previous-Arrow"
-                            onClick={() => {
-                                setCarouselPrevClick(c => c + 1)
-                            }}
+                            onClick={goPrev}
                          />
                         <img 
                             className="art-next-arrow next-arrow" 
-                            src="/src/assets/icones/SLIDE RIGHT.svg" 
+                            src={arrowIcon}
                             alt="Next-Arrow" 
-                            onClick={() => {
-                                setCarouselNextClick(c => c + 1)
-                            }}
+                            onClick={goNext}
                         />
                     </div>
 
-                    {/* Slider principal contenant soit les images simples, soit les slides pour les divers écrans */}
+                    {/* Slider principal contenant soit les images seules, soit les slides pour les divers écrans */}
                     <div 
-                        ref={el => carouselElements.current['main-carousel_slider'] = el}
                         className={sliderStyles} 
                         style={
                             {   
                                 // Sans slides, toutes les images partagent la largeur du slider (hauteur = largeur, cf. MainCarousel.css)
-                                "--per-slide": carouselImgRoot.length,
-                                width: window.innerWidth > 720 && slidesData?.container.length > 0 ? `${slidesData?.container.length * 100}%` : "",
-                                transform: transformValue,
+                                "--per-slide": CAROUSEL_IMAGES.length,
+                                width: !isMobile && slidesData?.container.length > 0 ? `${slidesData?.container.length * 100}%` : "",
+                                transform,
                             }
                         }
-                        onTransitionEnd={() => {
-                            setCarouselTransitionEnd(c => c + 1)
-                        }}
+                        onTransitionEnd={onTransitionEnd}
                     >
                         {/* Affiche toutes les images à la suite si peu d’images */}
-                        {conditionWithoutSlides && carouselImgRoot.map((image, id) => (
+                        {conditionWithoutSlide && CAROUSEL_IMAGES.map((image, id) => (
                             <CarouselImage 
                                 key={"art-img-n" + (id + 1)} 
-                                ref={e => carouselElements.current[`main-carousel_div-image${id + 1}`] = e} 
-                                divClassName={"main-carousel_div-image"}
-                                attr={{src: Object.values(image)[0]}} 
-                                clickFunctions={(e) => {
-                                    setImgClicked(e.target);
-                                }}
-                                loadImages={() => {
-                                    if(imgLoadedCount < carouselImgRoot.length) {
-                                        setImgLoadedCount(count => count + 1)
-                                    } 
-                                }}
+                                className="main-carousel_div-image"
+                                imgKey={Object.keys(image)[0]}
+                                src={Object.values(image)[0]}
+                                onClick={(e) => !isMobile && setImgClicked(e.target)}
+                                onLoad={(event) => markImageSettled(event.currentTarget.dataset.key)}
+                                onError={(event) => markImageSettled(event.currentTarget.dataset.key)}
                             />
                         ))}
-                        {window.innerWidth > 720 && (
+                        {!isMobile && (
                             <CreateSlide 
                                 slidesData={slidesData}
-                                className={"main-carousel_slide"}
-                                divImgClassName={"main-carousel_div-image"} 
-                                reference={carouselElements.current} 
-                                setImgClicked={setImgClicked}
-                                loadImages={() => {
-                                    if(imgLoadedCount < carouselImgRoot.length) {
-                                        setImgLoadedCount(count => count + 1)
-                                    } 
-                                }}
+                                classNames={SLIDE_CLASSNAMES}
+                                onImgClick={!isMobile && setImgClicked}
+                                onImgLoad={(event) => markImageSettled(event.currentTarget.dataset.key)}
+                                onImgError={(event) => markImageSettled(event.currentTarget.dataset.key)}
                             />
                         )}
                     </div>
                 </div>
             </div>
 
-            {displayModal &&
-                /***** Création du modal : Carousel + Image centrée (conditionné par displayModal) *****/
-                <ModalCarouselDisplay
-                 imgClicked={imgClicked} 
-                 setImgClicked={setImgClicked} 
-                 setDisplayModal={setDisplayModal}
-                />
+            {(window.innerWidth > 720 && imgClicked) &&
+                /***** Création du modal : Carousel + Image centrée *****/
+                <ModalCarouselDisplay imgClicked={imgClicked} onClose={closeModal} />
             }
         </>
     );
