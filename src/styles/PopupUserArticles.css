@@ -215,6 +215,8 @@
 /*** SELECTEUR DE TAILLE (variante de .select-article, cf. Infos.css) ***/
 
 .select-article.select-wishlist {
+  position: absolute;
+  z-index: 10;
   width: 5rem;
   font-size: 14px;
   text-align: center;
