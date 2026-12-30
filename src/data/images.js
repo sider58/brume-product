@@ -17,6 +17,14 @@ export const MAIN_IMAGE = mainImage;
 
 // Images du carousel principal : { clé (data-key) : url }
 export const CAROUSEL_IMAGES = [
+  { "carousel-img-1": image1 },
+  { "carousel-img-2": image2 },
+  { "carousel-img-3": image3 },
+  { "carousel-img-4": image4 },
+  { "carousel-img-5": image5 },
+  { "carousel-img-6": image6 },
+  { "carousel-img-7": image7 },
+  { "carousel-img-8": image8 },
 ];
 
 // Images du modal : l'image principale suivie de celles du carousel
