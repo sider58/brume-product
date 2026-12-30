@@ -96,7 +96,7 @@ export const PopupWishlistOptions = ({ article }) => {
   // Hook qui va permettre l'ajout d'un article au panier depuis wishlist
   // et de ce fait faire pop l'onglet du panier
   const handleWishlistArtToCard = (wishlistArt, size) => {
-    addToCard(wishlistArt, size, 1);
+    addToCard(wishlistArt, size);
     // Affiche l'onglet panier
     openPopup("card");
   }; 
@@ -267,7 +267,6 @@ export const PopupWishlistBody = () => {
 export const PopupCardBody = () => {
   // Récupération des dépendances issue de store Zustand
   const cardArticles = useAddArticleStore(s => s.cardArticles)
-
   const cardLength = useAddArticleStore(selectCardLength);
 
   return (

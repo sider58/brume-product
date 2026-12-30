@@ -140,15 +140,17 @@ footer p {
 }
 
 .footer-block {
-  z-index: 10;
-  position: fixed;
+  position: absolute;
+  top: 0;
+  bottom: 0;
   width: 100%;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .footer-block > div {
-  position: absolute;
+  z-index: 10;
 }
 
 /*** FORMULAIRES (CONTACT + NEWSLETTER) ***/

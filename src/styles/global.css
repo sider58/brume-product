@@ -30,8 +30,8 @@ html {
   text-size-adjust: 100%;
 }
 
-body.oY {
-  overflow-y: hidden;
+body.oH {
+  overflow: hidden;
 }
 
 :is(input, select, textarea):focus {

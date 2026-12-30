@@ -1,5 +1,23 @@
 /********** NAVBAR **********/
 
+.navbar-shell {
+  height: 6.3rem;
+}
+
+.navbar-container {
+  position: fixed;
+  z-index: 11;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transition: transform 0.25s ease;
+}
+
+.navbar-container--hidden {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
 .navbar {
   position: relative;
   zoom: 105%;

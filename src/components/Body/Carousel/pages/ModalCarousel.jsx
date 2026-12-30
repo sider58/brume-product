@@ -172,8 +172,8 @@ function ModalCarousel({ clickedImgMainCarousel, onClose }) {
                 </div>
 
                 {/*** OVERLAY ***/}
-                <div className="art-overlay" onClick={onClose}></div>
             </div>
+            <div className="art-overlay" onClick={onClose}></div>
         </>
     )
 }

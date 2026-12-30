@@ -33,8 +33,8 @@ export const useImagesLoading = (imagesFullCount) => {
 // Le cleanup retire la classe quelle que soit la façon dont le composant est démonté.
 export const useLockBodyScroll = () => {
   useEffect(() => {
-    document.body.classList.add("oY");
-    return () => document.body.classList.remove("oY");
+    document.body.classList.add("oH");
+    return () => document.body.classList.remove("oH");
   }, []);
 };
 

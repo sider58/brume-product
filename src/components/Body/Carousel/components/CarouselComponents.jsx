@@ -42,7 +42,6 @@ export const CreateSlide = ({
 
             // Calcul de l'indice global de l'image dans le tableau complet (pour la clé unique)
             const globalIndex = (slideIndex * slidesData?.number + imgId);
-            console.log(img, Object.keys(img))
 
             // Détermine les classes CSS conditionnelles (image actuelle, slide incomplète)
             const divCarouselImgStyles = clsx(`${classNames.image} ${"img-carousel-" + (globalIndex + 1)}`, {

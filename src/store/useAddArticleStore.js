@@ -69,7 +69,9 @@ addToCard: (article, size, quantity = 1) =>
     if(existing) {
       return {
         cardArticles: state.cardArticles.map(art =>
-          art === existing ? { ...art, quantity: art.quantity + quantity } : art
+          art === existing 
+          ? { ...art, quantity: art.quantity + quantity }
+          : art
         ),
       };
     }
