@@ -12,9 +12,6 @@ import suggestion2 from "../assets/images/FEM__LOOK_TS035_FRONT_4d73d590-6154-41
 import suggestion3 from "../assets/images/nike-air-span-ii-se-aq3120-003.jpg";
 import suggestion4 from "../assets/images/PLSRS_FA21_0124_370x.png";
 
-// Données statiques : de simples constantes de module suffisent.
-// Elles sont créées une seule fois, donc leur référence ne change jamais (pas besoin de useMemo).
-
 // Image principale de l'article
 export const MAIN_IMAGE = mainImage;
 
