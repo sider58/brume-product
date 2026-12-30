@@ -70,7 +70,7 @@ function MainCarousel() {
 
                 {/* Loader du carousel (affiché pendant le chargement des images) */}
                 <img 
-                    className={`logo-loading ${loadingImgComplete ? 'loading-off' : ''}`} 
+                    className={`logo-loading ${loadingImgComplete || conditionWithoutSlide ? 'loading-off' : ''}`} 
                     src={loadingImg} 
                     alt="loading-img" 
                 />

@@ -103,7 +103,7 @@
 
 .art-detail-content {
   display: none;
-  margin-left: 1rem;
+  margin-left: 1.4rem;
 }
 
 .art-detail-content.show-content {
@@ -117,7 +117,7 @@
 
 .art-details .art-detail-rl p {
   font-size: 1.6rem;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
 }
 
 .art-detail-rl span {
@@ -553,6 +553,10 @@
 
   .art-dd {
     order: 2;
+  }
+
+  .art-details .art-detail-rl p {
+    letter-spacing: initial;
   }
 
   .art-racine {
