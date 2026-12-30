@@ -1,9 +1,12 @@
 import mainImage from "../assets/images/eytys_titan-wool-black-pack-desktop-p.jpg";
-import image4 from "../assets/images/eytys_titan-wool-black-f-03.jpg";
-import image5 from "../assets/images/eytys_titan-wool-black-f-04.jpg";
-import image6 from "../assets/images/eytys_titan-wool-black-m-01.jpg";
-import image7 from "../assets/images/eytys_titan-wool-black-m-02.jpg";
-import image8 from "../assets/images/eytys_titan-wool-black-m-03.jpg";
+import image1 from "../assets/images/eytys_titan-wool-black-f-01.jpg";
+import image2 from "../assets/images/eytys_titan-wool-black-f-02.jpg";
+import image3 from "../assets/images/eytys_titan-wool-black-f-03.jpg";
+import image4 from "../assets/images/eytys_titan-wool-black-f-04.jpg";
+import image5 from "../assets/images/eytys_titan-wool-black-m-01.jpg";
+import image6 from "../assets/images/eytys_titan-wool-black-m-02.jpg";
+import image7 from "../assets/images/eytys_titan-wool-black-m-03.jpg";
+import image8 from "../assets/images/eytys_titan-wool-black-m-04.jpg";
 import suggestion1 from "../assets/images/1321064_MUST_1_85bd9a2b-f003-4dcf-b9c5-3eb2f767b6a2_720x.jpg";
 import suggestion2 from "../assets/images/FEM__LOOK_TS035_FRONT_4d73d590-6154-4143-a62b-21fe41365a73_1600x.jpg";
 import suggestion3 from "../assets/images/nike-air-span-ii-se-aq3120-003.jpg";
@@ -17,9 +20,9 @@ export const MAIN_IMAGE = mainImage;
 
 // Images du carousel principal : { clé (data-key) : url }
 export const CAROUSEL_IMAGES = [
-  { "carousel-img-1": suggestion3 },
-  { "carousel-img-2": suggestion3 },
-  { "carousel-img-3": suggestion1 },
+  { "carousel-img-1": image1 },
+  { "carousel-img-2": image2 },
+  { "carousel-img-3": image3 },
   { "carousel-img-4": image4 },
   { "carousel-img-5": image5 },
   { "carousel-img-6": image6 },
