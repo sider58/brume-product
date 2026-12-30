@@ -1,6 +1,6 @@
-# brume — page article e-commerce
+# Brume — Page produit
 
-Page produit d'une boutique de vêtements fictive (« brume ») construite avec React : image principale, carousel d'images avec visionneuse plein écran, sélection de taille et de quantité, wishlist et panier dans un popup, suggestions d'articles et modals d'informations dans le footer.
+Page produit d'une boutique de vêtements fictive nommée Brume, (wireframe pensée et développé par moi-même) construite avec React : image principale, carousel d'images avec visionneuse plein écran, sélection de taille et de quantité, wishlist et panier dans un popup, suggestions d'articles et modals d'informations dans le footer. Malgré le fait que cela soit une page fixe avec des données figées, j'ai fait en sorte que cela puisse être facilement adaptable dans le cas où l'app se développerai et manipulerait d'amples données (via les fonctions du store, les id, de multiples cas en fonctions du nombres d'images disponibles).
 
 Projet d'apprentissage : la page reprend en React une ancienne version en JavaScript vanilla.
 
@@ -39,8 +39,10 @@ src/
 ├── store/                      Stores Zustand
 │   ├── useAddArticleStore.js   Wishlist, panier, règles d'ajout, sélecteurs (compteurs, total)
 │   └── useTogglePopupStore.js  Ouverture/fermeture et onglet du popup
-├── shared/tools.jsx            Hooks et constantes partagés (useClickOutside, useLockBodyScroll,
-│                               useMediaQuery, breakpoints, tailles, couleurs)
+├── shared/
+│   ├── tools.jsx               Hooks et constantes partagés (useClickOutside, useLockBodyScroll,
+│   │                           useMediaQuery, useImagesLoading, breakpoints, couleurs)
+│   └── components/             Composants partagés (FallbackImage, ModalCarouselDisplay, SelectArticle)
 ├── components/
 │   ├── Navbar.jsx              Logo, icônes wishlist/panier avec compteurs
 │   ├── PopupUserArticles/      Popup wishlist/panier (onglets, articles, transfert vers le panier)
@@ -67,9 +69,9 @@ Alias d'import (définis dans `vite.config.js` et `jsconfig.json`) : `@component
 ### Popup wishlist/panier
 
 - Il s'ouvre sur l'onglet concerné à chaque ajout, ou au clic sur une icône de la navbar (un second clic sur la même icône le referme).
-- Il se ferme seul au bout de 4 s sans survol (`POPUP_AUTO_CLOSE_MS`), ou au clic en dehors.
+- Il se ferme avec la croix ou au clic en dehors.
 - Les éléments qui ouvrent le popup portent la classe `trigger-popup`, pour que le clic d'ouverture ne soit pas pris pour un clic extérieur.
-- Pendant la disparition (fondu d'opacité), le survol le fait réapparaître.
+- À la fermeture, il disparaît en fondu d'opacité, puis passe en `display: none` à la fin de la transition (`usePopupTransition`).
 
 ### Carousel infini
 
@@ -81,9 +83,9 @@ Alias d'import (définis dans `vite.config.js` et `jsconfig.json`) : `@component
 
 ### Responsive
 
-- `html { font-size: 62.5% }` : 1rem = 10px, et toutes les tailles sont exprimées en rem.
+- `html { font-size: 62.5% }` : 1rem = 10px, et la plupart des tailles sont exprimées en rem.
 - Breakpoints principaux : 720px (mobile), 980px (tablette), 1995px (grand écran). Ceux utilisés en JS sont dans `MEDIA` (`shared/tools.jsx`) et doivent rester identiques aux media queries CSS.
-- Couleurs et polices sont des variables dans `:root` (`global.css`). Les tailles de la page article sont des variables sur `.article` (`Infos.css`) : les media queries ne changent que leurs valeurs.
+- Couleurs et polices sont des variables dans `:root` (`global.css`). Les tailles de la page article sont des variables sur `.article` (`Infos.css`) : les media queries changent surtout leurs valeurs.
 
 ### Polices et navigateurs
 
@@ -93,5 +95,3 @@ Alias d'import (définis dans `vite.config.js` et `jsconfig.json`) : `@component
 ### Divers
 
 - `StrictMode` est désactivé dans `main.jsx`.
-- Bugs connus, à traiter :
-  - La croix du popup ne le ferme pas si la souris est dessus (la règle « réapparaît au survol » le rouvre).
